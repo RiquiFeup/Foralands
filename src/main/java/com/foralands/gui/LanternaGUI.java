@@ -62,7 +62,8 @@ public class LanternaGUI implements GUI{
         if (type != KeyType.Character) return ACTION.NONE;
 
         chr = key.getCharacter();
-
+        chr = Character.toLowerCase(chr);
+        
         if (chr == 'w') return ACTION.UP;
         if (chr == 'a') return ACTION.LEFT;
         if (chr == 's') return ACTION.DOWN;
