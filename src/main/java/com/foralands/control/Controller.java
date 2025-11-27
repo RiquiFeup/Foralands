@@ -1,13 +1,19 @@
 package com.foralands.control;
 
-import com.aor.foralands.Game;
-import com.aor.foralands.gui.GUI;
+import com.foralands.Game;
+import com.foralands.gui.GUI;
 
 import java.io.IOException;
 
 public abstract class Controller<T> {
 
-    private final T model;
+    private final T model;package com.foralands.control;
+
+import com.aor.foralands.Game;
+import com.aor.foralands.gui.GUI;
+
+import java.io.IOException;
+
 
     public Controller(T model) {
         this.model = model;
