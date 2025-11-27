@@ -7,13 +7,7 @@ import java.io.IOException;
 
 public abstract class Controller<T> {
 
-    private final T model;package com.foralands.control;
-
-import com.aor.foralands.Game;
-import com.aor.foralands.gui.GUI;
-
-import java.io.IOException;
-
+    private final T model;
 
     public Controller(T model) {
         this.model = model;
