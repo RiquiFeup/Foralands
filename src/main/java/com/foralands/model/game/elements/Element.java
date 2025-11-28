@@ -1,4 +1,4 @@
-package com.foralands.model.game.elements;
+package com.foralands.model.elements;
 
 import com.foralands.model.Position;
 
