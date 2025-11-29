@@ -7,7 +7,7 @@ import com.foralands.model.game.Island;
 
 import java.io.IOException;
 
-public class IslandController extends Controller {
+public class IslandController extends Controller<Island> {
     private final HeroController heroController;
 
     public IslandController(Island island) {
