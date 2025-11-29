@@ -22,23 +22,26 @@ public class HeroController extends Controller<Island> {
         if (action == GUI.ACTION.LEFT) moveLeft();
     }
 
+    private void tryMove(Position next) {
+        if (getModel().isEmpty(next)) {
+            getModel().getHero().setPosition(next);
+        }
+    }
+
     private void moveUp() {
-        Position next = getModel().getHero().getPosition().getUp();
-        getModel().getHero().setPosition(next);
+        tryMove(getModel().getHero().getPosition().getUp());
     }
 
     private void moveRight() {
-        Position next = getModel().getHero().getPosition().getRight();
-        getModel().getHero().setPosition(next);
+        tryMove(getModel().getHero().getPosition().getRight());
     }
 
     private void moveDown() {
-        Position next = getModel().getHero().getPosition().getDown();
-        getModel().getHero().setPosition(next);
+        tryMove(getModel().getHero().getPosition().getDown());
     }
 
     private void moveLeft() {
-        Position next = getModel().getHero().getPosition().getLeft();
-        getModel().getHero().setPosition(next);
+        tryMove(getModel().getHero().getPosition().getLeft());
     }
+
 }
