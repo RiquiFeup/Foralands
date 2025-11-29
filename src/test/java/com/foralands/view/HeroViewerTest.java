@@ -1,4 +1,4 @@
-package com.foralands.viewer;
+package com.foralands.view;
 
 public class HeroViewerTest {
 }
