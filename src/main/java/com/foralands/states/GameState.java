@@ -1,7 +1,7 @@
 package com.foralands.states;
 
 import com.foralands.control.Controller;
-import com.foralands.control.game.GameController;
+//import com.foralands.control.game.GameController;
 import com.foralands.model.game.Island;
 import com.foralands.view.Viewer;
 
