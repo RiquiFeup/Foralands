@@ -1,3 +1,4 @@
+/*
 package com.foralands.control.game;
 
 import com.foralands.control.Controller;
@@ -12,3 +13,4 @@ public abstract class GameController extends Controller<Island> {
         this.heroController = new HeroController(island);
     }
 }
+*/
