@@ -1,6 +1,8 @@
 package com.foralands;
 
 import com.foralands.gui.LanternaGUI;
+import com.foralands.model.game.Island;
+import com.foralands.states.GameState;
 import com.foralands.states.State;
 
 import java.awt.*;
@@ -9,29 +11,46 @@ import java.net.URISyntaxException;
 
 public class Game {
 
-    private State state;
     private final LanternaGUI gui;
+    private State state;
 
-    public Game() throws IOException, URISyntaxException, FontFormatException {
-        this.gui = new LanternaGUI(20,20);
+    public Game() throws IOException, FontFormatException, URISyntaxException {
+        this.gui = new LanternaGUI(20, 20);
 
-        //falta completar GameState//
+        // Criar a ilha inicial
+        Island island = new Island(20, 20);
+
+        // Estado inicial é o único estado: GameState
+        this.state = new GameState(island);
     }
 
-    public static void main(String[] args) throws IOException, URISyntaxException, FontFormatException {
+    public static void main(String[] args) throws IOException, FontFormatException, URISyntaxException {
         new Game().start();
-    }
-
-    private void start() throws IOException {
-        while (this.state != null) {
-
-            //falta state step//
-
-        }
-        gui.close();
     }
 
     public void setState(State state) {
         this.state = state;
+    }
+
+    private void start() throws IOException {
+        int FPS = 10;
+        int frameTime = 1000 / FPS;
+
+        while (this.state != null) {
+            long startTime = System.currentTimeMillis();
+
+            state.step(this, gui, startTime);
+
+            long elapsed = System.currentTimeMillis() - startTime;
+            long sleep = frameTime - elapsed;
+
+            if (sleep > 0) {
+                try {
+                    Thread.sleep(sleep);
+                } catch (InterruptedException ignored) {}
+            }
+        }
+
+        gui.close();
     }
 }
