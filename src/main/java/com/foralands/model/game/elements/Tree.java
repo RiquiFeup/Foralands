@@ -6,5 +6,4 @@ public class Tree extends Element {
         super(x,y);
     }
 
-
 }
