@@ -9,19 +9,19 @@ public class Hero extends Element {
     }
 
     public Position moveLeft() {
-        return new Position(getPosition().getX(), getPosition().getY()).getLeft();
+        return getPosition().getLeft();
     }
 
     public Position moveRight() {
-        return new Position(getPosition().getX(), getPosition().getY()).getRight();
+        return getPosition().getRight();
     }
 
     public Position moveUp() {
-        return new Position(getPosition().getX(), getPosition().getY()).getUp();
+        return getPosition().getUp();
     }
 
     public Position moveDown() {
-        return new Position(getPosition().getX(), getPosition().getY()).getDown();
+        return getPosition().getDown();
     }
 
 }
