@@ -101,7 +101,6 @@ public class LanternaGUI implements GUI{
         TextGraphics tg = screen.newTextGraphics();
         tg.setBackgroundColor(TextColor.Factory.fromString(color));
 
-        // O Lanterna usa TerminalPosition e TerminalSize, nós convertemos aqui
         tg.fillRectangle(
                 new TerminalPosition(position.getX(), position.getY()),
                 new TerminalSize(width, height),
