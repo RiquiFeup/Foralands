@@ -36,7 +36,7 @@ public class HeroControllerTest {
         Mockito.when(currentPos.getUp()).thenReturn(nextPos);
 
         controller.step(game, GUI.ACTION.UP, 0);
-        
+
         Mockito.verify(hero, Mockito.times(1)).setPosition(nextPos);
     }
 
@@ -83,7 +83,6 @@ public class HeroControllerTest {
     public void moveNone() {
         controller.step(game, GUI.ACTION.SELECT, 0);
 
-        // Se a ação não é de movimento, o setPosition nunca deve ser chamado
         Mockito.verify(hero, Mockito.never()).setPosition(Mockito.any());
     }
 }
