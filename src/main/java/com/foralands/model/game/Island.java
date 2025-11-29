@@ -1,6 +1,8 @@
 package com.foralands.model.game;
 
 import com.foralands.model.game.elements.Tree;
+import com.foralands.model.game.elements.Hero;
+
 import com.foralands.model.Position;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,12 +11,14 @@ import java.util.List;
 public class Island {
     private final int width;
     private final int height;
+    private final Hero hero;
     private final List<Tree> trees;
 
     public Island(int width, int height) {
         this.width = width;
         this.height = height;
         this.trees = new ArrayList<>();
+        this.hero = new Hero(10 ,10);
         this.trees.add(new Tree(5, 5));
         this.trees.add(new Tree(15, 15));
     }
@@ -31,6 +35,8 @@ public class Island {
         return trees;
     }
 
+    public Hero getHero() { return hero; }
+    
     public boolean isEmpty(Position position) {
 
         if (position.getX() < 0 || position.getX() >= width ||
