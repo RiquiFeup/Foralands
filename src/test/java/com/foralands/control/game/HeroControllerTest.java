@@ -2,6 +2,7 @@ package com.foralands.control.game;
 
 import com.foralands.Game;
 import com.foralands.gui.GUI;
+import com.foralands.model.Position;
 import com.foralands.model.game.Island;
 import com.foralands.model.game.elements.Hero;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,36 +29,60 @@ public class HeroControllerTest {
 
     @Test
     public void moveUp() {
+        Position currentPos = Mockito.mock(Position.class);
+        Position nextPos = Mockito.mock(Position.class);
+
+        Mockito.when(hero.getPosition()).thenReturn(currentPos);
+        Mockito.when(currentPos.getUp()).thenReturn(nextPos);
+
         controller.step(game, GUI.ACTION.UP, 0);
 
-        Mockito.verify(hero, Mockito.times(1)).moveUp();
+        Mockito.verify(hero, Mockito.times(1)).setPosition(nextPos);
     }
 
     @Test
     public void moveDown() {
+        Position currentPos = Mockito.mock(Position.class);
+        Position nextPos = Mockito.mock(Position.class);
+
+        Mockito.when(hero.getPosition()).thenReturn(currentPos);
+        Mockito.when(currentPos.getDown()).thenReturn(nextPos);
+
         controller.step(game, GUI.ACTION.DOWN, 0);
-        Mockito.verify(hero, Mockito.times(1)).moveDown();
+
+        Mockito.verify(hero, Mockito.times(1)).setPosition(nextPos);
     }
 
     @Test
     public void moveLeft() {
+        Position currentPos = Mockito.mock(Position.class);
+        Position nextPos = Mockito.mock(Position.class);
+
+        Mockito.when(hero.getPosition()).thenReturn(currentPos);
+        Mockito.when(currentPos.getLeft()).thenReturn(nextPos);
+
         controller.step(game, GUI.ACTION.LEFT, 0);
-        Mockito.verify(hero, Mockito.times(1)).moveLeft();
+
+        Mockito.verify(hero, Mockito.times(1)).setPosition(nextPos);
     }
 
     @Test
     public void moveRight() {
+        Position currentPos = Mockito.mock(Position.class);
+        Position nextPos = Mockito.mock(Position.class);
+
+        Mockito.when(hero.getPosition()).thenReturn(currentPos);
+        Mockito.when(currentPos.getRight()).thenReturn(nextPos);
+
         controller.step(game, GUI.ACTION.RIGHT, 0);
-        Mockito.verify(hero, Mockito.times(1)).moveRight();
+
+        Mockito.verify(hero, Mockito.times(1)).setPosition(nextPos);
     }
 
     @Test
     public void moveNone() {
         controller.step(game, GUI.ACTION.SELECT, 0);
 
-        Mockito.verify(hero, Mockito.never()).moveUp();
-        Mockito.verify(hero, Mockito.never()).moveDown();
-        Mockito.verify(hero, Mockito.never()).moveLeft();
-        Mockito.verify(hero, Mockito.never()).moveRight();
+        Mockito.verify(hero, Mockito.never()).setPosition(Mockito.any());
     }
 }
