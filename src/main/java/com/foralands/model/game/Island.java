@@ -18,7 +18,7 @@ public class Island {
         this.width = width;
         this.height = height;
         this.trees = new ArrayList<>();
-        this.hero = new Hero(10 ,10);
+        this.hero = new Hero(width/2 ,height/2);
         this.trees.add(new Tree(5, 5));
         this.trees.add(new Tree(15, 15));
     }
