@@ -15,10 +15,10 @@ public class Game {
     private State state;
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
-        this.gui = new LanternaGUI(20, 20);
+        this.gui = new LanternaGUI(140,65 );
 
         // Criar a ilha inicial
-        Island island = new Island(20, 20);
+        Island island = new Island(140, 65);
 
         // Estado inicial é o único estado: GameState
         this.state = new GameState(island);
@@ -33,7 +33,7 @@ public class Game {
     }
 
     private void start() throws IOException {
-        int FPS = 10;
+        int FPS = 30;
         int frameTime = 1000 / FPS;
 
         while (this.state != null) {
