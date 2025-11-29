@@ -8,20 +8,4 @@ public class Hero extends Element {
         super(x, y);
     }
 
-    public Position moveLeft() {
-        return getPosition().getLeft();
-    }
-
-    public Position moveRight() {
-        return getPosition().getRight();
-    }
-
-    public Position moveUp() {
-        return getPosition().getUp();
-    }
-
-    public Position moveDown() {
-        return getPosition().getDown();
-    }
-
 }
