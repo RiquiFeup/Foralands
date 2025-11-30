@@ -34,6 +34,7 @@ public class HeroControllerTest {
 
         Mockito.when(hero.getPosition()).thenReturn(currentPos);
         Mockito.when(currentPos.getUp()).thenReturn(nextPos);
+        Mockito.when(island.isEmpty(nextPos)).thenReturn(true); //  ESSENCIAL
 
         controller.step(game, GUI.ACTION.UP, 0);
 
@@ -47,6 +48,7 @@ public class HeroControllerTest {
 
         Mockito.when(hero.getPosition()).thenReturn(currentPos);
         Mockito.when(currentPos.getDown()).thenReturn(nextPos);
+        Mockito.when(island.isEmpty(nextPos)).thenReturn(true);
 
         controller.step(game, GUI.ACTION.DOWN, 0);
 
@@ -60,6 +62,7 @@ public class HeroControllerTest {
 
         Mockito.when(hero.getPosition()).thenReturn(currentPos);
         Mockito.when(currentPos.getLeft()).thenReturn(nextPos);
+        Mockito.when(island.isEmpty(nextPos)).thenReturn(true);
 
         controller.step(game, GUI.ACTION.LEFT, 0);
 
@@ -73,6 +76,7 @@ public class HeroControllerTest {
 
         Mockito.when(hero.getPosition()).thenReturn(currentPos);
         Mockito.when(currentPos.getRight()).thenReturn(nextPos);
+        Mockito.when(island.isEmpty(nextPos)).thenReturn(true);
 
         controller.step(game, GUI.ACTION.RIGHT, 0);
 

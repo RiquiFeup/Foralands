@@ -1,4 +1,34 @@
 package com.foralands.view;
 
-public class HeroViewerTest {
+import com.foralands.gui.GUI;
+import com.foralands.model.Position;
+import com.foralands.model.game.elements.Hero;
+import com.foralands.view.elements.HeroViewer;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.times;
+
+class HeroViewerTest {
+
+    private Hero hero;
+    private HeroViewer viewer;
+    private GUI gui;
+
+    @BeforeEach
+    void setUp() {
+        hero = new Hero(5, 7);
+        viewer = new HeroViewer();
+        gui = Mockito.mock(GUI.class);
+    }
+
+    @Test
+    void drawHero() {
+        viewer.drawElement(hero, gui);
+
+        verify(gui, times(1)).drawText(new Position(5, 7), "P", "#FFFFFF");
+    }
 }
