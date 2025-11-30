@@ -29,7 +29,7 @@ class IslandControllerTest {
     }
 
     @Test
-    void quitActionChangesGameState() throws IOException {
+    void quitActionStateTest() throws IOException {
         controller.step(game, GUI.ACTION.QUIT, 0);
 
         verify(game, times(1)).setState(null);
@@ -38,7 +38,7 @@ class IslandControllerTest {
     }
 
     @Test
-    void nonQuitActionCallsHeroController() throws IOException {
+    void nonQuitActionHeroControllerTest() throws IOException {
         controller.step(game, GUI.ACTION.UP, 100);
 
         verify(heroController, times(1)).step(game, GUI.ACTION.UP, 100);
