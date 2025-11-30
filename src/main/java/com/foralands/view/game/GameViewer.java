@@ -9,14 +9,20 @@ import java.io.IOException;
 
 public class GameViewer extends Viewer<Island> {
 
-    private final IslandViewer islandViewer = new IslandViewer();
+    private IslandViewer islandViewer = new IslandViewer();
 
     public GameViewer(Island island) {
         super(island);
+    }
+
+    public GameViewer(Island island, IslandViewer islandViewer) {
+        super(island);
+        this.islandViewer = islandViewer;
     }
 
     @Override
     protected void drawElements(GUI gui){
         islandViewer.draw(getModel(), gui);
     }
+
 }
