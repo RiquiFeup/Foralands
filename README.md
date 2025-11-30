@@ -55,18 +55,23 @@ Nesta primeira fase, o objetivo principal foi estabelecer uma arquitetura sólid
 
 ## Design Arquitetural
 
+<p align="center">
+  <img src="docs/uml/Foralands_UML.png" alt="Diagrama UML" />
+</p>
+
 ### Padrão Arquitetural: Model-View-Controller (MVC)
 
-A estrutura base do projeto segue o padrão MVC , comum em jogos com *Graphical User Interfaces (GUI)*. Esta separação permite testar cada componente isoladamente e facilita a manutenção e expansão futura.
+A estrutura base do projeto segue o padrão MVC , comum em jogos com *Graphical User Interfaces (GUI)*. Esta separação permite testar cada componente isoladamente e facilita a manutenção e expansão futura
 
-
-
-[Image of MVC pattern interaction diagram]
+<p align="center">
+  <img src="docs/uml/Foralands_MVC.png" alt="Diagrama UML" />
+</p>
 
 
 * **Model:** Classes simples que apenas guardam dados (`Hero`, `Tree`, `Island`). Podem conter alguma lógica de jogo e regras.
 * **Controller:** Classes que gerem/chamam a lógica e input (`HeroController`, `IslandController`). Alteram o estado dos Modelos.
 * **View:** Classes responsáveis apenas por desenhar no ecrã (`HeroViewer`, `IslandViewer`), dependendo da interface `GUI`.
+
 
 ---
 
@@ -82,11 +87,16 @@ Criámos uma classe abstrata `State<T>` que define o comportamento genérico. Ca
 
 Desta forma, o loop principal do jogo (`Game.java`) não precisa de saber qual estado está ativo. Ele apenas a executa através do método `state.step()`.
 
+<p align="center">
+  <img src="docs/uml/Foralands_state.png" alt="State Pattern Example" />
+</p>
+
 #### Implementação
 O seguinte conjunto de classes demonstra a concretização do padrão:
 
 * **`State<T>`** (`src/main/java/com/foralands/states/State.java`): Classe abstrata que gere a execução entre Controller e Viewer.
 * **`GameState`** (`src/main/java/com/foralands/states/GameState.java`): Estado principal do ciclo do jogo. Instancia o `IslandController` e o `GameViewer`.
+
 
 #### Consequências
 
@@ -137,6 +147,9 @@ A estratégia de testes focou-se em garantir a robustez da lógica central e a p
 
 > **Screenshot do Coverage Report:**
 
+<p align="center">
+  <img src="docs/uml/Foraland_tests.png" alt="Test Coverage" />
+</p>
 
 ---
 
