@@ -34,7 +34,7 @@ public class HeroControllerTest {
 
         Mockito.when(hero.getPosition()).thenReturn(currentPos);
         Mockito.when(currentPos.getUp()).thenReturn(nextPos);
-        Mockito.when(island.isEmpty(nextPos)).thenReturn(true); //  ESSENCIAL
+        Mockito.when(island.isEmpty(nextPos)).thenReturn(true); 
 
         controller.step(game, GUI.ACTION.UP, 0);
 
