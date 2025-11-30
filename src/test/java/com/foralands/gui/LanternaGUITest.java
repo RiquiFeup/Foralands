@@ -53,19 +53,67 @@ class LanternaGUITest {
         );
     }
 
-    @Test
-    void getNextActionUP() throws IOException {
-        KeyStroke keyStroke = new KeyStroke('w', false, false);
-        when(screen.pollInput()).thenReturn(keyStroke);
 
-        assertEquals(GUI.ACTION.UP, gui.getNextAction());
+    @Test
+    void testClear() {
+        gui.clear();
+        verify(screen, times(1)).clear();
     }
 
     @Test
-    void getNextActionQUIT() throws IOException {
-        KeyStroke keyStroke = new KeyStroke(KeyType.Escape);
-        when(screen.pollInput()).thenReturn(keyStroke);
+    void testRefresh() throws IOException {
+        gui.refresh();
+        verify(screen, times(1)).refresh();
+    }
 
+    @Test
+    void testClose() throws IOException {
+        gui.close();
+        verify(screen, times(1)).close();
+    }
+
+
+    @Test
+    void getNextAction_WASD() throws IOException {
+
+        mockKey('w', KeyType.Character);
+        assertEquals(GUI.ACTION.UP, gui.getNextAction());
+
+        mockKey('a', KeyType.Character);
+        assertEquals(GUI.ACTION.LEFT, gui.getNextAction());
+
+        mockKey('s', KeyType.Character);
+        assertEquals(GUI.ACTION.DOWN, gui.getNextAction());
+
+        mockKey('d', KeyType.Character);
+        assertEquals(GUI.ACTION.RIGHT, gui.getNextAction());
+    }
+
+    @Test
+    void getNextAction_Special() throws IOException {
+        // Quit
+        mockKey(null, KeyType.Escape);
         assertEquals(GUI.ACTION.QUIT, gui.getNextAction());
+
+    }
+
+    @Test
+    void getNextAction_None() throws IOException {
+
+        when(screen.pollInput()).thenReturn(null);
+        assertEquals(GUI.ACTION.NONE, gui.getNextAction());
+
+        mockKey('x', KeyType.Character);
+        assertEquals(GUI.ACTION.NONE, gui.getNextAction());
+    }
+
+    // Metodo auxiliar
+    private void mockKey(Character c, KeyType type) throws IOException {
+        KeyStroke ks = mock(KeyStroke.class);
+        when(ks.getKeyType()).thenReturn(type);
+        if (c != null) {
+            when(ks.getCharacter()).thenReturn(c);
+        }
+        when(screen.pollInput()).thenReturn(ks);
     }
 }
