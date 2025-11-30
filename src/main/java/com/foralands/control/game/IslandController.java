@@ -16,6 +16,8 @@ public class IslandController extends Controller<Island> {
         this.heroController = new HeroController(island);
     }
 
+    public IslandController(Island island, HeroController heroController) { super(island); this.heroController = heroController; }
+
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         if (action == GUI.ACTION.QUIT)
             game.setState(null);

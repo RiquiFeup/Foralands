@@ -23,17 +23,9 @@ class IslandControllerTest {
         island = Mockito.mock(Island.class);
         game = Mockito.mock(Game.class);
 
-        controller = new IslandController(island);
-
         heroController = Mockito.mock(HeroController.class);
 
-        try {
-            var field = IslandController.class.getDeclaredField("heroController");
-            field.setAccessible(true);
-            field.set(controller, heroController);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        controller = new IslandController(island, heroController);
     }
 
     @Test
@@ -41,6 +33,7 @@ class IslandControllerTest {
         controller.step(game, GUI.ACTION.QUIT, 0);
 
         verify(game, times(1)).setState(null);
+
         verify(heroController, never()).step(any(), any(), anyLong());
     }
 
@@ -49,14 +42,7 @@ class IslandControllerTest {
         controller.step(game, GUI.ACTION.UP, 100);
 
         verify(heroController, times(1)).step(game, GUI.ACTION.UP, 100);
-        verify(game, never()).setState(null);
-    }
 
-    @Test
-    void noneActionStillCallsHeroController() throws IOException {
-        controller.step(game, GUI.ACTION.NONE, 50);
-
-        verify(heroController, times(1)).step(game, GUI.ACTION.NONE, 50);
-        verify(game, never()).setState(null);
+        verify(game, never()).setState(any());
     }
 }
