@@ -15,7 +15,6 @@ Nesta primeira fase, o objetivo principal foi estabelecer uma arquitetura sólid
 - [Design Arquitetural](#design-arquitetural)
     - [Model-View-Controller (MVC)](#padrão-arquitetural-model-view-controller-mvc)
     - [State Pattern](#design-pattern-state-pattern)
-- [Preparação para o Escalonamento](#preparação-para-o-escalonamento)
 - [Code Smells](#code-smells)
 - [Testing](#testing)
 - [Auto-Avaliação](#auto-avaliação)
@@ -41,13 +40,41 @@ Nesta primeira fase, o objetivo principal foi estabelecer uma arquitetura sólid
 * **Movimento:** Sistema de input fluido que permite a movimentação em quatro direções.
 * **Lógica de Jogo:** Sistema de colisões que impede o herói de atravessar obstáculos ou sair dos limites do mapa.
 
+<p align="center">
+  <img src="docs/uml/Foralands_Game.png" alt="Diagrama UML" />
+</p>
+
+<p align="center">
+  <img src="docs/uml/Foralands_LanternaGUI.png" alt="Diagrama UML" />
+</p>
+
 ---
 
 ## Funcionalidades Planeadas
 
+* **StartMenu e PauseMenu:** Menus que serão apresentados para iniciar o jogo ou para sair durante o jogo.
+<p align="center">
+  <img src="docs/uml/Foralands_Menu.png" alt="Diagrama UML" />
+</p>
+
 * **Inventário e Economia:** Sistema de Inventário, recolha de recursos e compra de ferramentas e itens como poções numa loja.
+<p align="center">
+  <img src="docs/uml/Foralands_Inventario.png" alt="Diagrama UML" />
+</p>
+<p align="center">
+  <img src="docs/uml/Foralands_Shop.png" alt="Diagrama UML" />
+</p>
+
 * **Exploração:** Navegação entre diferentes ilhas e *dungeons* utilizando um barco ou portais.
+<p align="center">
+  <img src="docs/uml/Foralands_Dungeon.png" alt="Diagrama UML" />
+</p>
+
 * **Sistema de Missões:** O progresso do jogo será feita através de um sistema de missões que surgem à medida que o jogador progride. A conclusão destes objetivos dará oportunidade para desbloquear novas ilhas e dungeons.
+<p align="center">
+  <img src="docs/uml/Foralands_Quests.png" alt="Diagrama UML" />
+</p>
+
 * **Monstros:** Implementação de inimigos com comportamento básico dentro das *dungeons*.
 * **Mecânicas RPG:** Sistema de combate e de atributos do jogador.
 
@@ -108,21 +135,6 @@ O seguinte conjunto de classes demonstra a concretização do padrão:
 **Desvantagens:**
 * Aumento do número de classes no projeto, o que exige uma estrutura de pacotes bem organizada para evitar confusão.
 * Foi necessário pensar durante algum tempo sobre a estrutura inicial de forma a tornar-se escalável e segura.
-
----
-
-## Preparação para o Escalonamento
-
-Desde as fases iniciais do projeto, tivemos em especial atenção a modularização da arquitetura, garantindo que o código fosse facilmente extensível e sustentável.
-
-A estrutura do projeto segue uma separação clara entre **Model**, **View** e **Control**. A organização em pastas (`model`, `view`, `control`, `gui`, `states`) reforça esta modularidade.
-
-Por exemplo, a adição de novos elementos ao jogo (como monstros) pode ser realizada criando classes dentro de `model.game.elements` acompanhadas dos respetivos Viewers e Controllers, sem necessidade de alterar a estrutura existente.
-
-Esta abordagem facilita:
-1.  **Escalonamento:** Introdução de novos módulos (novas mecânicas, novos mapas).
-2.  **Substituição:** Possibilidade de trocar componentes independentes, como substituir o sistema de GUI (Lanterna) por outra biblioteca.
-3.  **Reutilização:** A lógica principal pode ser reutilizada, uma vez que o controlador geral atribui responsabilidades a subcontroladores especializados (ex.: `HeroController`, `IslandController`).
 
 ---
 
