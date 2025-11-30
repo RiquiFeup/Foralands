@@ -22,6 +22,15 @@ class LanternaGUITest {
     private Screen screen;
     private LanternaGUI gui;
     private TextGraphics tg;
+    
+    private void mockKey(Character c, KeyType type) throws IOException {
+        KeyStroke ks = mock(KeyStroke.class);
+        when(ks.getKeyType()).thenReturn(type);
+        if (c != null) {
+            when(ks.getCharacter()).thenReturn(c);
+        }
+        when(screen.pollInput()).thenReturn(ks);
+    }
 
     @BeforeEach
     void setUp() {
@@ -91,7 +100,7 @@ class LanternaGUITest {
 
     @Test
     void getNextAction_Special() throws IOException {
-        // Quit
+        
         mockKey(null, KeyType.Escape);
         assertEquals(GUI.ACTION.QUIT, gui.getNextAction());
 
@@ -107,13 +116,4 @@ class LanternaGUITest {
         assertEquals(GUI.ACTION.NONE, gui.getNextAction());
     }
 
-    // Metodo auxiliar
-    private void mockKey(Character c, KeyType type) throws IOException {
-        KeyStroke ks = mock(KeyStroke.class);
-        when(ks.getKeyType()).thenReturn(type);
-        if (c != null) {
-            when(ks.getCharacter()).thenReturn(c);
-        }
-        when(screen.pollInput()).thenReturn(ks);
-    }
 }
