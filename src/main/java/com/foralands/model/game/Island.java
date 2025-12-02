@@ -39,8 +39,8 @@ public class Island {
     
     public boolean isEmpty(Position position) {
 
-        if (position.getX() < 0 || position.getX() >= width ||
-                position.getY() < 0 || position.getY() >= height) {
+        if (position.getX() < 16 || position.getX() >= width-16 ||
+                position.getY() < 8 || position.getY() >= height-8) {
             return false;
         }
 
@@ -49,6 +49,7 @@ public class Island {
                 return false;
             }
         }
+
 
         return true; 
     }
