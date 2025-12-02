@@ -15,12 +15,11 @@ public class Game {
     private State state;
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
-        this.gui = new LanternaGUI(140,65 );
+        this.gui = new LanternaGUI(100,40);
 
-        // Criar a ilha inicial
-        Island island = new Island(140, 65);
+        Island island = new Island(100, 40);
 
-        // Estado inicial é o único estado: GameState
+
         this.state = new GameState(island);
     }
 

@@ -13,6 +13,7 @@ public class IslandViewer {
     private final TreeViewer treeViewer = new TreeViewer();
 
     public void draw(Island island, GUI gui) {
+        drawWater(gui, island.getWidth(),  island.getHeight());
         drawBackground(island, gui);
         heroViewer.drawElement(island.getHero(), gui);
 
@@ -23,10 +24,20 @@ public class IslandViewer {
 
     private void drawBackground(Island island, GUI gui) {
         gui.drawRectangle(
-                new Position(0, 0),
-                island.getWidth(),
-                island.getHeight(),
+                new Position(16, 8),
+                island.getWidth()-32,
+                island.getHeight()-16,
                 "#D2B48C",
+                ' '
+        );
+    }
+
+    private void drawWater(GUI gui, int width, int height) {
+        gui.drawRectangle(
+                new com.foralands.model.Position(0, 0),
+                width,
+                height,
+                "#76dfff",
                 ' '
         );
     }
