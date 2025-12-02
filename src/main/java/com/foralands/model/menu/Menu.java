@@ -1,0 +1,40 @@
+package com.foralands.model.menu;
+
+import java.util.List;
+
+public abstract class Menu {
+    private List<Entry> entries;
+    private int currentEntry = 0;
+
+    public Menu(List<Entry> entries) {
+        this.entries = entries;
+    }
+
+    public void nextEntry() {
+        currentEntry++;
+        if (currentEntry > entries.size() - 1)
+            currentEntry = 0;
+    }
+
+    public void previousEntry() {
+        currentEntry--;
+        if (currentEntry < 0)
+            currentEntry = entries.size() - 1;
+    }
+
+    public Entry getEntry(int i) {
+        return entries.get(i);
+    }
+
+    public Entry getCurrentEntry() {
+        return entries.get(currentEntry);
+    }
+
+    public boolean isSelected(int i) {
+        return currentEntry == i;
+    }
+
+    public int getNumberEntries() {
+        return this.entries.size();
+    }
+}
