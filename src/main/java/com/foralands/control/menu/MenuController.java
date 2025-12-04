@@ -3,13 +3,14 @@ package com.foralands.control.menu;
 import com.foralands.Game;
 import com.foralands.control.Controller;
 import com.foralands.gui.GUI;
+import com.foralands.model.menu.Entry;
 import com.foralands.model.menu.Menu;
 
 import java.io.IOException;
 
-public class MenuController extends Controller<Menu> {
+public abstract class MenuController<T extends Menu> extends Controller<T> {
 
-    public MenuController(Menu menu) {
+    public MenuController(T menu) {
         super(menu);
     }
 
@@ -22,7 +23,11 @@ public class MenuController extends Controller<Menu> {
             case DOWN:
                 getModel().nextEntry();
                 break;
+            case SELECT:
+                execute(game, getModel().getCurrentEntry());
+                break;
         }
     }
 
+    protected abstract void execute(Game game, Entry entry);
 }

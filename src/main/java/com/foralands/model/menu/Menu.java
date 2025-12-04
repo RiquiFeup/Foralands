@@ -3,11 +3,14 @@ package com.foralands.model.menu;
 import java.util.List;
 
 public abstract class Menu {
+    private final String title;
     private List<Entry> entries;
     private int currentEntry = 0;
 
-    public Menu(List<Entry> entries) {
+    public Menu(String title, List<Entry> entries) {
+        this.title = title;
         this.entries = entries;
+
     }
 
     public void nextEntry() {
@@ -37,4 +40,6 @@ public abstract class Menu {
     public int getNumberEntries() {
         return this.entries.size();
     }
+
+    public String getTitle() { return title;}
 }
