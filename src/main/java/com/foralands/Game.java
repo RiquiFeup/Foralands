@@ -2,7 +2,9 @@ package com.foralands;
 
 import com.foralands.gui.LanternaGUI;
 import com.foralands.model.game.Island;
+import com.foralands.model.menu.MainMenu;
 import com.foralands.states.GameState;
+import com.foralands.states.MainMenuState;
 import com.foralands.states.State;
 
 import java.awt.*;
@@ -15,12 +17,8 @@ public class Game {
     private State state;
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
-        this.gui = new LanternaGUI(100,40);
-
-        Island island = new Island(100, 40);
-
-
-        this.state = new GameState(island);
+        this.gui = new LanternaGUI(100, 40);
+        this.state = new MainMenuState(new MainMenu());
     }
 
     public static void main(String[] args) throws IOException, FontFormatException, URISyntaxException {
