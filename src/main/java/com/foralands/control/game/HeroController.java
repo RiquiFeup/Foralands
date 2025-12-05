@@ -16,32 +16,40 @@ public class HeroController extends Controller<Island> {
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
         // Update step() to call our new local methods
-        if (action == GUI.ACTION.UP) moveUp();
-        if (action == GUI.ACTION.RIGHT) moveRight();
-        if (action == GUI.ACTION.DOWN) moveDown();
-        if (action == GUI.ACTION.LEFT) moveLeft();
+        if (action == GUI.ACTION.UP)
+            moveUp();
+        if (action == GUI.ACTION.RIGHT)
+            moveRight();
+        if (action == GUI.ACTION.DOWN)
+            moveDown();
+        if (action == GUI.ACTION.LEFT)
+            moveLeft();
     }
 
-    private void tryMove(Position next) {
+    private void moveHero(Position next) {
         if (getModel().isEmpty(next)) {
             getModel().getHero().setPosition(next);
         }
     }
 
     private void moveUp() {
-        tryMove(getModel().getHero().getPosition().getUp());
+        moveHero(getModel().getHero().getPosition().getUp());
+        getModel().getHero().setDirection(Hero.Direction.UP);
     }
 
     private void moveRight() {
-        tryMove(getModel().getHero().getPosition().getRight());
+        moveHero(getModel().getHero().getPosition().getRight());
+        getModel().getHero().setDirection(Hero.Direction.RIGHT);
     }
 
     private void moveDown() {
-        tryMove(getModel().getHero().getPosition().getDown());
+        moveHero(getModel().getHero().getPosition().getDown());
+        getModel().getHero().setDirection(Hero.Direction.DOWN);
     }
 
     private void moveLeft() {
-        tryMove(getModel().getHero().getPosition().getLeft());
+        moveHero(getModel().getHero().getPosition().getLeft());
+        getModel().getHero().setDirection(Hero.Direction.LEFT);
     }
 
 }

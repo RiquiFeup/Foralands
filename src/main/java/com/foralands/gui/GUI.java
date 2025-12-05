@@ -9,6 +9,8 @@ public interface GUI {
 
     void drawText(Position position, String text, String color);
 
+    void drawText(Position position, String text, String color, String backgroundColor);
+
     void clear();
 
     void refresh() throws IOException;

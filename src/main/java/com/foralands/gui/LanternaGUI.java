@@ -82,6 +82,14 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
+    public void drawText(Position position, String text, String color, String backgroundColor) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setForegroundColor(TextColor.Factory.fromString(color));
+        tg.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
+        tg.putString(position.getX(), position.getY(), text);
+    }
+
+    @Override
     public void clear() {
         screen.clear();
     }
