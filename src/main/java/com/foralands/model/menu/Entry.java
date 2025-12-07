@@ -1,7 +1,7 @@
 package com.foralands.model.menu;
 
 public class Entry {
-    public enum Type { START_GAME, CREDITS, EXIT}
+    public enum Type { START_GAME, CREDITS,RESUME, MAIN_MENU, EXIT}
 
     private final String text;
     private final Type type;
