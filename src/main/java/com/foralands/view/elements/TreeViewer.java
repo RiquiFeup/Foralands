@@ -7,6 +7,6 @@ public class TreeViewer implements ElementViewer<Tree> {
 
     @Override
     public void drawElement(Tree tree, GUI gui) {
-        gui.drawText(tree.getPosition(), "♣", "#00FF00");
+        gui.drawText(tree.getPosition(), "♣", "#128712", "#D2B48C");
     }
 }
