@@ -19,7 +19,7 @@ public class GameViewer extends Viewer<Island> {
     }
 
     @Override
-    protected void drawElements(GUI gui){
+    public void drawElements(GUI gui){
         islandViewer.draw(getModel(), gui);
     }
 }
