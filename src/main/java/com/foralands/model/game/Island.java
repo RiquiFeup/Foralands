@@ -19,8 +19,10 @@ public class Island {
         this.height = height;
         this.trees = new ArrayList<>();
         this.hero = new Hero(width/2 ,height/2);
-        this.trees.add(new Tree(5, 5));
-        this.trees.add(new Tree(15, 15));
+        for(int i=0; i<(int)(Math.random() * (100 - 50 + 1)) + 50 ; i++){
+            trees.add(new Tree((int)(Math.random() * (width-17 - 16 + 1)) + 16 ,
+                               (int)(Math.random() * (height-9 - 8 + 1)) + 8));
+        }
     }
 
     public int getWidth() {
