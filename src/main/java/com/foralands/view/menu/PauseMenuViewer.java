@@ -20,7 +20,7 @@ public class PauseMenuViewer extends MenuViewer<PauseMenu> {
     @Override
     protected void drawTitle(GUI gui) {
 
-        gui.drawText(new Position(35, 12), getModel().getTitle(), "#FF0000", "#2E2E2E");
+        gui.drawText(new Position(35, 12), getModel().getTitle(), "#FFFF00", "#2E2E2E");
     }
 
     @Override
