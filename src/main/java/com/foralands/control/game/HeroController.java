@@ -24,6 +24,29 @@ public class HeroController extends Controller<Island> {
             moveDown();
         if (action == GUI.ACTION.LEFT)
             moveLeft();
+        if (action == GUI.ACTION.ATTACK)
+            attack();
+    }
+
+    private void attack() {
+        Hero hero = getModel().getHero();
+        Position targetInfo = hero.getPosition();
+
+        targetInfo = switch (hero.getDirection()) {
+            case UP -> targetInfo.getUp();
+            case RIGHT -> targetInfo.getRight();
+            case DOWN -> targetInfo.getDown();
+            case LEFT -> targetInfo.getLeft();
+        };
+
+        var destructible = getModel().getDestructible(targetInfo);
+
+        if (destructible != null) {
+            destructible.decreaseHealth(1);
+            if (destructible.isDestroyed()) {
+                getModel().removeDestructible(destructible);
+            }
+        }
     }
 
     private void moveHero(Position next) {

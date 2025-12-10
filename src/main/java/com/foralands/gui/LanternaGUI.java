@@ -16,7 +16,7 @@ import java.awt.*;
 import java.io.IOException;
 import java.net.URISyntaxException;
 
-public class LanternaGUI implements GUI{
+public class LanternaGUI implements GUI {
 
     private final Screen screen;
 
@@ -45,34 +45,42 @@ public class LanternaGUI implements GUI{
         return screen;
     }
 
-
     @Override
     public ACTION getNextAction() throws IOException {
         KeyStroke key = screen.pollInput();
         KeyType type;
         Character chr;
 
-        if (key == null) return ACTION.NONE;
+        if (key == null)
+            return ACTION.NONE;
 
         type = key.getKeyType();
 
-        if (type == null) return ACTION.NONE;
-        if (type == KeyType.Escape) return ACTION.QUIT;
-        if (type == KeyType.Enter) return ACTION.SELECT;
-        if (type != KeyType.Character) return ACTION.NONE;
+        if (type == null)
+            return ACTION.NONE;
+        if (type == KeyType.Escape)
+            return ACTION.QUIT;
+        if (type == KeyType.Enter)
+            return ACTION.SELECT;
+        if (type != KeyType.Character)
+            return ACTION.NONE;
 
         chr = key.getCharacter();
         chr = Character.toLowerCase(chr);
-        
-        if (chr == 'w') return ACTION.UP;
-        if (chr == 'a') return ACTION.LEFT;
-        if (chr == 's') return ACTION.DOWN;
-        if (chr == 'd') return ACTION.RIGHT;
+
+        if (chr == 'w')
+            return ACTION.UP;
+        if (chr == 'a')
+            return ACTION.LEFT;
+        if (chr == 's')
+            return ACTION.DOWN;
+        if (chr == 'd')
+            return ACTION.RIGHT;
+        if (chr == ' ')
+            return ACTION.ATTACK;
 
         return ACTION.NONE;
     }
-
-
 
     @Override
     public void drawText(Position position, String text, String color) {
@@ -112,7 +120,6 @@ public class LanternaGUI implements GUI{
         tg.fillRectangle(
                 new TerminalPosition(position.getX(), position.getY()),
                 new TerminalSize(width, height),
-                character
-        );
+                character);
     }
 }
