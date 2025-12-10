@@ -21,7 +21,6 @@ public class Inventory {
             for (Item item : items) {
                 if (item instanceof Resource && item.getName().equals(newRes.getName())) {
                     ((Resource) item).addQuantity(newRes.getQuantity());
-                    System.out.println("🎒 [Stack] Atualizado: " + item.toString());
                     return;
                 }
             }
@@ -30,9 +29,6 @@ public class Inventory {
 
         if (items.size() < capacity) {
             items.add(newItem);
-            System.out.println("🎒 [Novo] Adicionado: " + newItem.getName());
-        } else {
-            System.out.println("⚠️ Inventário Cheio! O item " + newItem.getName() + " perdeu-se.");
         }
     }
 

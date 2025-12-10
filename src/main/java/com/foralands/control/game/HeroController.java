@@ -75,14 +75,8 @@ public class HeroController extends Controller<Island> {
                     Item loot = ((Lootable) destructible).getLoot();
 
                     if (loot != null) {
-                        System.out.println("DEBUG: Tentar adicionar " + loot.getName());
-
                         hero.getInventory().add(loot);
-                    } else {
-                        System.out.println("DEBUG: O getLoot() retornou null!");
                     }
-
-
                 }
             }
 

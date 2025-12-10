@@ -34,9 +34,5 @@ public class InventoryController extends MenuController<InventoryMenu> {
 
         Item selectedItem = getModel().getSelectedItem();
 
-        if (selectedItem != null) {
-            System.out.println("Selecionaste: " + selectedItem.getName());
-
-        }
     }
 }
