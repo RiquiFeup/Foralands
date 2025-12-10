@@ -1,0 +1,51 @@
+package com.foralands.model.game.dungeon;
+
+import com.foralands.model.Position;
+import com.foralands.model.game.elements.Hero;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class Dungeon {
+    private final int width;
+    private final int height;
+
+    private final Hero hero;
+    private final Set<Position> floorTiles = new HashSet<>();
+    private final Set<Position> blockedTiles = new HashSet<>();
+
+    public Dungeon(int width, int height) {
+        this.width = width;
+        this.height = height;
+
+        this.hero = new Hero(width / 2, height / 2);
+    }
+
+    public void addFloor(int x, int y) {
+        floorTiles.add(new Position(x, y));
+    }
+
+    public void addWall(int x, int y) {
+        Position p = new Position(x, y);
+        floorTiles.add(p);
+        blockedTiles.add(p);
+    }
+    public boolean isEmpty(Position pos) {
+        int x = pos.getX(), y = pos.getY();
+
+        if (x < 0 || x >= width || y < 0 || y >= height) return false;
+
+        if (!floorTiles.contains(pos)) return false;
+
+        if (blockedTiles.contains(pos)) return false;
+
+        return true;
+    }
+
+    public void setHeroSpawn(int x, int y) {
+        hero.setPosition(new Position(x, y));
+        floorTiles.add(hero.getPosition());
+    }
+
+}
+
