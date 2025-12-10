@@ -9,6 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Island {
+    public static final int PADDING_X = 16;
+    public static final int PADDING_Y = 8;
+    private static final int MIN_TREES = 50;
+    private static final int MAX_TREES = 100;
+
     private final int width;
     private final int height;
     private final Hero hero;
@@ -19,9 +24,9 @@ public class Island {
         this.height = height;
         this.trees = new ArrayList<>();
         this.hero = new Hero(width / 2, height / 2);
-        for (int i = 0; i < (int) (Math.random() * (100 - 50 + 1)) + 50; i++) {
-            trees.add(new Tree((int) (Math.random() * (width - 17 - 16 + 1)) + 16,
-                    (int) (Math.random() * (height - 9 - 8 + 1)) + 8));
+        for (int i = 0; i < (int) (Math.random() * (MAX_TREES - MIN_TREES + 1)) + MIN_TREES; i++) {
+            trees.add(new Tree((int) (Math.random() * (width - 2 * PADDING_X)) + PADDING_X,
+                    (int) (Math.random() * (height - 2 * PADDING_Y)) + PADDING_Y));
         }
     }
 
@@ -43,8 +48,8 @@ public class Island {
 
     public boolean isEmpty(Position position) {
 
-        if (position.getX() < 16 || position.getX() >= width - 16 ||
-                position.getY() < 8 || position.getY() >= height - 8) {
+        if (position.getX() < PADDING_X || position.getX() >= width - PADDING_X ||
+                position.getY() < PADDING_Y || position.getY() >= height - PADDING_Y) {
             return false;
         }
 
