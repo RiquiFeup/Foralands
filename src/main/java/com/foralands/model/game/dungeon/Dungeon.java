@@ -21,6 +21,27 @@ public class Dungeon {
         this.hero = new Hero(width / 2, height / 2);
     }
 
+    public int getHeight() {
+        return height;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public Hero getHero() {
+        return hero;
+    }
+
+
+    public boolean getFloorTiles(Position position) {
+        return floorTiles.contains(position);
+    }
+
+    public boolean getBlockedTiles(Position position) {
+        return blockedTiles.contains(position);
+    }
+
     public void addFloor(int x, int y) {
         floorTiles.add(new Position(x, y));
     }
