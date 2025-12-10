@@ -33,6 +33,10 @@ public abstract class Menu {
         return entries.get(currentEntry);
     }
 
+    public int getCurrentEntryIndex() {
+        return currentEntry;
+    }
+
     public boolean isSelected(int i) {
         return currentEntry == i;
     }

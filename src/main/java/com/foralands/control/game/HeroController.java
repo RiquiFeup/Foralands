@@ -11,6 +11,9 @@ import com.foralands.model.game.elements.Tree;
 import com.foralands.model.game.items.Axe;
 import com.foralands.model.game.items.Item;
 import com.foralands.model.game.items.Sword;
+import com.foralands.model.menu.InventoryMenu;
+import com.foralands.states.GameState;
+import com.foralands.states.InventoryState;
 
 public class HeroController extends Controller<Island> {
 
@@ -20,7 +23,7 @@ public class HeroController extends Controller<Island> {
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
-        // Update step() to call our new local methods
+
         if (action == GUI.ACTION.UP)
             moveUp();
         if (action == GUI.ACTION.RIGHT)
@@ -31,6 +34,19 @@ public class HeroController extends Controller<Island> {
             moveLeft();
         if (action == GUI.ACTION.ATTACK)
             attack();
+        if (action == GUI.ACTION.INVENTORY) {
+            openInventory(game);
+        }
+    }
+
+    private void openInventory(Game game) {
+
+        InventoryMenu menuModel = new InventoryMenu(getModel().getHero().getInventory());
+
+        if (game.getState() instanceof GameState currentState) {
+
+            game.setState(new InventoryState(menuModel, currentState));
+        }
     }
 
     private void attack() {
@@ -57,6 +73,14 @@ public class HeroController extends Controller<Island> {
                 
                 if (destructible instanceof Lootable) {
                     Item loot = ((Lootable) destructible).getLoot();
+
+                    if (loot != null) {
+                        System.out.println("DEBUG: Tentar adicionar " + loot.getName());
+
+                        hero.getInventory().add(loot);
+                    } else {
+                        System.out.println("DEBUG: O getLoot() retornou null!");
+                    }
 
 
                 }
