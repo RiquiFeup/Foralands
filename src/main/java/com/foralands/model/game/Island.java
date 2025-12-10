@@ -2,11 +2,11 @@ package com.foralands.model.game;
 
 import com.foralands.model.game.elements.Tree;
 import com.foralands.model.game.elements.Hero;
+import com.foralands.model.game.elements.Destructible;
 
 import com.foralands.model.Position;
 import java.util.ArrayList;
 import java.util.List;
-
 
 public class Island {
     private final int width;
@@ -18,10 +18,10 @@ public class Island {
         this.width = width;
         this.height = height;
         this.trees = new ArrayList<>();
-        this.hero = new Hero(width/2 ,height/2);
-        for(int i=0; i<(int)(Math.random() * (100 - 50 + 1)) + 50 ; i++){
-            trees.add(new Tree((int)(Math.random() * (width-17 - 16 + 1)) + 16 ,
-                               (int)(Math.random() * (height-9 - 8 + 1)) + 8));
+        this.hero = new Hero(width / 2, height / 2);
+        for (int i = 0; i < (int) (Math.random() * (100 - 50 + 1)) + 50; i++) {
+            trees.add(new Tree((int) (Math.random() * (width - 17 - 16 + 1)) + 16,
+                    (int) (Math.random() * (height - 9 - 8 + 1)) + 8));
         }
     }
 
@@ -37,12 +37,14 @@ public class Island {
         return trees;
     }
 
-    public Hero getHero() { return hero; }
-    
+    public Hero getHero() {
+        return hero;
+    }
+
     public boolean isEmpty(Position position) {
 
-        if (position.getX() < 16 || position.getX() >= width-16 ||
-                position.getY() < 8 || position.getY() >= height-8) {
+        if (position.getX() < 16 || position.getX() >= width - 16 ||
+                position.getY() < 8 || position.getY() >= height - 8) {
             return false;
         }
 
@@ -52,7 +54,21 @@ public class Island {
             }
         }
 
+        return true;
+    }
 
-        return true; 
+    public Destructible getDestructible(Position position) {
+        for (Tree tree : trees) {
+            if (tree.getPosition().equals(position)) {
+                return tree;
+            }
+        }
+        return null;
+    }
+
+    public void removeDestructible(Destructible destructible) {
+        if (destructible instanceof Tree) {
+            trees.remove((Tree) destructible);
+        }
     }
 }
