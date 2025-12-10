@@ -6,8 +6,10 @@ import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.Island;
 import com.foralands.model.game.elements.Hero;
+import com.foralands.model.game.elements.Lootable;
 import com.foralands.model.game.elements.Tree;
 import com.foralands.model.game.items.Axe;
+import com.foralands.model.game.items.Item;
 import com.foralands.model.game.items.Sword;
 
 public class HeroController extends Controller<Island> {
@@ -45,31 +47,25 @@ public class HeroController extends Controller<Island> {
         var destructible = getModel().getDestructible(targetInfo);
 
         if (destructible != null) {
-            int finalDamage = calculateDamage(hero, destructible);
+            int finalDamage = hero.getDamage(destructible);
 
             destructible.decreaseHealth(finalDamage);
+
+
             if (destructible.isDestroyed()) {
                 getModel().removeDestructible(destructible);
+                
+                if (destructible instanceof Lootable) {
+                    Item loot = ((Lootable) destructible).getLoot();
+
+
+                }
             }
+
+
         }
     }
 
-
-    private int calculateDamage(Hero hero, Object target) {
-
-        int damage = hero.getDamage();
-
-        var equipped = hero.getEquipped();
-
-        if (target instanceof Tree) {
-            if (equipped instanceof Axe) {
-                damage *= 3;
-            } else {
-                damage = 1;
-            }
-        }
-        return damage;
-    }
 
     private void moveHero(Position next) {
         if (getModel().isEmpty(next)) {
