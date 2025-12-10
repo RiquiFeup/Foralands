@@ -32,14 +32,16 @@ public class Hero extends Destructible {
 
     public void setEquipped(Equipment equipment) { this.equipped = equipment; }
 
-    public int getDamage() {
+
+
+    public int getDamage(Destructible target) {
 
         if (equipped == null) {
             return 1;
         }
 
         if (equipped instanceof Tool) {
-            return ((Tool) equipped).getDamage();
+            return ((Tool) equipped).calculateDamageAgainst(target);
         }
 
         return 1;

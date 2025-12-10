@@ -1,5 +1,7 @@
 package com.foralands.model.game.items;
 
+import com.foralands.model.game.elements.Destructible;
+
 public abstract class Tool extends Equipment {
     private final int damage;
 
@@ -9,5 +11,9 @@ public abstract class Tool extends Equipment {
     }
 
     public int getDamage() { return damage; }
+
+    public int calculateDamageAgainst(Destructible target) {
+        return damage;
+    }
 
 }
