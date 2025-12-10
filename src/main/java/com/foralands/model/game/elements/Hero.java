@@ -2,9 +2,13 @@ package com.foralands.model.game.elements;
 
 import com.foralands.model.Position;
 import com.foralands.model.game.elements.Element;
+import com.foralands.model.game.items.Equipment;
+import com.foralands.model.game.items.Tool;
 
 public class Hero extends Destructible {
     private Direction direction;
+    private Equipment equipped;
+
 
     public enum Direction {
         UP, DOWN, LEFT, RIGHT
@@ -13,6 +17,7 @@ public class Hero extends Destructible {
     public Hero(int x, int y) {
         super(x, y, 100);
         this.direction = Direction.UP;
+        this.equipped = null;
     }
 
     public Direction getDirection() {
@@ -21,5 +26,22 @@ public class Hero extends Destructible {
 
     public void setDirection(Direction direction) {
         this.direction = direction;
+    }
+
+    public Equipment getEquipped() { return equipped; }
+
+    public void setEquipped(Equipment equipment) { this.equipped = equipment; }
+
+    public int getDamage() {
+
+        if (equipped == null) {
+            return 1;
+        }
+
+        if (equipped instanceof Tool) {
+            return ((Tool) equipped).getDamage();
+        }
+
+        return 1;
     }
 }
