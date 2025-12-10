@@ -1,0 +1,45 @@
+package com.foralands.view.game;
+
+import com.foralands.gui.GUI;
+import com.foralands.model.Position;
+import com.foralands.model.game.Island;
+import com.foralands.model.game.dungeon.Dungeon;
+import com.foralands.view.Viewer;
+import com.foralands.view.elements.HeroViewer;
+
+public class DungeonViewer {
+
+    private final HeroViewer heroViewer = new HeroViewer();
+
+    public void draw(Dungeon dungeon, GUI gui) {
+        drawVoidBackground(gui, dungeon.getWidth(), dungeon.getHeight());
+        drawDungeon(dungeon, gui);
+        heroViewer.drawElement(dungeon.getHero(), gui);
+    }
+
+    private void drawVoidBackground(GUI gui, int width, int height) {
+        gui.drawRectangle(
+                new Position(0, 0),
+                width,
+                height,
+                "#202020",
+                ' '
+        );
+    }
+
+    private void drawDungeon(Dungeon dungeon, GUI gui) {
+        for (int y = 0; y < dungeon.getHeight(); y++) {
+            for (int x = 0; x < dungeon.getWidth(); x++) {
+
+                Position p = new Position(x, y);
+
+                if (dungeon.getFloorTiles(p)) {
+                    gui.drawText(p, " ", "#6e6e6e", "#6e6e6e");
+                }
+                else if (dungeon.getBlockedTiles(p)) {
+                    gui.drawText(p, "#", "#bfbfbf", "#6e6e6e");
+                }
+            }
+        }
+    }
+}
