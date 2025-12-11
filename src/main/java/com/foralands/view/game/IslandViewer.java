@@ -4,6 +4,7 @@ import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.Island;
 import com.foralands.model.game.elements.Tree;
+import com.foralands.view.elements.BoatViewer;
 import com.foralands.view.elements.HeroViewer;
 import com.foralands.view.elements.TreeViewer;
 
@@ -11,11 +12,13 @@ public class IslandViewer {
 
     private final HeroViewer heroViewer = new HeroViewer();
     private final TreeViewer treeViewer = new TreeViewer();
+    private final BoatViewer boatViewer = new BoatViewer();
 
     public void draw(Island island, GUI gui) {
         drawWater(gui, island.getWidth(), island.getHeight());
         drawBackground(island, gui);
         heroViewer.drawElement(island.getHero(), gui);
+        boatViewer.drawElement(island.getBoat(), gui);
 
         for (Tree t : island.getTrees()) {
             treeViewer.drawElement(t, gui);

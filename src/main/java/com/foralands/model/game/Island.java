@@ -1,5 +1,6 @@
 package com.foralands.model.game;
 
+import com.foralands.model.game.elements.Boat;
 import com.foralands.model.game.elements.Tree;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Destructible;
@@ -18,10 +19,12 @@ public class Island {
     private final int height;
     private final Hero hero;
     private final List<Tree> trees;
+    private final Boat boat;
 
     public Island(int width, int height) {
         this.width = width;
         this.height = height;
+        this.boat = new Boat(new Position(width-PADDING_X-3, PADDING_Y));
         this.trees = new ArrayList<>();
         this.hero = new Hero(width / 2, height / 2);
         for (int i = 0; i < (int) (Math.random() * (MAX_TREES - MIN_TREES + 1)) + MIN_TREES; i++) {
@@ -46,6 +49,11 @@ public class Island {
         return hero;
     }
 
+    public Boat getBoat() {
+        return boat;
+    }
+
+
     public boolean isEmpty(Position position) {
 
         if (position.getX() < PADDING_X || position.getX() >= width - PADDING_X ||
@@ -59,7 +67,7 @@ public class Island {
             }
         }
 
-        return true;
+        return !boat.getPosition().equals(position);
     }
 
     public Destructible getDestructible(Position position) {
