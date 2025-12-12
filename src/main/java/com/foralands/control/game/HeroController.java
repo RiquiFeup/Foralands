@@ -7,12 +7,9 @@ import com.foralands.model.Position;
 import com.foralands.model.game.Island;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Lootable;
-import com.foralands.model.game.elements.Tree;
-import com.foralands.model.game.items.Axe;
 import com.foralands.model.game.items.Item;
-import com.foralands.model.game.items.Sword;
 import com.foralands.model.menu.InventoryMenu;
-import com.foralands.states.GameState;
+import com.foralands.states.IslandState;
 import com.foralands.states.InventoryState;
 
 public class HeroController extends Controller<Island> {
@@ -43,7 +40,7 @@ public class HeroController extends Controller<Island> {
 
         InventoryMenu menuModel = new InventoryMenu(getModel().getHero().getInventory());
 
-        if (game.getState() instanceof GameState currentState) {
+        if (game.getState() instanceof IslandState currentState) {
 
             game.setState(new InventoryState(menuModel, currentState));
         }

@@ -11,7 +11,7 @@ public class InventoryState extends State<InventoryMenu> {
     private final InventoryController controller;
     private final InventoryViewer viewer;
 
-    public InventoryState(InventoryMenu model, GameState previousState) {
+    public InventoryState(InventoryMenu model, IslandState previousState) {
         super(model);
 
         this.controller = new InventoryController(model, previousState);
