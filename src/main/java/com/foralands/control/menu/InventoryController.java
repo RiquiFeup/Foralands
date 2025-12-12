@@ -5,16 +5,16 @@ import com.foralands.gui.GUI;
 import com.foralands.model.game.items.Item;
 import com.foralands.model.menu.Entry;
 import com.foralands.model.menu.InventoryMenu;
-import com.foralands.states.GameState;
+import com.foralands.states.IslandState;
 
 import java.io.IOException;
 
 
 public class InventoryController extends MenuController<InventoryMenu> {
 
-    private final GameState previousState;
+    private final IslandState previousState;
 
-    public InventoryController(InventoryMenu menu, GameState previousState) {
+    public InventoryController(InventoryMenu menu, IslandState previousState) {
         super(menu);
         this.previousState = previousState;
     }

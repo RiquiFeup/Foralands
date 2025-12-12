@@ -2,18 +2,26 @@ package com.foralands.view.game;
 
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
-import com.foralands.model.game.Island;
 import com.foralands.model.game.dungeon.Dungeon;
 import com.foralands.view.Viewer;
 import com.foralands.view.elements.HeroViewer;
 
-public class DungeonViewer {
+public class DungeonViewer extends Viewer<Dungeon>{
 
     private final HeroViewer heroViewer = new HeroViewer();
 
-    public void draw(Dungeon dungeon, GUI gui) {
+    public DungeonViewer(Dungeon dungeon) {
+        super(dungeon);
+    }
+
+    @Override
+    public void drawElements(GUI gui) {
+        drawDungeon(getModel(), gui);
+    }
+
+    public void drawDungeon(Dungeon dungeon, GUI gui) {
         drawVoidBackground(gui, dungeon.getWidth(), dungeon.getHeight());
-        drawDungeon(dungeon, gui);
+        drawGround(dungeon, gui);
         heroViewer.drawElement(dungeon.getHero(), gui);
     }
 
@@ -27,7 +35,7 @@ public class DungeonViewer {
         );
     }
 
-    private void drawDungeon(Dungeon dungeon, GUI gui) {
+    private void drawGround(Dungeon dungeon, GUI gui) {
         for (int y = 0; y < dungeon.getHeight(); y++) {
             for (int x = 0; x < dungeon.getWidth(); x++) {
 

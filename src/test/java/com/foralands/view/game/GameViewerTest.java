@@ -38,6 +38,6 @@ class GameViewerTest {
     @Test
     void drawElementsTest() throws IOException {
         viewer.draw(gui);
-        verify(islandViewer, times(1)).draw(island, gui);
+        verify(islandViewer, times(1)).drawIsland(island, gui);
     }
 }

@@ -4,22 +4,20 @@ import com.foralands.gui.GUI;
 import com.foralands.model.game.Island;
 import com.foralands.view.Viewer;
 
+import java.io.IOException;
 
-public class GameViewer extends Viewer<Island> {
 
-    private IslandViewer islandViewer = new IslandViewer();
+public class GameViewer<T> extends Viewer<T> {
 
-    public GameViewer(Island island) {
-        super(island);
-    }
+    private final Viewer<T> worldViewer;
 
-    public GameViewer(Island island, IslandViewer islandViewer) {
-        super(island);
-        this.islandViewer = islandViewer;
+    public GameViewer(T model, Viewer<T> worldViewer) {
+        super(model);
+        this.worldViewer = worldViewer;
     }
 
     @Override
-    public void drawElements(GUI gui){
-        islandViewer.draw(getModel(), gui);
+    public void drawElements(GUI gui) throws IOException {
+        worldViewer.draw(gui);
     }
 }

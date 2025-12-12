@@ -23,7 +23,7 @@ public class GameStateTest {
     private Controller<Island> controllerMock;
     private GameViewer viewerMock;
 
-    private GameState state;
+    private IslandState state;
 
     @BeforeEach
     public void setup() {
@@ -39,7 +39,7 @@ public class GameStateTest {
     public void gameStateStep() throws IOException {
 
         when(gui.getNextAction()).thenReturn(GUI.ACTION.NONE);
-        state = new GameState(model) {
+        state = new IslandState(model) {
             @Override
             protected GameViewer getViewer() {
                 return viewerMock;
