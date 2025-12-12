@@ -1,12 +1,13 @@
 package com.foralands.model.game.dungeon;
 
 import com.foralands.model.Position;
+import com.foralands.model.game.HeroEnvironment;
 import com.foralands.model.game.elements.Hero;
 
 import java.util.HashSet;
 import java.util.Set;
 
-public class Dungeon {
+public class Dungeon implements HeroEnvironment {
     private final int width;
     private final int height;
 
@@ -29,10 +30,10 @@ public class Dungeon {
         return width;
     }
 
+    @Override
     public Hero getHero() {
         return hero;
     }
-
 
     public boolean getFloorTiles(Position position) {
         return floorTiles.contains(position);
@@ -51,6 +52,7 @@ public class Dungeon {
         floorTiles.add(p);
         blockedTiles.add(p);
     }
+    @Override
     public boolean isEmpty(Position pos) {
         int x = pos.getX(), y = pos.getY();
 
