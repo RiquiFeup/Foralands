@@ -6,6 +6,8 @@ import com.foralands.gui.GUI;
 import com.foralands.model.game.Island;
 import com.foralands.model.menu.PauseMenu;
 import com.foralands.states.PauseMenuState;
+import com.foralands.states.DeathMenuState;
+import com.foralands.model.menu.DeathMenu;
 
 import java.io.IOException;
 
@@ -17,7 +19,6 @@ public class IslandController extends Controller<Island> {
         this.heroController = new HeroController(island);
     }
 
-
     public IslandController(Island island, HeroController heroController) {
         super(island);
         this.heroController = heroController;
@@ -28,9 +29,11 @@ public class IslandController extends Controller<Island> {
 
         if (action == GUI.ACTION.QUIT) {
             game.setState(new PauseMenuState(new PauseMenu(), game.getState()));
-        }
-        else {
+        } else {
             heroController.step(game, action, time);
+            if (getModel().getHero().getHealth() <= 0) {
+                game.setState(new DeathMenuState(new DeathMenu()));
+            }
         }
     }
 }
