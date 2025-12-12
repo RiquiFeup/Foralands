@@ -9,7 +9,7 @@ import com.foralands.model.Position;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Island {
+public class Island implements HeroEnvironment{
     public static final int PADDING_X = 16;
     public static final int PADDING_Y = 8;
     private static final int MIN_TREES = 50;
@@ -45,6 +45,7 @@ public class Island {
         return trees;
     }
 
+    @Override
     public Hero getHero() {
         return hero;
     }
@@ -53,7 +54,7 @@ public class Island {
         return boat;
     }
 
-
+    @Override
     public boolean isEmpty(Position position) {
 
         if (position.getX() < PADDING_X || position.getX() >= width - PADDING_X ||
