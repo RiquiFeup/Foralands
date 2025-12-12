@@ -5,6 +5,7 @@ import com.foralands.control.game.IslandController;
 import com.foralands.model.game.Island;
 import com.foralands.view.Viewer;
 import com.foralands.view.game.GameViewer;
+import com.foralands.view.game.IslandViewer;
 
 public class IslandState extends State<Island> {
 
@@ -14,7 +15,7 @@ public class IslandState extends State<Island> {
 
     @Override
     protected Viewer<Island> getViewer() {
-        return new GameViewer(getModel());
+        return new GameViewer<>(getModel(), new IslandViewer(getModel()));
     }
 
     @Override
