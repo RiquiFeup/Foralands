@@ -80,6 +80,8 @@ public class LanternaGUI implements GUI {
             return ACTION.ATTACK;
         if (chr == 'i')
             return ACTION.INVENTORY;
+        if (chr == 'p')
+            return ACTION.SHOP;
 
         return ACTION.NONE;
     }

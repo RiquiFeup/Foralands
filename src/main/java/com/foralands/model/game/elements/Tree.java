@@ -11,7 +11,7 @@ public class Tree extends Destructible implements Lootable {
 
     @Override
     public Item getLoot() {
-        return new Resource("Wood", 2);
+        return new Resource("Wood", 1);
     }
 
 }

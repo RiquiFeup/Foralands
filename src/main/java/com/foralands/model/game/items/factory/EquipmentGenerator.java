@@ -19,10 +19,10 @@ public class EquipmentGenerator implements ItemGenerator {
             Tool t = (Tool) prototype;
 
             if (prototype instanceof Axe)
-                return new Axe(t.getName(), t.getPrice(), t.getDamage());
+                return new Axe(t.getName(), t.getDamage());
 
             if (prototype instanceof Sword)
-                return new Sword(t.getName(), t.getPrice(), t.getDamage());
+                return new Sword(t.getName(), t.getDamage());
         }
 
         return null;

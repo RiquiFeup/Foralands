@@ -5,8 +5,8 @@ import com.foralands.model.game.elements.Destructible;
 public abstract class Tool extends Equipment {
     private final int damage;
 
-    public Tool(String name, int price, int damage) {
-        super(name, price);
+    public Tool(String name, int damage) {
+        super(name);
         this.damage = damage;
     }
 
@@ -15,5 +15,4 @@ public abstract class Tool extends Equipment {
     public int calculateDamageAgainst(Destructible target) {
         return damage;
     }
-
 }

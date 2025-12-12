@@ -7,10 +7,13 @@ import com.foralands.model.Position;
 import com.foralands.model.game.Island;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Lootable;
+import com.foralands.model.game.items.Inventory;
 import com.foralands.model.game.items.Item;
 import com.foralands.model.menu.InventoryMenu;
+import com.foralands.model.menu.ShopMenu;
 import com.foralands.states.IslandState;
 import com.foralands.states.InventoryState;
+import com.foralands.states.ShopState;
 
 public class HeroController extends Controller<Island> {
 
@@ -34,6 +37,23 @@ public class HeroController extends Controller<Island> {
         if (action == GUI.ACTION.INVENTORY) {
             openInventory(game);
         }
+        if (action == GUI.ACTION.SHOP){
+            openShop(game);
+        }
+
+    }
+
+
+
+    private void openShop(Game game) {
+        Inventory playerInventory = getModel().getHero().getInventory();
+
+        ShopMenu menuModel = new ShopMenu(playerInventory);
+
+        if (game.getState() instanceof IslandState currentState) {
+
+            game.setState(new ShopState(menuModel, currentState));
+        }
     }
 
     private void openInventory(Game game) {
@@ -45,6 +65,8 @@ public class HeroController extends Controller<Island> {
             game.setState(new InventoryState(menuModel, currentState));
         }
     }
+
+
 
     private void attack() {
         Hero hero = getModel().getHero();
