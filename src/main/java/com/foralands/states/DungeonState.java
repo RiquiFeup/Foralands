@@ -1,6 +1,7 @@
 package com.foralands.states;
 
 import com.foralands.control.Controller;
+import com.foralands.control.game.DungeonController;
 import com.foralands.model.game.dungeon.Dungeon;
 import com.foralands.view.Viewer;
 import com.foralands.view.game.DungeonViewer;
