@@ -1,7 +1,9 @@
 package com.foralands.model.menu;
 
 public class Entry {
-    public enum Type { START_GAME, CREDITS,RESUME, MAIN_MENU, EXIT, NONE}
+    public enum Type {
+        START_GAME, CREDITS, RESUME, MAIN_MENU, EXIT, PLAY_AGAIN, NONE
+    }
 
     private final String text;
     private final Type type;
@@ -15,7 +17,6 @@ public class Entry {
         this.text = text;
         this.type = Type.NONE;
     }
-
 
     public String getText() {
         return text;
