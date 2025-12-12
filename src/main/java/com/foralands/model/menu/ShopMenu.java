@@ -47,13 +47,13 @@ public class ShopMenu extends Menu {
 
         items.add(ShopFactory.create(
                 "Sword",
-                new Sword("Wooden Sword", 5),
+                new Sword("Wooden Sword", 1),
                 new Resource("Wood", 10)
         ));
 
         items.add(ShopFactory.create(
                 "Axe",
-                new Axe("Wooden Axe", 3),
+                new Axe("Wooden Axe", 1),
                 new Resource("Wood", 15)
         ));
 
