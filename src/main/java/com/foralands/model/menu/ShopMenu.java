@@ -1,0 +1,89 @@
+package com.foralands.model.menu;
+
+import com.foralands.model.game.items.*;
+import com.foralands.model.menu.factory.ShopFactory;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ShopMenu extends Menu {
+
+    private final Inventory playerInventory;
+    private final List<ShopItem> shopItems;
+
+    public ShopMenu(Inventory playerInventory) {
+
+        super("SHOP", generateEntries());
+        this.playerInventory = playerInventory;
+        this.shopItems = createShopItems();
+    }
+
+
+    private static List<Entry> generateEntries() {
+        List<Entry> entries = new ArrayList<>();
+
+        List<ShopItem> itemList = createShopItems();
+
+        for (ShopItem item : itemList) {
+
+            StringBuilder priceStr = new StringBuilder("[");
+            List<Resource> priceList = item.getPrice();
+
+            for (int i = 0; i < priceList.size(); i++) {
+                Resource r = priceList.get(i);
+                priceStr.append(r.getQuantity()).append(" ").append(r.getName());
+                if (i < priceList.size() - 1) priceStr.append(", ");
+            }
+            priceStr.append("]");
+
+            entries.add(new Entry(item.getName() + " " + priceStr));
+        }
+        return entries;
+    }
+
+
+    private static List<ShopItem> createShopItems() {
+        List<ShopItem> items = new ArrayList<>();
+
+        items.add(ShopFactory.create(
+                "Sword",
+                new Sword("Wooden Sword", 5),
+                new Resource("Wood", 10)
+        ));
+
+        items.add(ShopFactory.create(
+                "Axe",
+                new Axe("Wooden Axe", 3),
+                new Resource("Wood", 15)
+        ));
+
+        return items;
+    }
+
+    public ShopItem getSelectedItem() {
+        int index = getCurrentEntryIndex();
+        if (index >= 0 && index < shopItems.size()) {
+            return shopItems.get(index);
+        }
+        return null;
+    }
+
+    public Inventory getPlayerInventory() {
+        return playerInventory;
+    }
+
+    public List<ShopItem> getShopItems() {
+        return shopItems;
+    }
+
+    public boolean canAfford(ShopItem item) {
+        return playerInventory.hasResources(item.getPrice());
+    }
+
+    public void buyItem(ShopItem item) {
+        if (canAfford(item)) {
+            playerInventory.removeRecipeItems(item.getPrice());
+            playerInventory.add(item.getItem());
+        }
+    }
+}

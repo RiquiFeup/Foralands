@@ -1,0 +1,48 @@
+package com.foralands.control.menu;
+
+import com.foralands.Game;
+import com.foralands.control.Controller;
+import com.foralands.gui.GUI;
+import com.foralands.model.menu.ShopItem;
+import com.foralands.model.menu.ShopMenu;
+import com.foralands.states.State;
+
+import java.io.IOException;
+
+public class ShopController extends Controller<ShopMenu> {
+
+    private final State previousState;
+
+    public ShopController(ShopMenu menu, State previousState) {
+        super(menu);
+        this.previousState = previousState;
+    }
+
+    @Override
+    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+        switch (action) {
+            case UP:
+                getModel().previousEntry();
+                break;
+            case DOWN:
+                getModel().nextEntry();
+                break;
+            case SELECT:
+                buySelectedItem();
+                break;
+            case QUIT:
+                game.setState(previousState);
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void buySelectedItem() {
+        ShopItem item = getModel().getSelectedItem();
+
+        if (item != null && getModel().canAfford(item)) {
+            getModel().buyItem(item);
+        }
+    }
+}

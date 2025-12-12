@@ -4,8 +4,8 @@ import com.foralands.model.game.elements.Destructible;
 import com.foralands.model.game.elements.Tree;
 
 public class Axe extends Tool {
-    public Axe(String name, int price, int damage) {
-        super(name, price, damage);
+    public Axe(String name, int damage) {
+        super(name, damage);
     }
 
     @Override
