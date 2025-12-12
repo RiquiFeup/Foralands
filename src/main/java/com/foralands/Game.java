@@ -1,9 +1,7 @@
 package com.foralands;
 
 import com.foralands.gui.LanternaGUI;
-import com.foralands.model.game.Island;
 import com.foralands.model.menu.MainMenu;
-import com.foralands.states.GameState;
 import com.foralands.states.MainMenuState;
 import com.foralands.states.State;
 
