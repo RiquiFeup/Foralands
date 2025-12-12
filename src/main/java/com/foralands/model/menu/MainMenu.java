@@ -6,7 +6,7 @@ public class MainMenu extends Menu {
     public MainMenu() {
         super("FORALANDS", Arrays.asList(
                 new Entry("Start Game", Entry.Type.START_GAME),
-                new Entry("Rules & Credits", Entry.Type.CREDITS),
+                new Entry("Rules & Credits", Entry.Type.RULES),
                 new Entry("Exit", Entry.Type.EXIT)
         ));
     }
