@@ -14,6 +14,7 @@ public class IslandViewer extends Viewer<Island> {
     private final HeroViewer heroViewer = new HeroViewer();
     private final TreeViewer treeViewer = new TreeViewer();
     private final BoatViewer boatViewer = new BoatViewer();
+    private final HUDViewer hudViewer = new HUDViewer();
 
     public IslandViewer(Island island) {
         super(island);
@@ -33,6 +34,8 @@ public class IslandViewer extends Viewer<Island> {
         for (Tree t : island.getTrees()) {
             treeViewer.drawElement(t, gui);
         }
+
+        hudViewer.draw(island.getHero(), gui);
     }
 
     private void drawBackground(Island island, GUI gui) {

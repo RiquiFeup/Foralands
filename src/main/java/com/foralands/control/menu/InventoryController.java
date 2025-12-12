@@ -7,8 +7,9 @@ import com.foralands.model.menu.Entry;
 import com.foralands.model.menu.InventoryMenu;
 import com.foralands.states.IslandState;
 
-import java.io.IOException;
+import com.foralands.model.game.items.Equipment;
 
+import java.io.IOException;
 
 public class InventoryController extends MenuController<InventoryMenu> {
 
@@ -34,5 +35,9 @@ public class InventoryController extends MenuController<InventoryMenu> {
 
         Item selectedItem = getModel().getSelectedItem();
 
+        if (selectedItem instanceof Equipment) {
+            previousState.getModel().getHero().setEquipped((Equipment) selectedItem);
+            game.setState(previousState);
+        }
     }
 }
