@@ -5,17 +5,16 @@ import com.foralands.gui.GUI;
 import com.foralands.model.game.items.Item;
 import com.foralands.model.menu.Entry;
 import com.foralands.model.menu.InventoryMenu;
-import com.foralands.states.IslandState;
-
 import com.foralands.model.game.items.Equipment;
-
 import java.io.IOException;
+import com.foralands.states.State;
+import com.foralands.model.game.HeroEnvironment;
 
 public class InventoryController extends MenuController<InventoryMenu> {
 
-    private final IslandState previousState;
+    private final State<?> previousState;
 
-    public InventoryController(InventoryMenu menu, IslandState previousState) {
+    public InventoryController(InventoryMenu menu, State<?> previousState) {
         super(menu);
         this.previousState = previousState;
     }
@@ -36,8 +35,10 @@ public class InventoryController extends MenuController<InventoryMenu> {
         Item selectedItem = getModel().getSelectedItem();
 
         if (selectedItem instanceof Equipment) {
-            previousState.getModel().getHero().setEquipped((Equipment) selectedItem);
-            game.setState(previousState);
+            if (previousState.getModel() instanceof HeroEnvironment) {
+                ((HeroEnvironment) previousState.getModel()).getHero().setEquipped((Equipment) selectedItem);
+                game.setState(previousState);
+            }
         }
     }
 }

@@ -12,6 +12,7 @@ public class DungeonViewer extends Viewer<Dungeon> {
 
     private final HeroViewer heroViewer = new HeroViewer();
     private final MonsterViewer monsterViewer = new MonsterViewer();
+    private final HUDViewer hudViewer = new HUDViewer();
 
     public DungeonViewer(Dungeon dungeon) {
         super(dungeon);
@@ -32,6 +33,8 @@ public class DungeonViewer extends Viewer<Dungeon> {
         }
 
         heroViewer.drawElement(dungeon.getHero(), gui, backgroundColor);
+
+        hudViewer.draw(dungeon.getHero(), gui);
     }
 
     private void drawVoidBackground(GUI gui, int width, int height) {
