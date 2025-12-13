@@ -35,7 +35,8 @@ public class HeroController extends Controller<Island> {
         if (action == GUI.ACTION.LEFT)
             moveLeft();
         if (action == GUI.ACTION.ATTACK)
-            if (isNextToBoat()) {
+            if (isNextToBoat() &&
+                    game.getQuestManager().isBoatUnlocked()) {
                 enterDungeon(game);
                 return;
             }
@@ -56,7 +57,7 @@ public class HeroController extends Controller<Island> {
     private void openShop(Game game) {
         Inventory playerInventory = getModel().getHero().getInventory();
 
-        ShopMenu menuModel = new ShopMenu(playerInventory);
+        ShopMenu menuModel = new ShopMenu(playerInventory, game.getQuestManager());
 
         if (game.getState() instanceof IslandState currentState) {
 
@@ -122,6 +123,7 @@ public class HeroController extends Controller<Island> {
     }
 
     private void enterDungeon(Game game) {
+
         int w = getModel().getWidth();
         int h = getModel().getHeight();
 

@@ -1,6 +1,8 @@
 package com.foralands.model.menu;
 
+import com.foralands.Game;
 import com.foralands.model.game.items.*;
+import com.foralands.model.game.quests.QuestManager;
 import com.foralands.model.menu.factory.ShopFactory;
 
 import java.util.ArrayList;
@@ -9,17 +11,23 @@ import java.util.List;
 public class ShopMenu extends Menu {
 
     private final Inventory playerInventory;
+    private final QuestManager questManager;
     private final List<ShopItem> shopItems;
 
-    public ShopMenu(Inventory playerInventory) {
+    public ShopMenu(Inventory playerInventory, QuestManager questManager) {
 
-        super("SHOP", generateEntries());
+        super("SHOP", new ArrayList<>());
+
         this.playerInventory = playerInventory;
+        this.questManager = questManager;
+
         this.shopItems = createShopItems();
+
+        setEntries(generateEntries());
     }
 
 
-    private static List<Entry> generateEntries() {
+    private List<Entry> generateEntries() {
         List<Entry> entries = new ArrayList<>();
 
         List<ShopItem> itemList = createShopItems();
@@ -42,14 +50,18 @@ public class ShopMenu extends Menu {
     }
 
 
-    private static List<ShopItem> createShopItems() {
+    private  List<ShopItem> createShopItems() {
+
         List<ShopItem> items = new ArrayList<>();
 
-        items.add(ShopFactory.create(
-                "Sword",
-                new Sword("Wooden Sword", 5),
-                new Resource("Wood", 10)
-        ));
+        if (questManager.isSwordUnlocked()) {
+            items.add(ShopFactory.create(
+                    "Sword",
+                    new Sword("Wooden Sword", 5),
+                    new Resource("Wood", 10)
+            ));
+        }
+
 
         items.add(ShopFactory.create(
                 "Axe",
