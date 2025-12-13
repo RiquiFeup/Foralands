@@ -6,6 +6,7 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.Random;
+import com.foralands.model.game.elements.Monster;
 
 public class DungeonLoader {
 
@@ -64,6 +65,11 @@ public class DungeonLoader {
 
                     case 'C':
                         dungeon.addChest(x, y);
+                        break;
+
+                    case 'M':
+                        dungeon.addMonster(new Monster(x, y));
+                        dungeon.addFloor(x, y); // Monsters stand on floor
                         break;
 
                     default:
