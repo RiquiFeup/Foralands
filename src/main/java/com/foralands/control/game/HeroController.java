@@ -11,6 +11,7 @@ import com.foralands.model.game.elements.Lootable;
 import com.foralands.model.game.items.Inventory;
 import com.foralands.model.game.items.Item;
 import com.foralands.model.game.items.Potion;
+import com.foralands.model.game.quests.QuestManager;
 import com.foralands.model.menu.InventoryMenu;
 import com.foralands.model.menu.ShopMenu;
 import com.foralands.states.DungeonState;
@@ -18,6 +19,8 @@ import com.foralands.states.IslandState;
 import com.foralands.states.InventoryState;
 import com.foralands.states.ShopState;
 import com.foralands.model.game.dungeon.DungeonLoader;
+import com.foralands.model.game.quests.events.ItemCollectedEvent;
+
 import java.io.IOException;
 
 public class HeroController extends Controller<Island> {
@@ -29,44 +32,34 @@ public class HeroController extends Controller<Island> {
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
 
-        if (action == GUI.ACTION.UP)
-            moveUp();
-        if (action == GUI.ACTION.RIGHT)
-            moveRight();
-        if (action == GUI.ACTION.DOWN)
-            moveDown();
-        if (action == GUI.ACTION.LEFT)
-            moveLeft();
-        if (action == GUI.ACTION.ATTACK)
-            if (isNextToBoat() &&
-                    game.getQuestManager().isBoatUnlocked()) {
+        if (action == GUI.ACTION.UP) moveUp();
+        if (action == GUI.ACTION.RIGHT) moveRight();
+        if (action == GUI.ACTION.DOWN) moveDown();
+        if (action == GUI.ACTION.LEFT) moveLeft();
+
+        if (action == GUI.ACTION.ATTACK) {
+            if (isNextToBoat() && getModel().getHero().getQuestManager().isQuestCompleted("Armado")) {
                 enterDungeon(game);
                 return;
             } else {
                 attack(game);
             }
-        if (action == GUI.ACTION.INVENTORY) {
-            openInventory(game);
-        }
-        if (action == GUI.ACTION.SHOP) {
-            openShop(game);
-        }
-        if (action == GUI.ACTION.HEAL) {
-            consumePotion("Health Potion");
-        }
-        if (action == GUI.ACTION.BUFF) {
-            consumePotion("Strength Potion");
+
         }
 
-    }
+        if (action == GUI.ACTION.INVENTORY) openInventory(game);
+        if (action == GUI.ACTION.SHOP) openShop(game);
+        if (action == GUI.ACTION.TOGGLE_QUESTS) {
+            getModel().toggleQuests();
+        }
+        if(action == GUI.ACTION.HEAL) consumePotion("Health Potion");
+        if(action == GUI.ACTION.BUFF) consumePotion("Strength Potion");
+        
 
     private void consumePotion(String potionName) {
         Hero hero = getModel().getHero();
-
         if (hero.getInventory().hasItem(potionName)) {
-
             Item item = hero.getInventory().getItem(potionName);
-
             if (item instanceof Potion) {
                 Potion potion = (Potion) item;
                 potion.use(hero);
@@ -77,21 +70,17 @@ public class HeroController extends Controller<Island> {
 
     private void openShop(Game game) {
         Inventory playerInventory = getModel().getHero().getInventory();
-
-        ShopMenu menuModel = new ShopMenu(playerInventory, game.getQuestManager());
+        QuestManager heroQuests = getModel().getHero().getQuestManager();
+        ShopMenu menuModel = new ShopMenu(playerInventory, heroQuests);
 
         if (game.getState() instanceof IslandState currentState) {
-
             game.setState(new ShopState(menuModel, currentState));
         }
     }
 
     private void openInventory(Game game) {
-
         InventoryMenu menuModel = new InventoryMenu(getModel().getHero().getInventory());
-
         if (game.getState() instanceof IslandState currentState) {
-
             game.setState(new InventoryState(menuModel, currentState));
         }
     }
@@ -111,7 +100,6 @@ public class HeroController extends Controller<Island> {
 
         if (destructible != null) {
             int finalDamage = hero.getDamage(destructible);
-
             destructible.decreaseHealth(finalDamage);
 
             if (destructible.isDestroyed()) {
@@ -122,7 +110,10 @@ public class HeroController extends Controller<Island> {
 
                     if (loot != null) {
                         hero.getInventory().add(loot);
-                        game.getQuestManager().checkWoodCollected(hero.getInventory());
+                        hero.getQuestManager().notify(new ItemCollectedEvent(
+                                loot.getName(),
+                                hero.getInventory().ResourceQuantity(loot.getName())
+                        ));
                     }
                 }
             }
@@ -176,5 +167,4 @@ public class HeroController extends Controller<Island> {
         moveHero(getModel().getHero().getPosition().getLeft());
         getModel().getHero().setDirection(Hero.Direction.LEFT);
     }
-
 }

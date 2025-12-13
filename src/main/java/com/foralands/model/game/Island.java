@@ -17,9 +17,9 @@ public class Island implements HeroEnvironment {
     private final int width;
     private final int height;
     private final Hero hero;
-    private final List<Destructible> destructibles; // Aceita Rock e Tree
+    private final List<Destructible> destructibles;
     private final Boat boat;
-
+    private boolean questsVisible = true;
     public Island(int width, int height, WorldGenerator generator) {
         this.width = width;
         this.height = height;
@@ -28,6 +28,14 @@ public class Island implements HeroEnvironment {
         this.hero = new Hero(width / 2, height / 2);
 
         generator.generate(this);
+    }
+
+    public boolean areQuestsVisible() {
+        return questsVisible;
+    }
+
+    public void toggleQuests() {
+        this.questsVisible = !this.questsVisible;
     }
 
     public void evolve(WorldGenerator generator) {

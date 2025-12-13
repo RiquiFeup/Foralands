@@ -19,6 +19,7 @@ public class IslandViewer extends Viewer<Island> {
     private final RockViewer rockViewer = new RockViewer();
     private final BoatViewer boatViewer = new BoatViewer();
     private final HUDViewer hudViewer = new HUDViewer();
+    private final QuestViewer questViewer = new QuestViewer();
 
     public IslandViewer(Island island) {
         super(island);
@@ -46,6 +47,13 @@ public class IslandViewer extends Viewer<Island> {
 
         heroViewer.drawElement(island.getHero(), gui);
         hudViewer.draw(island.getHero(), gui);
+        if (getModel().areQuestsVisible()) {
+            questViewer.draw(
+                    gui,
+                    getModel().getHero().getQuestManager(),
+                    getModel().getWidth()
+            );
+        }
     }
 
     private void drawBackground(Island island, GUI gui) {

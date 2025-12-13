@@ -1,65 +1,52 @@
 package com.foralands.model.game.quests;
 
-import com.foralands.model.game.items.Inventory;
-import com.foralands.model.game.items.Sword;
-
+import com.foralands.model.game.quests.events.GameEvent;
 import java.util.ArrayList;
 import java.util.List;
 
 public class QuestManager {
-
     private final List<Quest> quests;
-    private int currentQuest;
 
     public QuestManager() {
         quests = new ArrayList<>();
-        currentQuest = 0;
 
-        quests.add(new Quest(
-                "Mãos à obra",
-                "Recolhe 10 unidades de madeira"
-        ));
+        Quest q1 = new CollectionQuest("Lenhador", "Apanha 15 Madeiras", "Wood", 15);
+        quests.add(q1);
 
-        quests.add(new Quest(
-                "Preparar Viagem",
-                "Cria uma espada de madeira"
-        ));
+
+        Quest q2 = new CollectionQuest("Comprador", "Compra um Machado", "Wooden Axe", 1);
+        q2.setPrerequisite(q1);
+        quests.add(q2);
+
+        Quest q3 = new EquipQuest("Preparacao", "Equipa o Machado", "Wooden Axe");
+        q3.setPrerequisite(q2);
+        quests.add(q3);
+
+        Quest q4 = new CollectionQuest("Armado", "Compra uma Espada", "Wooden Sword", 1);
+        q4.setPrerequisite(q3);
+        quests.add(q4);
+
+        Quest q6 = new DungeonClearQuest();
+        q6.setPrerequisite(q4);
+        quests.add(q6);
     }
 
-    public Quest getCurrentQuest() {
-        if (currentQuest >= quests.size()) return null;
-        return quests.get(currentQuest);
-    }
-
-    public boolean isQuestCompleted(int index) {
-        return index < quests.size() && quests.get(index).isCompleted();
-    }
-
-    public void checkWoodCollected(Inventory inventory) {
-        if (currentQuest != 0) return;
-
-        int wood = inventory.ResourceQuantity("Wood");
-        if (wood >= 10) {
-            quests.get(0).complete();
-            currentQuest++;
+    public void notify(GameEvent event) {
+        for (Quest q : quests) {
+            if (!q.isLocked() && !q.isCompleted()) {
+                q.onEvent(event);
+            }
         }
     }
 
+    public List<Quest> getQuests() { return quests; }
 
-    public void checkSwordCrafted(Object item) {
-        if (currentQuest != 1) return;
-
-        if (item instanceof Sword) {
-            quests.get(1).complete();
-            currentQuest++;
+    public boolean isQuestCompleted(String questName) {
+        for (Quest q : quests) {
+            if (q.getName().equals(questName) && q.isCompleted()) {
+                return true;
+            }
         }
-    }
-
-    public boolean isSwordUnlocked() {
-        return isQuestCompleted(0);
-    }
-
-    public boolean isBoatUnlocked() {
-        return isQuestCompleted(1);
+        return false;
     }
 }
