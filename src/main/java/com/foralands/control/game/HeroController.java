@@ -10,6 +10,7 @@ import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Lootable;
 import com.foralands.model.game.items.Inventory;
 import com.foralands.model.game.items.Item;
+import com.foralands.model.game.items.Potion;
 import com.foralands.model.menu.InventoryMenu;
 import com.foralands.model.menu.ShopMenu;
 import com.foralands.states.DungeonState;
@@ -51,9 +52,29 @@ public class HeroController extends Controller<Island> {
         if (action == GUI.ACTION.SHOP) {
             openShop(game);
         }
+        if(action == GUI.ACTION.HEAL){
+            consumePotion("Health Potion");
+        }
+        if(action == GUI.ACTION.BUFF){
+            consumePotion("Strength Potion");
+        }
+
 
     }
+    private void consumePotion(String potionName) {
+        Hero hero = getModel().getHero();
 
+        if (hero.getInventory().hasItem(potionName)) {
+
+            Item item = hero.getInventory().getItem(potionName);
+
+            if (item instanceof Potion) {
+                Potion potion = (Potion) item;
+                potion.use(hero);
+                hero.getInventory().removeItem(potionName, 1);
+            }
+        }
+    }
 
 
     private void openShop(Game game) {
