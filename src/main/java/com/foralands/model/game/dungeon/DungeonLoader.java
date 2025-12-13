@@ -68,8 +68,8 @@ public class DungeonLoader {
                         break;
 
                     case 'M':
-                        dungeon.addMonster(new Monster(x, y));
-                        dungeon.addFloor(x, y); // Monsters stand on floor
+                        dungeon.addMonster(new Monster(x, y,9));
+                        dungeon.addFloor(x, y);
                         break;
 
                     default:

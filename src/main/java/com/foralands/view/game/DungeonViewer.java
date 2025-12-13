@@ -5,10 +5,13 @@ import com.foralands.model.Position;
 import com.foralands.model.game.dungeon.Dungeon;
 import com.foralands.view.Viewer;
 import com.foralands.view.elements.HeroViewer;
+import com.foralands.view.elements.MonsterViewer;
+import com.foralands.model.game.elements.Monster;
 
 public class DungeonViewer extends Viewer<Dungeon> {
 
     private final HeroViewer heroViewer = new HeroViewer();
+    private final MonsterViewer monsterViewer = new MonsterViewer();
 
     public DungeonViewer(Dungeon dungeon) {
         super(dungeon);
@@ -23,6 +26,11 @@ public class DungeonViewer extends Viewer<Dungeon> {
         String backgroundColor = "#6e6e6e";
         drawVoidBackground(gui, dungeon.getWidth(), dungeon.getHeight());
         drawGround(dungeon, gui, backgroundColor);
+
+        for (Monster monster : dungeon.getMonsters()) {
+            monsterViewer.drawElement(monster, gui, backgroundColor);
+        }
+
         heroViewer.drawElement(dungeon.getHero(), gui, backgroundColor);
     }
 

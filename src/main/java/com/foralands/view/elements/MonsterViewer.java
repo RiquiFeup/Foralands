@@ -12,6 +12,6 @@ public class MonsterViewer implements ElementViewer<Monster> {
     }
 
     public void drawElement(Monster monster, GUI gui, String backgroundColor) {
-        gui.drawText(monster.getPosition(), "", "#FF0000", backgroundColor);
+        gui.drawText(monster.getPosition(), "⚗", "#FF0000", backgroundColor);
     }
 }
