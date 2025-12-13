@@ -5,12 +5,14 @@ import com.foralands.control.Controller;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.Island;
+import com.foralands.model.game.dungeon.Dungeon;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Lootable;
 import com.foralands.model.game.items.Inventory;
 import com.foralands.model.game.items.Item;
 import com.foralands.model.menu.InventoryMenu;
 import com.foralands.model.menu.ShopMenu;
+import com.foralands.states.DungeonState;
 import com.foralands.states.IslandState;
 import com.foralands.states.InventoryState;
 import com.foralands.states.ShopState;
@@ -33,7 +35,13 @@ public class HeroController extends Controller<Island> {
         if (action == GUI.ACTION.LEFT)
             moveLeft();
         if (action == GUI.ACTION.ATTACK)
-            attack();
+            if (isNextToBoat()) {
+                enterDungeon(game);
+                return;
+            }
+            else{
+                attack();
+                }
         if (action == GUI.ACTION.INVENTORY) {
             openInventory(game);
         }
@@ -101,6 +109,24 @@ public class HeroController extends Controller<Island> {
 
 
         }
+    }
+
+    private boolean isNextToBoat() {
+        Position heroPos = getModel().getHero().getPosition();
+        Position boatPos = getModel().getBoat().getPosition();
+
+        return heroPos.getUp().equals(boatPos)
+                || heroPos.getDown().equals(boatPos)
+                || heroPos.getLeft().equals(boatPos)
+                || heroPos.getRight().equals(boatPos);
+    }
+
+    private void enterDungeon(Game game) {
+        int w = getModel().getWidth();
+        int h = getModel().getHeight();
+
+        Dungeon dungeon = new Dungeon(w, h);
+        game.setState(new DungeonState(dungeon));
     }
 
 
