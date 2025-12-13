@@ -18,7 +18,12 @@ public class DungeonLoader {
             throw new IOException("Pasta /dungeons/ não encontrada!");
         }
 
-        File folder = new File(resourceUrl.getFile());
+        File folder;
+        try {
+            folder = new File(resourceUrl.toURI());
+        } catch (java.net.URISyntaxException e) {
+            folder = new File(resourceUrl.getPath());
+        }
         File[] files = folder.listFiles((dir, name) -> name.endsWith(".dng"));
 
         if (files == null || files.length == 0) {
@@ -34,7 +39,7 @@ public class DungeonLoader {
         List<String> lines = Files.readAllLines(file.toPath());
 
         int height = lines.size();
-        int width  = lines.stream().mapToInt(String::length).max().orElse(0);
+        int width = lines.stream().mapToInt(String::length).max().orElse(0);
 
         Dungeon dungeon = new Dungeon(width, height);
 
@@ -55,6 +60,10 @@ public class DungeonLoader {
 
                     case 'H':
                         dungeon.setHeroSpawn(x, y);
+                        break;
+
+                    case 'C':
+                        dungeon.addChest(x, y);
                         break;
 
                     default:
