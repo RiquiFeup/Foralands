@@ -16,6 +16,8 @@ import com.foralands.states.DungeonState;
 import com.foralands.states.IslandState;
 import com.foralands.states.InventoryState;
 import com.foralands.states.ShopState;
+import com.foralands.model.game.dungeon.DungeonLoader;
+import java.io.IOException;
 
 public class HeroController extends Controller<Island> {
 
@@ -46,7 +48,7 @@ public class HeroController extends Controller<Island> {
         if (action == GUI.ACTION.INVENTORY) {
             openInventory(game);
         }
-        if (action == GUI.ACTION.SHOP){
+        if (action == GUI.ACTION.SHOP) {
             openShop(game);
         }
 
@@ -95,10 +97,9 @@ public class HeroController extends Controller<Island> {
 
             destructible.decreaseHealth(finalDamage);
 
-
             if (destructible.isDestroyed()) {
                 getModel().removeDestructible(destructible);
-                
+
                 if (destructible instanceof Lootable) {
                     Item loot = ((Lootable) destructible).getLoot();
 
@@ -124,12 +125,14 @@ public class HeroController extends Controller<Island> {
     }
 
     private void enterDungeon(Game game) {
-
-        int w = getModel().getWidth();
-        int h = getModel().getHeight();
-
-        Dungeon dungeon = new Dungeon(w, h);
-        game.setState(new DungeonState(dungeon));
+        try {
+            DungeonLoader loader = new DungeonLoader();
+            Dungeon dungeon = loader.loadRandomDungeon();
+            game.setState(new DungeonState(dungeon));
+        } catch (IOException e) {
+            System.err.println("Error loading dungeon: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
 

@@ -7,18 +7,22 @@ public class HeroViewer implements ElementViewer<Hero> {
 
     @Override
     public void drawElement(Hero hero, GUI gui) {
+        drawElement(hero, gui, "#D2B48C");
+    }
+
+    public void drawElement(Hero hero, GUI gui, String backgroundColor) {
         switch (hero.getDirection()) {
             case UP:
-                gui.drawText(hero.getPosition(), "▲", "#FFFFFF", "#D2B48C");
+                gui.drawText(hero.getPosition(), "▲", "#FFFFFF", backgroundColor);
                 break;
             case DOWN:
-                gui.drawText(hero.getPosition(), "▼", "#FFFFFF", "#D2B48C");
+                gui.drawText(hero.getPosition(), "▼", "#FFFFFF", backgroundColor);
                 break;
             case LEFT:
-                gui.drawText(hero.getPosition(), "◀", "#FFFFFF", "#D2B48C");
+                gui.drawText(hero.getPosition(), "◀", "#FFFFFF", backgroundColor);
                 break;
             case RIGHT:
-                gui.drawText(hero.getPosition(), "▶", "#FFFFFF", "#D2B48C");
+                gui.drawText(hero.getPosition(), "▶", "#FFFFFF", backgroundColor);
                 break;
         }
     }
