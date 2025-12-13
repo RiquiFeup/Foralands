@@ -20,11 +20,11 @@ public class Dungeon implements HeroEnvironment {
     private final Set<Position> chests = new HashSet<>();
     private final List<Monster> monsters = new ArrayList<>();
 
-    public Dungeon(int width, int height) {
+    public Dungeon(int width, int height, Hero hero) {
         this.width = width;
         this.height = height;
 
-        this.hero = new Hero(width / 2, height / 2);
+        this.hero = hero;
     }
 
     public List<Monster> getMonsters() {

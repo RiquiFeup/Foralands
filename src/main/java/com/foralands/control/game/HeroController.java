@@ -42,25 +42,24 @@ public class HeroController extends Controller<Island> {
                     game.getQuestManager().isBoatUnlocked()) {
                 enterDungeon(game);
                 return;
-            }
-            else{
+            } else {
                 attack(game);
-                }
+            }
         if (action == GUI.ACTION.INVENTORY) {
             openInventory(game);
         }
         if (action == GUI.ACTION.SHOP) {
             openShop(game);
         }
-        if(action == GUI.ACTION.HEAL){
+        if (action == GUI.ACTION.HEAL) {
             consumePotion("Health Potion");
         }
-        if(action == GUI.ACTION.BUFF){
+        if (action == GUI.ACTION.BUFF) {
             consumePotion("Strength Potion");
         }
 
-
     }
+
     private void consumePotion(String potionName) {
         Hero hero = getModel().getHero();
 
@@ -75,7 +74,6 @@ public class HeroController extends Controller<Island> {
             }
         }
     }
-
 
     private void openShop(Game game) {
         Inventory playerInventory = getModel().getHero().getInventory();
@@ -97,8 +95,6 @@ public class HeroController extends Controller<Island> {
             game.setState(new InventoryState(menuModel, currentState));
         }
     }
-
-
 
     private void attack(Game game) {
         Hero hero = getModel().getHero();
@@ -131,7 +127,6 @@ public class HeroController extends Controller<Island> {
                 }
             }
 
-
         }
     }
 
@@ -148,14 +143,13 @@ public class HeroController extends Controller<Island> {
     private void enterDungeon(Game game) {
         try {
             DungeonLoader loader = new DungeonLoader();
-            Dungeon dungeon = loader.loadRandomDungeon();
+            Dungeon dungeon = loader.loadRandomDungeon(getModel().getHero());
             game.setState(new DungeonState(dungeon));
         } catch (IOException e) {
             System.err.println("Error loading dungeon: " + e.getMessage());
             e.printStackTrace();
         }
     }
-
 
     private void moveHero(Position next) {
         if (getModel().isEmpty(next)) {

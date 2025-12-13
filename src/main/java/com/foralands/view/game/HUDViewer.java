@@ -25,12 +25,12 @@ public class HUDViewer {
 
         gui.drawText(new Position(24, Y_POS), "Current Weapon: " + weaponName, weaponColor);
 
-        gui.drawText(new Position(49, Y_POS), "|", "#555555");
+        gui.drawText(new Position(56, Y_POS), "|", "#555555");
 
         String posText = "Pos: " + hero.getPosition().getX() + "," + hero.getPosition().getY();
 
-        gui.drawText(new Position(52, Y_POS), posText, "#FFFFFF");
+        gui.drawText(new Position(59, Y_POS), posText, "#FFFFFF");
         
-        gui.drawText(new Position(67, Y_POS), "[I] Inventory  [P] Shop", "#00FF00");
+        gui.drawText(new Position(72, Y_POS), "[I] Inventory  [P] Shop", "#00FF00");
     }
 }

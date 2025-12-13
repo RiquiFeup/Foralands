@@ -8,7 +8,9 @@ import com.foralands.model.game.dungeon.Dungeon;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.menu.DeathMenu;
 import com.foralands.model.menu.PauseMenu;
+import com.foralands.model.menu.InventoryMenu;
 import com.foralands.states.DeathMenuState;
+import com.foralands.states.InventoryState;
 import com.foralands.states.PauseMenuState;
 
 import java.io.IOException;
@@ -36,15 +38,18 @@ public class DungeonController extends Controller<Dungeon> {
             case DOWN -> moveDown();
             case LEFT -> moveLeft();
             case RIGHT -> moveRight();
-            default -> {
-                // neste momento o dungeon não tem INVENTORY/SHOP/etc.
-            }
+            case INVENTORY -> openInventory(game);
         }
 
         // check de morte do herói
         if (getModel().getHero().getHealth() <= 0) {
             game.setState(new DeathMenuState(new DeathMenu()));
         }
+    }
+
+    private void openInventory(Game game) {
+        InventoryMenu menuModel = new InventoryMenu(getModel().getHero().getInventory());
+        game.setState(new InventoryState(menuModel, game.getState()));
     }
 
     private void moveUp() {
