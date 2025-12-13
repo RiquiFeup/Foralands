@@ -61,6 +61,7 @@ public class DungeonLoader {
 
                     case 'H':
                         dungeon.setHeroSpawn(x, y);
+                        dungeon.addFloor(x, y);
                         break;
 
                     case 'C':

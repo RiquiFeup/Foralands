@@ -31,6 +31,15 @@ public class Dungeon implements HeroEnvironment {
         return monsters;
     }
 
+    public boolean isMonsterAt(Position p) {
+        for (Monster m : monsters) {
+            if (m.getPosition().equals(p)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void addMonster(Monster monster) {
         monsters.add(monster);
     }

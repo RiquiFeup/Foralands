@@ -15,8 +15,11 @@ import java.io.IOException;
 
 public class DungeonController extends Controller<Dungeon> {
 
+    private final MonsterController monsterController;
+
     public DungeonController(Dungeon dungeon) {
         super(dungeon);
+        this.monsterController = new MonsterController(dungeon);
     }
 
     @Override
@@ -25,6 +28,8 @@ public class DungeonController extends Controller<Dungeon> {
             game.setState(new PauseMenuState(new PauseMenu(), game.getState()));
             return;
         }
+
+        monsterController.step(game, action, time);
 
         switch (action) {
             case UP -> moveUp();
