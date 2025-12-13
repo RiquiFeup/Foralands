@@ -52,8 +52,9 @@ public class HeroController extends Controller<Island> {
         if (action == GUI.ACTION.TOGGLE_QUESTS) {
             getModel().toggleQuests();
         }
-        if(action == GUI.ACTION.HEAL) consumePotion("Health Potion");
-        if(action == GUI.ACTION.BUFF) consumePotion("Strength Potion");
+        if (action == GUI.ACTION.HEAL) consumePotion("Health Potion");
+        if (action == GUI.ACTION.BUFF) consumePotion("Strength Potion");
+    }
         
 
     private void consumePotion(String potionName) {
