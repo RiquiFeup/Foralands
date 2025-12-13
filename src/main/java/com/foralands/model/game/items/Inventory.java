@@ -53,6 +53,17 @@ public class Inventory {
         return true;
     }
 
+    public int ResourceQuantity(String resourceName) {
+        for (Item i : items) {
+            if (i instanceof Resource resource &&
+                    resource.getName().equals(resourceName)) {
+                return resource.getQuantity();
+            }
+        }
+        return 0;
+    }
+
+
     public void removeRecipeItems(List<Resource> recipe) {
 
         for (Resource req : recipe) {

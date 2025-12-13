@@ -25,6 +25,11 @@ public abstract class Menu {
             currentEntry = entries.size() - 1;
     }
 
+    public void setEntries(List<Entry> entries) {
+        this.entries = entries;
+        this.currentEntry = 0;
+    }
+
     public Entry getEntry(int i) {
         return entries.get(i);
     }

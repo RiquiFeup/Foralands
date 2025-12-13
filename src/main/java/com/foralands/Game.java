@@ -1,6 +1,7 @@
 package com.foralands;
 
 import com.foralands.gui.LanternaGUI;
+import com.foralands.model.game.quests.QuestManager;
 import com.foralands.model.menu.MainMenu;
 import com.foralands.states.MainMenuState;
 import com.foralands.states.State;
@@ -11,12 +12,14 @@ import java.net.URISyntaxException;
 
 public class Game {
 
+    private final QuestManager questManager;
     private final LanternaGUI gui;
     private State state;
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
         this.gui = new LanternaGUI(100, 40);
         this.state = new MainMenuState(new MainMenu());
+        this.questManager = new QuestManager();
     }
 
     public static void main(String[] args) throws IOException, FontFormatException, URISyntaxException {
@@ -29,6 +32,10 @@ public class Game {
 
     public State getState() {
         return this.state;
+    }
+
+    public QuestManager getQuestManager() {
+        return this.questManager;
     }
 
     private void start() throws IOException {
