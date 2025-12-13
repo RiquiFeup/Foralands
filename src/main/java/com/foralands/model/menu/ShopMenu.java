@@ -92,10 +92,13 @@ public class ShopMenu extends Menu {
         return playerInventory.hasResources(item.getPrice());
     }
 
-    public void buyItem(ShopItem item) {
+    public Item buyItem(ShopItem item) {
         if (canAfford(item)) {
             playerInventory.removeRecipeItems(item.getPrice());
-            playerInventory.add(item.getItem());
+            Item created = item.getItem();
+            playerInventory.add(created);
+            return created;
         }
+        return null;
     }
 }

@@ -41,7 +41,7 @@ public class HeroController extends Controller<Island> {
                 return;
             }
             else{
-                attack();
+                attack(game);
                 }
         if (action == GUI.ACTION.INVENTORY) {
             openInventory(game);
@@ -77,7 +77,7 @@ public class HeroController extends Controller<Island> {
 
 
 
-    private void attack() {
+    private void attack(Game game) {
         Hero hero = getModel().getHero();
         Position targetInfo = hero.getPosition();
 
@@ -104,6 +104,7 @@ public class HeroController extends Controller<Island> {
 
                     if (loot != null) {
                         hero.getInventory().add(loot);
+                        game.getQuestManager().checkWoodCollected(hero.getInventory());
                     }
                 }
             }
