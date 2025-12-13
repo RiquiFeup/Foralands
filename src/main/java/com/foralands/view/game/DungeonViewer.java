@@ -6,7 +6,7 @@ import com.foralands.model.game.dungeon.Dungeon;
 import com.foralands.view.Viewer;
 import com.foralands.view.elements.HeroViewer;
 
-public class DungeonViewer extends Viewer<Dungeon>{
+public class DungeonViewer extends Viewer<Dungeon> {
 
     private final HeroViewer heroViewer = new HeroViewer();
 
@@ -20,9 +20,10 @@ public class DungeonViewer extends Viewer<Dungeon>{
     }
 
     public void drawDungeon(Dungeon dungeon, GUI gui) {
+        String backgroundColor = "#6e6e6e";
         drawVoidBackground(gui, dungeon.getWidth(), dungeon.getHeight());
-        drawGround(dungeon, gui);
-        heroViewer.drawElement(dungeon.getHero(), gui);
+        drawGround(dungeon, gui, backgroundColor);
+        heroViewer.drawElement(dungeon.getHero(), gui, backgroundColor);
     }
 
     private void drawVoidBackground(GUI gui, int width, int height) {
@@ -31,21 +32,21 @@ public class DungeonViewer extends Viewer<Dungeon>{
                 width,
                 height,
                 "#202020",
-                ' '
-        );
+                ' ');
     }
 
-    private void drawGround(Dungeon dungeon, GUI gui) {
+    private void drawGround(Dungeon dungeon, GUI gui, String backgroundColor) {
         for (int y = 0; y < dungeon.getHeight(); y++) {
             for (int x = 0; x < dungeon.getWidth(); x++) {
 
                 Position p = new Position(x, y);
 
-                if (dungeon.getFloorTiles(p)) {
-                    gui.drawText(p, " ", "#6e6e6e", "#6e6e6e");
-                }
-                else if (dungeon.getBlockedTiles(p)) {
-                    gui.drawText(p, "#", "#bfbfbf", "#6e6e6e");
+                if (dungeon.getBlockedTiles(p)) {
+                    gui.drawText(p, "#", "#bfbfbf", backgroundColor);
+                } else if (dungeon.getChests(p)) {
+                    gui.drawText(p, "▣", "#FFD700", backgroundColor);
+                } else if (dungeon.getFloorTiles(p)) {
+                    gui.drawText(p, " ", backgroundColor, backgroundColor);
                 }
             }
         }

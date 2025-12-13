@@ -14,6 +14,7 @@ public class Dungeon implements HeroEnvironment {
     private final Hero hero;
     private final Set<Position> floorTiles = new HashSet<>();
     private final Set<Position> blockedTiles = new HashSet<>();
+    private final Set<Position> chests = new HashSet<>();
 
     public Dungeon(int width, int height) {
         this.width = width;
@@ -43,24 +44,40 @@ public class Dungeon implements HeroEnvironment {
         return blockedTiles.contains(position);
     }
 
+    public boolean getChests(Position position) {
+        return chests.contains(position);
+    }
+
     public void addFloor(int x, int y) {
         floorTiles.add(new Position(x, y));
     }
 
     public void addWall(int x, int y) {
         Position p = new Position(x, y);
-        floorTiles.add(p);
         blockedTiles.add(p);
     }
+
+    public void addChest(int x, int y) {
+        Position p = new Position(x, y);
+        floorTiles.add(p);
+        chests.add(p);
+    }
+
     @Override
     public boolean isEmpty(Position pos) {
         int x = pos.getX(), y = pos.getY();
 
-        if (x < 0 || x >= width || y < 0 || y >= height) return false;
+        if (x < 0 || x >= width || y < 0 || y >= height)
+            return false;
 
-        if (!floorTiles.contains(pos)) return false;
+        if (!floorTiles.contains(pos))
+            return false;
 
-        if (blockedTiles.contains(pos)) return false;
+        if (blockedTiles.contains(pos))
+            return false;
+
+        if (chests.contains(pos))
+            return false;
 
         return true;
     }
@@ -71,4 +88,3 @@ public class Dungeon implements HeroEnvironment {
     }
 
 }
-
