@@ -51,7 +51,7 @@ public class IslandViewer extends Viewer<Island> {
         gui.drawRectangle(
                 new com.foralands.model.Position(0, 0),
                 width,
-                height,
+                height-2,
                 "#76dfff",
                 ' ');
     }
