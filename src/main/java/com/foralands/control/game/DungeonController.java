@@ -6,12 +6,18 @@ import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.dungeon.Dungeon;
 import com.foralands.model.game.elements.Hero;
+import com.foralands.model.game.elements.Chest;
+import com.foralands.model.game.items.Item;
+import com.foralands.model.game.items.Potion;
+import com.foralands.model.game.quests.events.DungeonClearedEvent;
+import com.foralands.model.game.quests.events.ItemCollectedEvent;
 import com.foralands.model.menu.DeathMenu;
 import com.foralands.model.menu.PauseMenu;
 import com.foralands.states.DeathMenuState;
 import com.foralands.states.PauseMenuState;
 
 import java.io.IOException;
+import java.util.List;
 
 public class DungeonController extends Controller<Dungeon> {
 
@@ -31,43 +37,80 @@ public class DungeonController extends Controller<Dungeon> {
             case DOWN -> moveDown();
             case LEFT -> moveLeft();
             case RIGHT -> moveRight();
-            default -> {
-                // neste momento o dungeon não tem INVENTORY/SHOP/etc.
-            }
+            case ATTACK -> attack(game);
+            case HEAL -> consumePotion("Health Potion");
+            case BUFF -> consumePotion("Strength Potion");
         }
 
-        // check de morte do herói
         if (getModel().getHero().getHealth() <= 0) {
             game.setState(new DeathMenuState(new DeathMenu()));
         }
     }
 
+    private void attack(Game game) {
+        Hero hero = getModel().getHero();
+
+        Position targetPos = switch (hero.getDirection()) {
+            case UP -> hero.getPosition().getUp();
+            case RIGHT -> hero.getPosition().getRight();
+            case DOWN -> hero.getPosition().getDown();
+            case LEFT -> hero.getPosition().getLeft();
+        };
+
+        Chest chest = getChestAt(targetPos);
+
+        if (chest != null && !chest.isOpened()) {
+            Item loot = chest.open();
+
+            if (loot != null) {
+                hero.getInventory().add(loot);
+
+                game.getQuestManager().notify(new ItemCollectedEvent(
+                        loot.getName(),
+                        hero.getInventory().ResourceQuantity(loot.getName())
+                ));
+            }
+        }
+    }
+
+
+    private Chest getChestAt(Position pos) {
+        return null;
+    }
+
+    private void consumePotion(String potionName) {
+        Hero hero = getModel().getHero();
+        if (hero.getInventory().hasItem(potionName)) {
+            Item item = hero.getInventory().getItem(potionName);
+            if (item instanceof Potion) {
+                ((Potion) item).use(hero);
+                hero.getInventory().removeItem(potionName, 1);
+            }
+        }
+    }
+
+
     private void moveUp() {
         Hero hero = getModel().getHero();
-        Position next = hero.getPosition().getUp();
-        moveHero(hero, next, Hero.Direction.UP);
+        moveHero(hero, hero.getPosition().getUp(), Hero.Direction.UP);
     }
 
     private void moveDown() {
         Hero hero = getModel().getHero();
-        Position next = hero.getPosition().getDown();
-        moveHero(hero, next, Hero.Direction.DOWN);
+        moveHero(hero, hero.getPosition().getDown(), Hero.Direction.DOWN);
     }
 
     private void moveLeft() {
         Hero hero = getModel().getHero();
-        Position next = hero.getPosition().getLeft();
-        moveHero(hero, next, Hero.Direction.LEFT);
+        moveHero(hero, hero.getPosition().getLeft(), Hero.Direction.LEFT);
     }
 
     private void moveRight() {
         Hero hero = getModel().getHero();
-        Position next = hero.getPosition().getRight();
-        moveHero(hero, next, Hero.Direction.RIGHT);
+        moveHero(hero, hero.getPosition().getRight(), Hero.Direction.RIGHT);
     }
 
     private void moveHero(Hero hero, Position next, Hero.Direction direction) {
-        // usa a lógica de colisão do Dungeon
         if (getModel().isEmpty(next)) {
             hero.setPosition(next);
         }

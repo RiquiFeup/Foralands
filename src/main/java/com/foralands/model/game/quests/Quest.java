@@ -1,30 +1,43 @@
 package com.foralands.model.game.quests;
 
-public class Quest {
+import com.foralands.model.game.quests.events.GameEvent;
 
+public abstract class Quest implements QuestObserver {
     private final String name;
     private final String description;
     private boolean completed;
+    private Quest prerequisite;
 
     public Quest(String name, String description) {
         this.name = name;
         this.description = description;
         this.completed = false;
+        this.prerequisite = null;
     }
 
-    public String getName() {
-        return name;
+    public void setPrerequisite(Quest prerequisite) {
+        this.prerequisite = prerequisite;
     }
 
-    public String getDescription() {
-        return description;
-    }
-
-    public boolean isCompleted() {
-        return completed;
+    public boolean isLocked() {
+        return prerequisite != null && !prerequisite.isCompleted();
     }
 
     public void complete() {
-        this.completed = true;
+        if (!completed && !isLocked()) {
+            this.completed = true;
+        }
     }
+
+
+    protected boolean canProcessEvent() {
+        return !completed && !isLocked();
+    }
+
+    public boolean isCompleted() { return completed; }
+    public String getName() { return name; }
+    public String getDescription() { return description; }
+
+    @Override
+    public abstract void onEvent(GameEvent event);
 }

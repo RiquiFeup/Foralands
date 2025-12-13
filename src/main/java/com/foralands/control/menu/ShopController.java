@@ -7,6 +7,7 @@ import com.foralands.model.game.items.Item;
 import com.foralands.model.menu.ShopItem;
 import com.foralands.model.menu.ShopMenu;
 import com.foralands.states.State;
+import com.foralands.model.game.quests.events.ItemCollectedEvent;
 
 import java.io.IOException;
 
@@ -46,7 +47,10 @@ public class ShopController extends Controller<ShopMenu> {
             Item bought = getModel().buyItem(item);
 
             if (bought != null) {
-                game.getQuestManager().checkSwordCrafted(bought);
+                getModel().getQuestManager().notify(new ItemCollectedEvent(
+                        bought.getName(),
+                        1
+                ));
             }
         }
     }

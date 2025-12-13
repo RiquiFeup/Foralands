@@ -6,8 +6,8 @@ import com.foralands.model.game.items.Item;
 import com.foralands.model.menu.Entry;
 import com.foralands.model.menu.InventoryMenu;
 import com.foralands.states.IslandState;
-
 import com.foralands.model.game.items.Equipment;
+import com.foralands.model.game.quests.events.ItemEquippedEvent;
 
 import java.io.IOException;
 
@@ -22,7 +22,6 @@ public class InventoryController extends MenuController<InventoryMenu> {
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
-
         if (action == GUI.ACTION.QUIT || action == GUI.ACTION.INVENTORY) {
             game.setState(previousState);
             return;
@@ -37,6 +36,9 @@ public class InventoryController extends MenuController<InventoryMenu> {
 
         if (selectedItem instanceof Equipment) {
             previousState.getModel().getHero().setEquipped((Equipment) selectedItem);
+            previousState.getModel().getHero().getQuestManager().notify(
+                    new ItemEquippedEvent(selectedItem.getName())
+            );
             game.setState(previousState);
         }
     }
