@@ -36,14 +36,17 @@ public class RulesMenuViewer extends Viewer<RulesMenu> {
 
         drawKey(gui, 3, 18, "I", "Inventory");
         drawKey(gui, 3, 19, "P", "Open Shop");
-        drawKey(gui, 3, 20, "ESC", "Back / Pause");
+        drawKey(gui, 3, 20, "H", "Consume Health Potion");
+        drawKey(gui, 3, 21, "J", "Consume Strength Potion");
+        drawKey(gui, 3, 22, "Q", "Toggle Quests");
 
-        gui.drawText(new Position(3, 23), "--- CREDITS ---", "#00FF00", "#000000");
-        gui.drawText(new Position(3, 25), "[Afonso Cabral]", "#FFFFFF", "#000000");
-        gui.drawText(new Position(3, 26), "[Henrique Pereira]", "#FFFFFF", "#000000");
-        gui.drawText(new Position(3, 27), "[Pedro Monteiro]", "#FFFFFF", "#000000");
 
-        gui.drawText(new Position(5, 29), "Press [ESC] to return", "#666666", "#000000");
+        gui.drawText(new Position(3, 25), "--- CREDITS ---", "#00FF00", "#000000");
+        gui.drawText(new Position(3, 27), "[Afonso Cabral]", "#FFFFFF", "#000000");
+        gui.drawText(new Position(3, 28), "[Henrique Pereira]", "#FFFFFF", "#000000");
+        gui.drawText(new Position(3, 29), "[Pedro Monteiro]", "#FFFFFF", "#000000");
+
+        gui.drawText(new Position(5, 31), "Press [ESC] to return", "#666666", "#000000");
     }
 
 
