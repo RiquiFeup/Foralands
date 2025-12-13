@@ -5,6 +5,7 @@ import com.foralands.model.game.elements.Destructible;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.generation.WorldGenerator;
 import com.foralands.model.Position;
+import com.foralands.model.game.items.Resource;
 
 import java.util.ArrayList;
 import java.util.List;

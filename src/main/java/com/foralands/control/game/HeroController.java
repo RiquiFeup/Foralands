@@ -44,6 +44,7 @@ public class HeroController extends Controller<Island> {
             } else {
                 attack(game);
             }
+
         }
 
         if (action == GUI.ACTION.INVENTORY) openInventory(game);
@@ -51,10 +52,9 @@ public class HeroController extends Controller<Island> {
         if (action == GUI.ACTION.TOGGLE_QUESTS) {
             getModel().toggleQuests();
         }
-
         if(action == GUI.ACTION.HEAL) consumePotion("Health Potion");
         if(action == GUI.ACTION.BUFF) consumePotion("Strength Potion");
-    }
+        
 
     private void consumePotion(String potionName) {
         Hero hero = getModel().getHero();
@@ -117,6 +117,7 @@ public class HeroController extends Controller<Island> {
                     }
                 }
             }
+
         }
     }
 
@@ -133,7 +134,7 @@ public class HeroController extends Controller<Island> {
     private void enterDungeon(Game game) {
         try {
             DungeonLoader loader = new DungeonLoader();
-            Dungeon dungeon = loader.loadRandomDungeon();
+            Dungeon dungeon = loader.loadRandomDungeon(getModel().getHero());
             game.setState(new DungeonState(dungeon));
         } catch (IOException e) {
             System.err.println("Error loading dungeon: " + e.getMessage());

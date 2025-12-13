@@ -6,6 +6,9 @@ import com.foralands.model.game.elements.Hero;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.List;
+import java.util.ArrayList;
+import com.foralands.model.game.elements.Monster;
 
 public class Dungeon implements HeroEnvironment {
     private final int width;
@@ -15,12 +18,30 @@ public class Dungeon implements HeroEnvironment {
     private final Set<Position> floorTiles = new HashSet<>();
     private final Set<Position> blockedTiles = new HashSet<>();
     private final Set<Position> chests = new HashSet<>();
+    private final List<Monster> monsters = new ArrayList<>();
 
-    public Dungeon(int width, int height) {
+    public Dungeon(int width, int height, Hero hero) {
         this.width = width;
         this.height = height;
 
-        this.hero = new Hero(width / 2, height / 2);
+        this.hero = hero;
+    }
+
+    public List<Monster> getMonsters() {
+        return monsters;
+    }
+
+    public boolean isMonsterAt(Position p) {
+        for (Monster m : monsters) {
+            if (m.getPosition().equals(p)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void addMonster(Monster monster) {
+        monsters.add(monster);
     }
 
     public int getHeight() {
