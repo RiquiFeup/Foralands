@@ -3,13 +3,16 @@ package com.foralands.view.game;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.dungeon.Dungeon;
+import com.foralands.model.game.elements.Boat;
 import com.foralands.view.Viewer;
+import com.foralands.view.elements.BoatViewer;
 import com.foralands.view.elements.HeroViewer;
 import com.foralands.view.elements.MonsterViewer;
 import com.foralands.model.game.elements.Monster;
 
 public class DungeonViewer extends Viewer<Dungeon> {
 
+    private final BoatViewer boatViewer = new BoatViewer();
     private final HeroViewer heroViewer = new HeroViewer();
     private final MonsterViewer monsterViewer = new MonsterViewer();
     private final HUDViewer hudViewer = new HUDViewer();
@@ -40,6 +43,12 @@ public class DungeonViewer extends Viewer<Dungeon> {
         for (Monster monster : dungeon.getMonsters()) {
             monsterViewer.drawElement(monster, gui, backgroundColor);
         }
+
+        Boat boat = dungeon.getBoat();
+        if (boat != null) {
+            boatViewer.drawElement(dungeon.getBoat(), gui);
+        }
+
 
         heroViewer.drawElement(dungeon.getHero(), gui, backgroundColor);
 
