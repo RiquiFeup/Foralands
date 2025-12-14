@@ -2,6 +2,7 @@ package com.foralands.model.game.dungeon;
 
 import com.foralands.model.Position;
 import com.foralands.model.game.HeroEnvironment;
+import com.foralands.model.game.elements.Boat;
 import com.foralands.model.game.elements.Chest;
 import com.foralands.model.game.elements.Hero;
 
@@ -15,6 +16,7 @@ public class Dungeon implements HeroEnvironment {
     private final int width;
     private final int height;
 
+    private Boat boat;
     private final Hero hero;
     private final Set<Position> floorTiles = new HashSet<>();
     private final Set<Position> blockedTiles = new HashSet<>();
@@ -76,6 +78,16 @@ public class Dungeon implements HeroEnvironment {
         return null;
     }
 
+    public Boat getBoat() {
+        return boat;
+    }
+
+    public void addBoat(Boat boat) {
+        this.boat = boat;
+        floorTiles.add(boat.getPosition());
+    }
+
+
     public int getHeight() {
         return height;
     }
@@ -127,6 +139,9 @@ public class Dungeon implements HeroEnvironment {
             if (c.getPosition().equals(pos))
                 return false;
         }
+
+        if (boat.getPosition().equals(pos))
+            return false;
 
         return true;
     }
