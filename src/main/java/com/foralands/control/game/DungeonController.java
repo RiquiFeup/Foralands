@@ -66,20 +66,6 @@ public class DungeonController extends Controller<Dungeon> {
             case LEFT -> hero.getPosition().getLeft();
         };
 
-        Chest chest = getChestAt(targetPos);
-
-        if (chest != null && !chest.isOpened()) {
-            Item loot = chest.open();
-
-            if (loot != null) {
-                hero.getInventory().add(loot);
-
-                hero.getQuestManager().notify(new ItemCollectedEvent(
-                        loot.getName(),
-                        hero.getInventory().ResourceQuantity(loot.getName())
-                ));
-            }
-        }
 
         Monster monster = getModel().getMonsterAt(targetPos);
 
@@ -87,12 +73,35 @@ public class DungeonController extends Controller<Dungeon> {
             int damage = hero.getDamage(monster);
             monster.decreaseHealth(damage);
 
-            if (monster.isDestroyed()) {
+            if (monster.getHealth() <= 0) {
                 getModel().removeMonster(monster);
+                if (getModel().getMonsters().isEmpty()) {
+                    hero.getQuestManager().notify(new DungeonClearedEvent());
+                }
             }
+            return;
         }
 
+        Chest chest = getChestAt(targetPos);
+
+        if (chest != null) {
+            if (!getModel().getMonsters().isEmpty()) {
+                return;
+            }
+
+            if (!chest.isOpened()) {
+                Item loot = chest.open();
+                if (loot != null) {
+                    hero.getInventory().add(loot);
+                    hero.getQuestManager().notify(new ItemCollectedEvent(
+                            loot.getName(),
+                            hero.getInventory().ResourceQuantity(loot.getName())
+                    ));
+                }
+            }
+        }
     }
+
 
 
     private Chest getChestAt(Position pos) {
