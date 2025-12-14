@@ -7,6 +7,7 @@ import com.foralands.model.Position;
 import com.foralands.model.game.dungeon.Dungeon;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Chest;
+import com.foralands.model.game.elements.Monster;
 import com.foralands.model.game.items.Item;
 import com.foralands.model.game.items.Potion;
 import com.foralands.model.game.quests.events.DungeonClearedEvent;
@@ -79,6 +80,18 @@ public class DungeonController extends Controller<Dungeon> {
                 ));
             }
         }
+
+        Monster monster = getModel().getMonsterAt(targetPos);
+
+        if (monster != null) {
+            int damage = hero.getDamage(monster);
+            monster.decreaseHealth(damage);
+
+            if (monster.isDestroyed()) {
+                getModel().removeMonster(monster);
+            }
+        }
+
     }
 
 
