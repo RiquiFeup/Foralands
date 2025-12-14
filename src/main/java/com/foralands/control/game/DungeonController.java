@@ -146,7 +146,7 @@ public class DungeonController extends Controller<Dungeon> {
     private void BackToIsland(Game game) {
         game.setState(new IslandState(new Island(100, 40, island -> {
             new TreeGenerator(50, 100).generate(island);
-            new RockGenerator(20).generate(island);
+            new RockGenerator(20, 40).generate(island);
         })));
     }
 
