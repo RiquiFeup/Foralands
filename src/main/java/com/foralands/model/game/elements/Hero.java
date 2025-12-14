@@ -61,7 +61,7 @@ public class Hero extends Destructible {
         int totalDamage = this.strength;
 
         if (equipped instanceof Tool) {
-            totalDamage += ((Tool) equipped).calculateDamageAgainst(target);
+            totalDamage += ((Tool) equipped).calculateDamageAgainst(target) - 1;
         }
 
         return totalDamage;

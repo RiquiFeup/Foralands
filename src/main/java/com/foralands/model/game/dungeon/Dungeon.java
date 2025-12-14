@@ -54,6 +54,19 @@ public class Dungeon implements HeroEnvironment {
         monsters.add(monster);
     }
 
+    public void removeMonster(Monster monster) {
+        monsters.remove(monster);
+    }
+
+    public Monster getMonsterAt(Position p) {
+        for (Monster m : monsters) {
+            if (m.getPosition().equals(p)) {
+                return m;
+            }
+        }
+        return null;
+    }
+
     public int getHeight() {
         return height;
     }

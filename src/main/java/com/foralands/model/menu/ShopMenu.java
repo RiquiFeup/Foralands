@@ -49,7 +49,7 @@ public class ShopMenu extends Menu {
         if (questManager.isQuestCompleted("Lenhador")) {
             items.add(ShopFactory.create(
                     "Axe",
-                    new Axe("Wooden Axe", 3),
+                    new Axe("Wooden Axe", 1),
                     new Resource("Wood", 15)
             ));
         }
@@ -57,7 +57,7 @@ public class ShopMenu extends Menu {
         if (questManager.isQuestCompleted("Preparacao")) {
             items.add(ShopFactory.create(
                     "Sword",
-                    new Sword("Wooden Sword", 5),
+                    new Sword("Wooden Sword", 1),
                     new Resource("Wood", 10)
             ));
         }

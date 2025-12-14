@@ -22,6 +22,10 @@ public class MonsterController extends Controller<Dungeon> {
         if (time - lastMovement > 500) {
             for (Monster monster : getModel().getMonsters()) {
                 moveMonster(monster);
+
+                if (getModel().getHero().getPosition().equals(monster.getPosition())) {
+                    getModel().getHero().decreaseHealth(5);
+                }
             }
             lastMovement = time;
         }
