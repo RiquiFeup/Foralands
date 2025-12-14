@@ -12,6 +12,7 @@ import com.foralands.model.game.items.Inventory;
 import com.foralands.model.game.items.Item;
 import com.foralands.model.game.items.Potion;
 import com.foralands.model.game.quests.QuestManager;
+import com.foralands.model.game.quests.events.DungeonEnteredEvent;
 import com.foralands.model.menu.InventoryMenu;
 import com.foralands.model.menu.ShopMenu;
 import com.foralands.states.DungeonState;
@@ -134,6 +135,7 @@ public class HeroController extends Controller<Island> {
 
     private void enterDungeon(Game game) {
         try {
+            getModel().getHero().getQuestManager().notify(new DungeonEnteredEvent());
             DungeonLoader loader = new DungeonLoader();
             Dungeon dungeon = loader.loadRandomDungeon(getModel().getHero());
             game.setState(new DungeonState(dungeon));

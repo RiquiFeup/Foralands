@@ -7,13 +7,20 @@ public abstract class Quest implements QuestObserver {
     private final String description;
     private boolean completed;
     private Quest prerequisite;
+    private final QuestScope scope;
 
-    public Quest(String name, String description) {
+    public Quest(String name, String description, QuestScope scope) {
         this.name = name;
         this.description = description;
         this.completed = false;
         this.prerequisite = null;
+        this.scope = scope;
     }
+
+    public Quest(String name, String description) {
+        this(name, description, QuestScope.ISLAND);
+    }
+    public QuestScope getScope() { return scope; }
 
     public void setPrerequisite(Quest prerequisite) {
         this.prerequisite = prerequisite;
