@@ -4,6 +4,7 @@ import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.dungeon.Dungeon;
 import com.foralands.model.game.elements.Boat;
+import com.foralands.model.game.quests.QuestScope;
 import com.foralands.view.Viewer;
 import com.foralands.view.elements.BoatViewer;
 import com.foralands.view.elements.HeroViewer;
@@ -16,6 +17,7 @@ public class DungeonViewer extends Viewer<Dungeon> {
     private final HeroViewer heroViewer = new HeroViewer();
     private final MonsterViewer monsterViewer = new MonsterViewer();
     private final HUDViewer hudViewer = new HUDViewer();
+    private final QuestViewer questViewer = new QuestViewer();
 
     public DungeonViewer(Dungeon dungeon) {
         super(dungeon);
@@ -24,6 +26,15 @@ public class DungeonViewer extends Viewer<Dungeon> {
     @Override
     public void drawElements(GUI gui) {
         drawDungeon(getModel(), gui);
+
+        if (getModel().areQuestsVisible()) {
+            questViewer.draw(
+                    gui,
+                    getModel().getHero().getQuestManager(),
+                    getModel().getWidth(),
+                    QuestScope.DUNGEON
+            );
+        }
     }
 
     public void drawDungeon(Dungeon dungeon, GUI gui) {

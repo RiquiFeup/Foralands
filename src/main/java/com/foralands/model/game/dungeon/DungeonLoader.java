@@ -74,7 +74,7 @@ public class DungeonLoader {
                         break;
 
                     case 'M':
-                        dungeon.addMonster(new Monster(x, y, 9));
+                        dungeon.addMonster(new Monster(x, y, 3));
                         dungeon.addFloor(x, y);
                         break;
 

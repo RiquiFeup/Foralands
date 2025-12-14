@@ -25,6 +25,7 @@ import com.foralands.states.*;
 import java.io.IOException;
 import java.util.List;
 
+
 public class DungeonController extends Controller<Dungeon> {
 
     private final MonsterController monsterController;
@@ -58,6 +59,7 @@ public class DungeonController extends Controller<Dungeon> {
             case HEAL -> consumePotion("Health Potion");
             case BUFF -> consumePotion("Strength Potion");
             case INVENTORY -> openInventory(game);
+            case TOGGLE_QUESTS -> getModel().toggleQuests();
         }
 
         if (getModel().getHero().getHealth() <= 0) {
@@ -108,7 +110,6 @@ public class DungeonController extends Controller<Dungeon> {
                 }
             }
         }
-
     }
 
 

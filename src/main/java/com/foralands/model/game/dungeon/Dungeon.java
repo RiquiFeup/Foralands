@@ -22,6 +22,7 @@ public class Dungeon implements HeroEnvironment {
     private final Set<Position> blockedTiles = new HashSet<>();
     private final List<Chest> chests = new ArrayList<>();
     private final List<Monster> monsters = new ArrayList<>();
+    private boolean questsVisible = true;
 
     public Dungeon(int width, int height, Hero hero) {
         this.width = width;
@@ -41,6 +42,14 @@ public class Dungeon implements HeroEnvironment {
             }
         }
         return false;
+    }
+
+    public boolean areQuestsVisible() {
+        return questsVisible;
+    }
+
+    public void toggleQuests() {
+        this.questsVisible = !this.questsVisible;
     }
 
     public List<Chest> getChests() {

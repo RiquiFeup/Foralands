@@ -4,39 +4,32 @@ import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.quests.Quest;
 import com.foralands.model.game.quests.QuestManager;
+import com.foralands.model.game.quests.QuestScope;
+
 import java.util.List;
 
 public class QuestViewer {
 
-    public void draw(GUI gui, QuestManager questManager, int screenWidth) {
+    public void draw(GUI gui, QuestManager questManager, int screenWidth, QuestScope activeScope) {
         List<Quest> quests = questManager.getQuests();
         int y = 1;
 
-        // Título Amarelo
-        drawRightAligned(gui, "=== MISSÕES ===", screenWidth, y++, "#FFFF00");
-        y++; // Linha vazia
+        String title = (activeScope == QuestScope.DUNGEON) ? "=== MASMORRA ===" : "=== MISSÕES ===";
+        drawRightAligned(gui, title, screenWidth, y++, "#FFFF00");
+        y++;
 
         for (Quest quest : quests) {
-
-            // SEGREDO DA LISTA SEQUENCIAL:
-            // Se estiver bloqueada (pré-requisito não feito), não desenha.
             if (quest.isLocked()) continue;
 
-            String text;
-            String color;
-
-            if (quest.isCompleted()) {
-                text = "[V] " + quest.getName();
-                color = "#00FF00"; // Verde
-            } else {
-                text = "[ ] " + quest.getName();
-                color = "#FFFFFF"; // Branco
+            if (quest.getScope() != activeScope && quest.getScope() != QuestScope.GLOBAL) {
+                continue;
             }
 
-            // Desenha a quest limpando o lixo atrás
+            String text = quest.isCompleted() ? "[V] " + quest.getName() : "[ ] " + quest.getName();
+            String color = quest.isCompleted() ? "#00FF00" : "#FFFFFF";
+
             drawRightAligned(gui, text, screenWidth, y++, color);
 
-            // Descrição (só mostramos a da quest atual para focar o jogador)
             if (!quest.isCompleted()) {
                 drawRightAligned(gui, quest.getDescription(), screenWidth, y++, "#CCCCCC");
                 y++;
