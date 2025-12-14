@@ -6,6 +6,7 @@ import com.foralands.model.game.Island;
 import com.foralands.model.game.elements.Destructible;
 import com.foralands.model.game.elements.Rock;
 import com.foralands.model.game.elements.Tree;
+import com.foralands.model.game.quests.QuestScope;
 import com.foralands.view.Viewer;
 import com.foralands.view.elements.BoatViewer;
 import com.foralands.view.elements.HeroViewer;
@@ -47,11 +48,13 @@ public class IslandViewer extends Viewer<Island> {
 
         heroViewer.drawElement(island.getHero(), gui);
         hudViewer.draw(island.getHero(), gui);
+
         if (getModel().areQuestsVisible()) {
             questViewer.draw(
                     gui,
                     getModel().getHero().getQuestManager(),
-                    getModel().getWidth()
+                    getModel().getWidth(),
+                    QuestScope.ISLAND
             );
         }
     }

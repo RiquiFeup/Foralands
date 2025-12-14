@@ -3,6 +3,7 @@ package com.foralands.view.game;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.dungeon.Dungeon;
+import com.foralands.model.game.quests.QuestScope;
 import com.foralands.view.Viewer;
 import com.foralands.view.elements.HeroViewer;
 import com.foralands.view.elements.MonsterViewer;
@@ -22,11 +23,13 @@ public class DungeonViewer extends Viewer<Dungeon> {
     @Override
     public void drawElements(GUI gui) {
         drawDungeon(getModel(), gui);
+
         if (getModel().areQuestsVisible()) {
             questViewer.draw(
                     gui,
                     getModel().getHero().getQuestManager(),
-                    getModel().getWidth()
+                    getModel().getWidth(),
+                    QuestScope.DUNGEON
             );
         }
     }
