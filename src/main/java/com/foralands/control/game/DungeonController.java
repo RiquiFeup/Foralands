@@ -73,7 +73,7 @@ public class DungeonController extends Controller<Dungeon> {
             if (loot != null) {
                 hero.getInventory().add(loot);
 
-                game.getQuestManager().notify(new ItemCollectedEvent(
+                hero.getQuestManager().notify(new ItemCollectedEvent(
                         loot.getName(),
                         hero.getInventory().ResourceQuantity(loot.getName())
                 ));
@@ -83,6 +83,11 @@ public class DungeonController extends Controller<Dungeon> {
 
 
     private Chest getChestAt(Position pos) {
+        for (Chest c : getModel().getChests()) {
+            if (c.getPosition().equals(pos)) {
+                return c;
+            }
+        }
         return null;
     }
 

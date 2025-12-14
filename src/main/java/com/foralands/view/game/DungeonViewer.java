@@ -28,6 +28,15 @@ public class DungeonViewer extends Viewer<Dungeon> {
         drawVoidBackground(gui, dungeon.getWidth(), dungeon.getHeight());
         drawGround(dungeon, gui, backgroundColor);
 
+        for (com.foralands.model.game.elements.Chest chest : dungeon.getChests()) {
+            if (chest.isOpened()) {
+                gui.drawText(chest.getPosition(), "C", "#FFD700", backgroundColor);
+
+            } else {
+                gui.drawText(chest.getPosition(), "▣", "#FFD700", backgroundColor);
+            }
+        }
+
         for (Monster monster : dungeon.getMonsters()) {
             monsterViewer.drawElement(monster, gui, backgroundColor);
         }
@@ -35,6 +44,8 @@ public class DungeonViewer extends Viewer<Dungeon> {
         heroViewer.drawElement(dungeon.getHero(), gui, backgroundColor);
 
         hudViewer.draw(dungeon.getHero(), gui);
+
+
     }
 
     private void drawVoidBackground(GUI gui, int width, int height) {
@@ -54,8 +65,6 @@ public class DungeonViewer extends Viewer<Dungeon> {
 
                 if (dungeon.getBlockedTiles(p)) {
                     gui.drawText(p, "#", "#bfbfbf", backgroundColor);
-                } else if (dungeon.getChests(p)) {
-                    gui.drawText(p, "▣", "#FFD700", backgroundColor);
                 } else if (dungeon.getFloorTiles(p)) {
                     gui.drawText(p, " ", backgroundColor, backgroundColor);
                 }

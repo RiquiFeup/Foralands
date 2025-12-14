@@ -2,6 +2,7 @@ package com.foralands.model.game.dungeon;
 
 import com.foralands.model.Position;
 import com.foralands.model.game.HeroEnvironment;
+import com.foralands.model.game.elements.Chest;
 import com.foralands.model.game.elements.Hero;
 
 import java.util.HashSet;
@@ -17,7 +18,7 @@ public class Dungeon implements HeroEnvironment {
     private final Hero hero;
     private final Set<Position> floorTiles = new HashSet<>();
     private final Set<Position> blockedTiles = new HashSet<>();
-    private final Set<Position> chests = new HashSet<>();
+    private final List<Chest> chests = new ArrayList<>();
     private final List<Monster> monsters = new ArrayList<>();
 
     public Dungeon(int width, int height, Hero hero) {
@@ -38,6 +39,15 @@ public class Dungeon implements HeroEnvironment {
             }
         }
         return false;
+    }
+
+    public List<Chest> getChests() {
+        return chests;
+    }
+
+    public void addChest(Chest chest) {
+        chests.add(chest);
+        floorTiles.add(chest.getPosition());
     }
 
     public void addMonster(Monster monster) {
@@ -78,12 +88,6 @@ public class Dungeon implements HeroEnvironment {
         blockedTiles.add(p);
     }
 
-    public void addChest(int x, int y) {
-        Position p = new Position(x, y);
-        floorTiles.add(p);
-        chests.add(p);
-    }
-
     @Override
     public boolean isEmpty(Position pos) {
         int x = pos.getX(), y = pos.getY();
@@ -97,8 +101,10 @@ public class Dungeon implements HeroEnvironment {
         if (blockedTiles.contains(pos))
             return false;
 
-        if (chests.contains(pos))
-            return false;
+        for (Chest c : chests) {
+            if (c.getPosition().equals(pos))
+                return false;
+        }
 
         return true;
     }
