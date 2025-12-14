@@ -13,6 +13,7 @@ public class DungeonViewer extends Viewer<Dungeon> {
     private final HeroViewer heroViewer = new HeroViewer();
     private final MonsterViewer monsterViewer = new MonsterViewer();
     private final HUDViewer hudViewer = new HUDViewer();
+    private final QuestViewer questViewer = new QuestViewer();
 
     public DungeonViewer(Dungeon dungeon) {
         super(dungeon);
@@ -21,8 +22,14 @@ public class DungeonViewer extends Viewer<Dungeon> {
     @Override
     public void drawElements(GUI gui) {
         drawDungeon(getModel(), gui);
+        if (getModel().areQuestsVisible()) {
+            questViewer.draw(
+                    gui,
+                    getModel().getHero().getQuestManager(),
+                    getModel().getWidth()
+            );
+        }
     }
-
     public void drawDungeon(Dungeon dungeon, GUI gui) {
         String backgroundColor = "#6e6e6e";
         drawVoidBackground(gui, dungeon.getWidth(), dungeon.getHeight());
@@ -44,7 +51,6 @@ public class DungeonViewer extends Viewer<Dungeon> {
         heroViewer.drawElement(dungeon.getHero(), gui, backgroundColor);
 
         hudViewer.draw(dungeon.getHero(), gui);
-
 
     }
 
