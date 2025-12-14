@@ -6,6 +6,8 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.Random;
+
+import com.foralands.model.game.elements.Chest;
 import com.foralands.model.game.elements.Monster;
 import com.foralands.model.game.elements.Hero;
 
@@ -66,7 +68,7 @@ public class DungeonLoader {
                         break;
 
                     case 'C':
-                        dungeon.addChest(x, y);
+                        dungeon.addChest(new Chest(x, y));
                         break;
 
                     case 'M':
