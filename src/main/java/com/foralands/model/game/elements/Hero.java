@@ -11,7 +11,9 @@ public class Hero extends Destructible {
     private final Inventory inventory;
     private final QuestManager questManager;
     private int strength;
+    private final long gameStartTime;
     private long lastAttackTime = 0;
+
 
     public enum Direction {
         UP, DOWN, LEFT, RIGHT
@@ -24,6 +26,11 @@ public class Hero extends Destructible {
         this.inventory = new Inventory(20);
         this.questManager = new QuestManager();
         this.strength = 1;
+        this.gameStartTime = System.currentTimeMillis();
+    }
+
+    public long getGameStartTime() {
+        return gameStartTime;
     }
 
 
