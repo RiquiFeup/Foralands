@@ -34,7 +34,7 @@ public abstract class MenuViewer<T extends Menu> extends Viewer<T> {
 
             if (getModel().isSelected(i)) text = "> " + text;
 
-            gui.drawText(new Position(30, 10 + i), text, color);
+            gui.drawText(new Position(30, 10 + i), text, color, "#333333");
         }
     }
 }

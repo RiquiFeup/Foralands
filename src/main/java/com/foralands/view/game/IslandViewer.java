@@ -39,19 +39,29 @@ public class IslandViewer extends Viewer<Island> {
         Position attackPos = hero.getPosition();
 
         switch (hero.getDirection()) {
-            case UP:    attackPos = attackPos.getUp();    break;
-            case DOWN:  attackPos = attackPos.getDown();  break;
-            case LEFT:  attackPos = attackPos.getLeft();  break;
-            case RIGHT: attackPos = attackPos.getRight(); break;
+            case UP:
+                attackPos = attackPos.getUp();
+                break;
+            case DOWN:
+                attackPos = attackPos.getDown();
+                break;
+            case LEFT:
+                attackPos = attackPos.getLeft();
+                break;
+            case RIGHT:
+                attackPos = attackPos.getRight();
+                break;
         }
 
-        boolean isInsideLandX = attackPos.getX() >= Island.PADDING_X && attackPos.getX() < island.getWidth() - Island.PADDING_X;
-        boolean isInsideLandY = attackPos.getY() >= Island.PADDING_Y && attackPos.getY() < island.getHeight() - Island.PADDING_Y;
+        boolean isInsideLandX = attackPos.getX() >= Island.PADDING_X
+                && attackPos.getX() < island.getWidth() - Island.PADDING_X;
+        boolean isInsideLandY = attackPos.getY() >= Island.PADDING_Y
+                && attackPos.getY() < island.getHeight() - Island.PADDING_Y;
 
         boolean canDrawWeapon = isInsideLandX && isInsideLandY;
 
         heroViewer.drawElement(hero, gui, "#D2B48C", canDrawWeapon);
-        hudViewer.draw(island.getHero(), gui);
+        hudViewer.draw(island.getHero(), gui, "#76dfff", "#000000");
         boatViewer.drawElement(island.getBoat(), gui);
         for (Destructible d : island.getDestructibles()) {
             if (d instanceof Tree) {
@@ -61,15 +71,14 @@ public class IslandViewer extends Viewer<Island> {
             }
         }
 
-        hudViewer.draw(island.getHero(), gui);
+        hudViewer.draw(island.getHero(), gui, "#76dfff", "#000000");
 
         if (getModel().areQuestsVisible()) {
             questViewer.draw(
                     gui,
                     getModel().getHero().getQuestManager(),
                     getModel().getWidth(),
-                    QuestScope.ISLAND
-            );
+                    QuestScope.ISLAND);
         }
     }
 
@@ -86,7 +95,7 @@ public class IslandViewer extends Viewer<Island> {
         gui.drawRectangle(
                 new Position(0, 0),
                 width,
-                height-2,
+                height - 2,
                 "#76dfff",
                 ' ');
     }

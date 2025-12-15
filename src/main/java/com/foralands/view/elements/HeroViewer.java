@@ -12,12 +12,15 @@ public class HeroViewer implements ElementViewer<Hero> {
     }
 
     public void drawElement(Hero hero, GUI gui, String backgroundColor) {
-        drawElement(hero, gui, backgroundColor, true);
+        drawElement(hero, gui, backgroundColor, "#FFFFFF", true);
     }
 
-
     public void drawElement(Hero hero, GUI gui, String backgroundColor, boolean allowWeapon) {
-        gui.drawText(hero.getPosition(), getHeroSymbol(hero.getDirection()), "#FFFFFF", backgroundColor);
+        drawElement(hero, gui, backgroundColor, "#FFFFFF", allowWeapon);
+    }
+
+    public void drawElement(Hero hero, GUI gui, String backgroundColor, String heroColor, boolean allowWeapon) {
+        gui.drawText(hero.getPosition(), getHeroSymbol(hero.getDirection()), heroColor, backgroundColor);
 
         if (hero.isAttacking() && allowWeapon) {
             drawWeapon(hero, gui, backgroundColor);

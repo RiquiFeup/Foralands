@@ -33,8 +33,7 @@ public class DungeonViewer extends Viewer<Dungeon> {
                     gui,
                     getModel().getHero().getQuestManager(),
                     getModel().getWidth(),
-                    QuestScope.DUNGEON
-            );
+                    QuestScope.DUNGEON);
         }
     }
 
@@ -61,20 +60,27 @@ public class DungeonViewer extends Viewer<Dungeon> {
             boatViewer.drawElement(dungeon.getBoat(), gui);
         }
 
-
         Hero hero = dungeon.getHero();
         Position attackPos = hero.getPosition();
         switch (hero.getDirection()) {
-            case UP:    attackPos = attackPos.getUp();    break;
-            case DOWN:  attackPos = attackPos.getDown();  break;
-            case LEFT:  attackPos = attackPos.getLeft();  break;
-            case RIGHT: attackPos = attackPos.getRight(); break;
+            case UP:
+                attackPos = attackPos.getUp();
+                break;
+            case DOWN:
+                attackPos = attackPos.getDown();
+                break;
+            case LEFT:
+                attackPos = attackPos.getLeft();
+                break;
+            case RIGHT:
+                attackPos = attackPos.getRight();
+                break;
         }
 
         boolean canDrawWeapon = dungeon.getFloorTiles(attackPos);
 
         heroViewer.drawElement(hero, gui, backgroundColor, canDrawWeapon);
-        hudViewer.draw(dungeon.getHero(), gui);
+        hudViewer.draw(dungeon.getHero(), gui, "#202020", "#FFFFFF");
     }
 
     private void drawVoidBackground(GUI gui, int width, int height) {
