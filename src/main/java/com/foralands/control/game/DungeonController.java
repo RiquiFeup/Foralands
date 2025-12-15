@@ -50,7 +50,7 @@ public class DungeonController extends Controller<Dungeon> {
             case LEFT -> moveLeft();
             case RIGHT -> moveRight();
             case ATTACK ->{
-                if (isNextToBoat() && getModel().getHero().getQuestManager().isQuestCompleted("Armado2")) {
+                if (isNextToBoat() && getModel().getHero().getQuestManager().isQuestCompleted("Armed2")) {
                     BackToIsland(game);
                     return;
                 } else {
