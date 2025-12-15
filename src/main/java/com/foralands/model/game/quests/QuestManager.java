@@ -40,14 +40,15 @@ public class QuestManager {
         quests.add(q7);
 
         Quest q8 = new CollectionQuest("The Miner", "Get 15 rocks", "Rock", 20);
-        quests.add(q7);
+        q8.setPrerequisite(q7);
+        quests.add(q8);
 
         Quest q9 = new CollectionQuest("Upgrade", "Buy a stone pickaxe", "Stone Pickaxe", 1);
-        q8.setPrerequisite(q8);
+        q9.setPrerequisite(q8);
         quests.add(q9);
 
         Quest q10 = new CollectionQuest("Heavy armement", "Buy a stone sword", "Stone Sword", 1);
-        q8.setPrerequisite(q10);
+        q10.setPrerequisite(q9);
         quests.add(q10);
     }
 
