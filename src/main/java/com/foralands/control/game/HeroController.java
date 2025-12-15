@@ -40,7 +40,7 @@ public class HeroController extends Controller<Island> {
 
         if (action == GUI.ACTION.ATTACK) {
             getModel().getHero().triggerAttack();
-            if (isNextToBoat() && getModel().getHero().getQuestManager().isQuestCompleted("Armado")) {
+            if (isNextToBoat() && getModel().getHero().getQuestManager().isQuestCompleted("Armed")) {
                 enterDungeon(game);
                 return;
             } else {
