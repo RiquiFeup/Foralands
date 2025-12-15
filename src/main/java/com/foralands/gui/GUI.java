@@ -19,6 +19,9 @@ public interface GUI {
 
     void drawRectangle(Position position, int width, int height, String color, char character);
 
+    int getWidth();
+
+    int getHeight();
     enum ACTION {
         UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT, ATTACK, INVENTORY, SHOP, HEAL, BUFF, TOGGLE_QUESTS
     }

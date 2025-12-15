@@ -41,26 +41,35 @@ public class DungeonViewer extends Viewer<Dungeon> {
     public void drawDungeon(Dungeon dungeon, GUI gui) {
         String backgroundColor = "#6e6e6e";
 
-        drawVoidBackground(gui, dungeon.getWidth(), dungeon.getHeight());
-        drawGround(dungeon, gui, backgroundColor);
+        int offsetX = (gui.getWidth() - dungeon.getWidth()) / 2;
+        int offsetY = (gui.getHeight() - dungeon.getHeight()) / 2;
+
+        Position offset = new Position(offsetX, offsetY);
+
+        drawVoidBackground(gui, gui.getWidth(), gui.getHeight()-1);
+
+        drawGround(dungeon, gui, backgroundColor, offset);
 
         for (com.foralands.model.game.elements.Chest chest : dungeon.getChests()) {
+            Position screenPos = new Position(
+                    chest.getPosition().getX() + offsetX,
+                    chest.getPosition().getY() + offsetY
+            );
+
             if (chest.isOpened()) {
-                gui.drawText(chest.getPosition(), "C", "#FFD700", backgroundColor);
+                gui.drawText(screenPos, "C", "#FFD700", backgroundColor);
             } else {
-                gui.drawText(chest.getPosition(), "▣", "#FFD700", backgroundColor);
+                gui.drawText(screenPos, "▣", "#FFD700", backgroundColor);
             }
         }
 
         for (Monster monster : dungeon.getMonsters()) {
-            monsterViewer.drawElement(monster, gui, backgroundColor);
+            monsterViewer.drawElement(monster, gui, backgroundColor, offset);
         }
 
-        Boat boat = dungeon.getBoat();
-        if (boat != null) {
-            boatViewer.drawElement(dungeon.getBoat(), gui);
+        if (dungeon.getBoat() != null) {
+            boatViewer.drawElement(dungeon.getBoat(), gui, offset);
         }
-
 
         Hero hero = dungeon.getHero();
         Position attackPos = hero.getPosition();
@@ -73,29 +82,27 @@ public class DungeonViewer extends Viewer<Dungeon> {
 
         boolean canDrawWeapon = dungeon.getFloorTiles(attackPos);
 
-        heroViewer.drawElement(hero, gui, backgroundColor, canDrawWeapon);
+        heroViewer.drawElement(hero, gui, backgroundColor, canDrawWeapon, offset);
+
         hudViewer.draw(dungeon.getHero(), gui);
     }
 
     private void drawVoidBackground(GUI gui, int width, int height) {
-        gui.drawRectangle(
-                new Position(0, 0),
-                width,
-                height,
-                "#202020",
-                ' ');
+        gui.drawRectangle(new Position(0, 0), width, height, "#202020", ' ');
     }
 
-    private void drawGround(Dungeon dungeon, GUI gui, String backgroundColor) {
+    private void drawGround(Dungeon dungeon, GUI gui, String backgroundColor, Position offset) {
         for (int y = 0; y < dungeon.getHeight(); y++) {
             for (int x = 0; x < dungeon.getWidth(); x++) {
 
-                Position p = new Position(x, y);
+                Position logicPos = new Position(x, y);
 
-                if (dungeon.getBlockedTiles(p)) {
-                    gui.drawText(p, "#", "#bfbfbf", backgroundColor);
-                } else if (dungeon.getFloorTiles(p)) {
-                    gui.drawText(p, " ", backgroundColor, backgroundColor);
+                Position screenPos = new Position(x + offset.getX(), y + offset.getY());
+
+                if (dungeon.getBlockedTiles(logicPos)) {
+                    gui.drawText(screenPos, "#", "#bfbfbf", backgroundColor);
+                } else if (dungeon.getFloorTiles(logicPos)) {
+                    gui.drawText(screenPos, " ", backgroundColor, backgroundColor);
                 }
             }
         }
