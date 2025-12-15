@@ -4,27 +4,29 @@ import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.quests.Quest;
 import com.foralands.model.game.quests.QuestManager;
+import com.foralands.model.game.quests.QuestScope;
+
 import java.util.List;
 
 public class QuestViewer {
 
-    public void draw(GUI gui, QuestManager questManager, int screenWidth) {
+    public void draw(GUI gui, QuestManager questManager, int screenWidth, QuestScope activeScope) {
         List<Quest> quests = questManager.getQuests();
         int y = 1;
 
-        drawRightAligned(gui, "=== MISSÕES ===", screenWidth, y++, "#FFFF00");
+        String title = (activeScope == QuestScope.DUNGEON) ? "=== MASMORRA ===" : "=== MISSÕES ===";
+        drawRightAligned(gui, title, screenWidth, y++, "#FFFF00");
         y++;
+
         for (Quest quest : quests) {
             if (quest.isLocked()) continue;
-            String text;
-            String color;
-            if (quest.isCompleted()) {
-                text = "[V] " + quest.getName();
-                color = "#00FF00";
-            } else {
-                text = "[ ] " + quest.getName();
-                color = "#FFFFFF";
+
+            if (quest.getScope() != activeScope && quest.getScope() != QuestScope.GLOBAL) {
+                continue;
             }
+
+            String text = quest.isCompleted() ? "[V] " + quest.getName() : "[ ] " + quest.getName();
+            String color = quest.isCompleted() ? "#00FF00" : "#FFFFFF";
 
             drawRightAligned(gui, text, screenWidth, y++, color);
 

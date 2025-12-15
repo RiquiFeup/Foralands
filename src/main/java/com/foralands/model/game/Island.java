@@ -6,6 +6,7 @@ import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.generation.WorldGenerator;
 import com.foralands.model.Position;
 import com.foralands.model.game.items.Resource;
+import com.foralands.model.game.items.Tool;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,12 +21,16 @@ public class Island implements HeroEnvironment {
     private final List<Destructible> destructibles;
     private final Boat boat;
     private boolean questsVisible = true;
+
     public Island(int width, int height, WorldGenerator generator) {
         this.width = width;
         this.height = height;
         this.boat = new Boat(new Position(width - PADDING_X - 3, PADDING_Y));
         this.destructibles = new ArrayList<>();
         this.hero = new Hero(width / 2, height / 2);
+        this.hero.getInventory().add(new Resource("Wood", 100));
+        this.hero.getInventory().add(new Tool("Sword", 100) {
+        });
 
         generator.generate(this);
     }

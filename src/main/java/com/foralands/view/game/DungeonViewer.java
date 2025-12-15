@@ -3,16 +3,21 @@ package com.foralands.view.game;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.dungeon.Dungeon;
+import com.foralands.model.game.elements.Boat;
+import com.foralands.model.game.quests.QuestScope;
 import com.foralands.view.Viewer;
+import com.foralands.view.elements.BoatViewer;
 import com.foralands.view.elements.HeroViewer;
 import com.foralands.view.elements.MonsterViewer;
 import com.foralands.model.game.elements.Monster;
 
 public class DungeonViewer extends Viewer<Dungeon> {
 
+    private final BoatViewer boatViewer = new BoatViewer();
     private final HeroViewer heroViewer = new HeroViewer();
     private final MonsterViewer monsterViewer = new MonsterViewer();
     private final HUDViewer hudViewer = new HUDViewer();
+    private final QuestViewer questViewer = new QuestViewer();
 
     public DungeonViewer(Dungeon dungeon) {
         super(dungeon);
@@ -21,6 +26,15 @@ public class DungeonViewer extends Viewer<Dungeon> {
     @Override
     public void drawElements(GUI gui) {
         drawDungeon(getModel(), gui);
+
+        if (getModel().areQuestsVisible()) {
+            questViewer.draw(
+                    gui,
+                    getModel().getHero().getQuestManager(),
+                    getModel().getWidth(),
+                    QuestScope.DUNGEON
+            );
+        }
     }
 
     public void drawDungeon(Dungeon dungeon, GUI gui) {
@@ -28,13 +42,30 @@ public class DungeonViewer extends Viewer<Dungeon> {
         drawVoidBackground(gui, dungeon.getWidth(), dungeon.getHeight());
         drawGround(dungeon, gui, backgroundColor);
 
+        for (com.foralands.model.game.elements.Chest chest : dungeon.getChests()) {
+            if (chest.isOpened()) {
+                gui.drawText(chest.getPosition(), "C", "#FFD700", backgroundColor);
+
+            } else {
+                gui.drawText(chest.getPosition(), "▣", "#FFD700", backgroundColor);
+            }
+        }
+
         for (Monster monster : dungeon.getMonsters()) {
             monsterViewer.drawElement(monster, gui, backgroundColor);
         }
 
+        Boat boat = dungeon.getBoat();
+        if (boat != null) {
+            boatViewer.drawElement(dungeon.getBoat(), gui);
+        }
+
+
         heroViewer.drawElement(dungeon.getHero(), gui, backgroundColor);
 
         hudViewer.draw(dungeon.getHero(), gui);
+
+
     }
 
     private void drawVoidBackground(GUI gui, int width, int height) {
@@ -54,8 +85,6 @@ public class DungeonViewer extends Viewer<Dungeon> {
 
                 if (dungeon.getBlockedTiles(p)) {
                     gui.drawText(p, "#", "#bfbfbf", backgroundColor);
-                } else if (dungeon.getChests(p)) {
-                    gui.drawText(p, "▣", "#FFD700", backgroundColor);
                 } else if (dungeon.getFloorTiles(p)) {
                     gui.drawText(p, " ", backgroundColor, backgroundColor);
                 }

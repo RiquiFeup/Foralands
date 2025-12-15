@@ -2,6 +2,8 @@ package com.foralands.model.game.dungeon;
 
 import com.foralands.model.Position;
 import com.foralands.model.game.HeroEnvironment;
+import com.foralands.model.game.elements.Boat;
+import com.foralands.model.game.elements.Chest;
 import com.foralands.model.game.elements.Hero;
 
 import java.util.HashSet;
@@ -14,11 +16,13 @@ public class Dungeon implements HeroEnvironment {
     private final int width;
     private final int height;
 
+    private Boat boat;
     private final Hero hero;
     private final Set<Position> floorTiles = new HashSet<>();
     private final Set<Position> blockedTiles = new HashSet<>();
-    private final Set<Position> chests = new HashSet<>();
+    private final List<Chest> chests = new ArrayList<>();
     private final List<Monster> monsters = new ArrayList<>();
+    private boolean questsVisible = true;
 
     public Dungeon(int width, int height, Hero hero) {
         this.width = width;
@@ -40,9 +44,49 @@ public class Dungeon implements HeroEnvironment {
         return false;
     }
 
+    public boolean areQuestsVisible() {
+        return questsVisible;
+    }
+
+    public void toggleQuests() {
+        this.questsVisible = !this.questsVisible;
+    }
+
+    public List<Chest> getChests() {
+        return chests;
+    }
+
+    public void addChest(Chest chest) {
+        chests.add(chest);
+        floorTiles.add(chest.getPosition());
+    }
+
     public void addMonster(Monster monster) {
         monsters.add(monster);
     }
+
+    public void removeMonster(Monster monster) {
+        monsters.remove(monster);
+    }
+
+    public Monster getMonsterAt(Position p) {
+        for (Monster m : monsters) {
+            if (m.getPosition().equals(p)) {
+                return m;
+            }
+        }
+        return null;
+    }
+
+    public Boat getBoat() {
+        return boat;
+    }
+
+    public void addBoat(Boat boat) {
+        this.boat = boat;
+        floorTiles.add(boat.getPosition());
+    }
+
 
     public int getHeight() {
         return height;
@@ -78,12 +122,6 @@ public class Dungeon implements HeroEnvironment {
         blockedTiles.add(p);
     }
 
-    public void addChest(int x, int y) {
-        Position p = new Position(x, y);
-        floorTiles.add(p);
-        chests.add(p);
-    }
-
     @Override
     public boolean isEmpty(Position pos) {
         int x = pos.getX(), y = pos.getY();
@@ -97,7 +135,12 @@ public class Dungeon implements HeroEnvironment {
         if (blockedTiles.contains(pos))
             return false;
 
-        if (chests.contains(pos))
+        for (Chest c : chests) {
+            if (c.getPosition().equals(pos))
+                return false;
+        }
+
+        if (boat.getPosition().equals(pos))
             return false;
 
         return true;

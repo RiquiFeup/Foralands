@@ -26,9 +26,17 @@ public class QuestManager {
         q4.setPrerequisite(q3);
         quests.add(q4);
 
+        Quest q5 = new EnterDungeonQuest();
+        q5.setPrerequisite(q4);
+        quests.add(q5);
+
         Quest q6 = new DungeonClearQuest();
-        q6.setPrerequisite(q4);
+        q6.setPrerequisite(q5); 
         quests.add(q6);
+
+        Quest q7 = new EquipQuest("Armado2", "Compra uma Espada", "Wooden Sword");
+        q7.setPrerequisite(q6);
+        quests.add(q7);
     }
 
     public void notify(GameEvent event) {
