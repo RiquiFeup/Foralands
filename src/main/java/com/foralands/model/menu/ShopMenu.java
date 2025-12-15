@@ -43,7 +43,8 @@ public class ShopMenu extends Menu {
         return entries;
     }
 
-    private List<ShopItem> createShopItems() {
+
+    private static List<ShopItem> createShopItems() {
         List<ShopItem> items = new ArrayList<>();
 
         if (questManager.isQuestCompleted("Lenhador")) {
@@ -61,6 +62,19 @@ public class ShopMenu extends Menu {
                     new Resource("Wood", 10)
             ));
         }
+
+        items.add(ShopFactory.create(
+                "Pickaxe",
+                new Pickaxe("Stone Pickaxe", 2),
+                new Resource("Rock", 15)
+        ));
+
+        items.add(ShopFactory.create(
+                "Sword",
+                new Sword("Stone Sword", 3),
+                new Resource("Rock", 10)
+        ));
+
 
         return items;
     }
