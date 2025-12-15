@@ -9,6 +9,18 @@ public class HUDViewer {
 
     public void draw(Hero hero, GUI gui) {
 
+        long elapsedMillis = System.currentTimeMillis() - hero.getGameStartTime();
+        long elapsedSeconds = elapsedMillis / 1000;
+        long minutes = elapsedSeconds / 60;
+        long seconds = elapsedSeconds % 60;
+
+        String timerText = String.format("Time: %02d:%02d", minutes, seconds);
+        gui.drawText(new Position(0, 0), timerText, "#FFFFFF", "#000000");
+
+        gui.drawText(new Position(0, Y_POS - 1),
+                "----------------------------------------------------------------------------------------------------",
+                "#333333");
+
         gui.drawText(new Position(0, Y_POS - 1), "----------------------------------------------------------------------------------------------------", "#333333");
 
         gui.drawText(new Position(11, Y_POS), "HP: " + hero.getHealth(), "#FF0000"); // Red
