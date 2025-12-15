@@ -10,6 +10,7 @@ import com.foralands.view.elements.BoatViewer;
 import com.foralands.view.elements.HeroViewer;
 import com.foralands.view.elements.MonsterViewer;
 import com.foralands.model.game.elements.Monster;
+import com.foralands.model.game.elements.Hero;
 
 public class DungeonViewer extends Viewer<Dungeon> {
 
@@ -39,13 +40,13 @@ public class DungeonViewer extends Viewer<Dungeon> {
 
     public void drawDungeon(Dungeon dungeon, GUI gui) {
         String backgroundColor = "#6e6e6e";
+
         drawVoidBackground(gui, dungeon.getWidth(), dungeon.getHeight());
         drawGround(dungeon, gui, backgroundColor);
 
         for (com.foralands.model.game.elements.Chest chest : dungeon.getChests()) {
             if (chest.isOpened()) {
                 gui.drawText(chest.getPosition(), "C", "#FFD700", backgroundColor);
-
             } else {
                 gui.drawText(chest.getPosition(), "▣", "#FFD700", backgroundColor);
             }
@@ -61,11 +62,19 @@ public class DungeonViewer extends Viewer<Dungeon> {
         }
 
 
-        heroViewer.drawElement(dungeon.getHero(), gui, backgroundColor);
+        Hero hero = dungeon.getHero();
+        Position attackPos = hero.getPosition();
+        switch (hero.getDirection()) {
+            case UP:    attackPos = attackPos.getUp();    break;
+            case DOWN:  attackPos = attackPos.getDown();  break;
+            case LEFT:  attackPos = attackPos.getLeft();  break;
+            case RIGHT: attackPos = attackPos.getRight(); break;
+        }
 
+        boolean canDrawWeapon = dungeon.getFloorTiles(attackPos);
+
+        heroViewer.drawElement(hero, gui, backgroundColor, canDrawWeapon);
         hudViewer.draw(dungeon.getHero(), gui);
-
-
     }
 
     private void drawVoidBackground(GUI gui, int width, int height) {
