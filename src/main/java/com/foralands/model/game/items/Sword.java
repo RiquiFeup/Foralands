@@ -1,6 +1,8 @@
 package com.foralands.model.game.items;
 
 import com.foralands.model.game.elements.Destructible;
+import com.foralands.model.game.elements.Monster;
+import com.foralands.model.game.elements.Tree;
 
 public class Sword extends Tool {
     public Sword(String name, int damage) {
@@ -9,12 +11,11 @@ public class Sword extends Tool {
 
     @Override
     public int calculateDamageAgainst(Destructible target) {
-        // Exemplo: Se o alvo for um Monstro, dá dano a dobrar
-        // if (target instanceof Monster) {
-        //     return getDamage() * 2;
-        // }
 
-        // Se não for nada especial, usa o comportamento retorna o dano normal
-        return super.calculateDamageAgainst(target);
+        if (target instanceof Monster) {
+            return getDamage() * 3;
+        }
+
+        return getDamage();
     }
 }

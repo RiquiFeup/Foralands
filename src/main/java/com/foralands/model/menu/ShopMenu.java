@@ -1,6 +1,7 @@
 package com.foralands.model.menu;
 
 import com.foralands.model.game.items.*;
+import com.foralands.model.game.quests.QuestManager;
 import com.foralands.model.menu.factory.ShopFactory;
 
 import java.util.ArrayList;
@@ -9,24 +10,25 @@ import java.util.List;
 public class ShopMenu extends Menu {
 
     private final Inventory playerInventory;
+    private final QuestManager questManager;
     private final List<ShopItem> shopItems;
 
-    public ShopMenu(Inventory playerInventory) {
+    public ShopMenu(Inventory playerInventory, QuestManager questManager) {
+        super("SHOP", new ArrayList<>());
 
-        super("SHOP", generateEntries());
         this.playerInventory = playerInventory;
+        this.questManager = questManager;
+
         this.shopItems = createShopItems();
+
+        setEntries(generateEntries());
     }
 
-
-    private static List<Entry> generateEntries() {
+    private List<Entry> generateEntries() {
         List<Entry> entries = new ArrayList<>();
 
-        List<ShopItem> itemList = createShopItems();
-
-        for (ShopItem item : itemList) {
-
-            StringBuilder priceStr = new StringBuilder("[");
+        for (ShopItem item : this.shopItems) {
+            StringBuilder priceStr = new StringBuilder(" [");
             List<Resource> priceList = item.getPrice();
 
             for (int i = 0; i < priceList.size(); i++) {
@@ -36,7 +38,7 @@ public class ShopMenu extends Menu {
             }
             priceStr.append("]");
 
-            entries.add(new Entry(item.getName() + " " + priceStr));
+            entries.add(new Entry(item.getName() + priceStr));
         }
         return entries;
     }
@@ -45,17 +47,21 @@ public class ShopMenu extends Menu {
     private static List<ShopItem> createShopItems() {
         List<ShopItem> items = new ArrayList<>();
 
-        items.add(ShopFactory.create(
-                "Sword",
-                new Sword("Wooden Sword", 1),
-                new Resource("Wood", 10)
-        ));
+        if (questManager.isQuestCompleted("Lenhador")) {
+            items.add(ShopFactory.create(
+                    "Axe",
+                    new Axe("Wooden Axe", 1),
+                    new Resource("Wood", 15)
+            ));
+        }
 
-        items.add(ShopFactory.create(
-                "Axe",
-                new Axe("Wooden Axe", 1),
-                new Resource("Wood", 15)
-        ));
+        if (questManager.isQuestCompleted("Preparacao")) {
+            items.add(ShopFactory.create(
+                    "Sword",
+                    new Sword("Wooden Sword", 1),
+                    new Resource("Wood", 10)
+            ));
+        }
 
         items.add(ShopFactory.create(
                 "Pickaxe",
@@ -85,6 +91,10 @@ public class ShopMenu extends Menu {
         return playerInventory;
     }
 
+    public QuestManager getQuestManager() {
+        return questManager;
+    }
+
     public List<ShopItem> getShopItems() {
         return shopItems;
     }
@@ -93,10 +103,14 @@ public class ShopMenu extends Menu {
         return playerInventory.hasResources(item.getPrice());
     }
 
-    public void buyItem(ShopItem item) {
+    public Item buyItem(ShopItem item) {
         if (canAfford(item)) {
             playerInventory.removeRecipeItems(item.getPrice());
-            playerInventory.add(item.getItem());
+            Item created = item.getItem();
+            playerInventory.add(created);
+
+            return created;
         }
+        return null;
     }
 }

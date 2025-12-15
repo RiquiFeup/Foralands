@@ -3,18 +3,24 @@ package com.foralands.view.game;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.Island;
+import com.foralands.model.game.elements.Destructible;
+import com.foralands.model.game.elements.Rock;
 import com.foralands.model.game.elements.Tree;
+import com.foralands.model.game.quests.QuestScope;
 import com.foralands.view.Viewer;
 import com.foralands.view.elements.BoatViewer;
 import com.foralands.view.elements.HeroViewer;
+import com.foralands.view.elements.RockViewer;
 import com.foralands.view.elements.TreeViewer;
 
 public class IslandViewer extends Viewer<Island> {
 
     private final HeroViewer heroViewer = new HeroViewer();
     private final TreeViewer treeViewer = new TreeViewer();
+    private final RockViewer rockViewer = new RockViewer();
     private final BoatViewer boatViewer = new BoatViewer();
     private final HUDViewer hudViewer = new HUDViewer();
+    private final QuestViewer questViewer = new QuestViewer();
 
     public IslandViewer(Island island) {
         super(island);
@@ -28,14 +34,29 @@ public class IslandViewer extends Viewer<Island> {
     public void drawIsland(Island island, GUI gui) {
         drawWater(gui, island.getWidth(), island.getHeight());
         drawBackground(island, gui);
-        heroViewer.drawElement(island.getHero(), gui);
+
         boatViewer.drawElement(island.getBoat(), gui);
 
-        for (Tree t : island.getTrees()) {
-            treeViewer.drawElement(t, gui);
+
+        for (Destructible d : island.getDestructibles()) {
+            if (d instanceof Tree) {
+                treeViewer.drawElement((Tree) d, gui);
+            } else if (d instanceof Rock) {
+                rockViewer.drawElement((Rock) d, gui);
+            }
         }
 
+        heroViewer.drawElement(island.getHero(), gui);
         hudViewer.draw(island.getHero(), gui);
+
+        if (getModel().areQuestsVisible()) {
+            questViewer.draw(
+                    gui,
+                    getModel().getHero().getQuestManager(),
+                    getModel().getWidth(),
+                    QuestScope.ISLAND
+            );
+        }
     }
 
     private void drawBackground(Island island, GUI gui) {
@@ -49,9 +70,9 @@ public class IslandViewer extends Viewer<Island> {
 
     private void drawWater(GUI gui, int width, int height) {
         gui.drawRectangle(
-                new com.foralands.model.Position(0, 0),
+                new Position(0, 0),
                 width,
-                height,
+                height-2,
                 "#76dfff",
                 ' ');
     }

@@ -1,16 +1,16 @@
 package com.foralands.model.game.elements;
 
-import com.foralands.model.Position;
-import com.foralands.model.game.elements.Element;
 import com.foralands.model.game.items.Equipment;
 import com.foralands.model.game.items.Inventory;
 import com.foralands.model.game.items.Tool;
+import com.foralands.model.game.quests.QuestManager;
 
 public class Hero extends Destructible {
     private Direction direction;
     private Equipment equipped;
     private final Inventory inventory;
-
+    private final QuestManager questManager;
+    private int strength;
 
     public enum Direction {
         UP, DOWN, LEFT, RIGHT
@@ -21,6 +21,24 @@ public class Hero extends Destructible {
         this.direction = Direction.UP;
         this.equipped = null;
         this.inventory = new Inventory(20);
+        this.questManager = new QuestManager();
+        this.strength = 1;
+    }
+
+    public void heal(int amount) {
+        increaseHealth(amount);
+    }
+
+    public void increaseStrength(int amount) {
+        this.strength += amount;
+    }
+
+    public QuestManager getQuestManager() {
+        return questManager;
+    }
+
+    public int getStrength() {
+        return strength;
     }
 
     public Direction getDirection() {
@@ -39,18 +57,13 @@ public class Hero extends Destructible {
         return inventory;
     }
 
-
-
     public int getDamage(Destructible target) {
-
-        if (equipped == null) {
-            return 1;
-        }
+        int totalDamage = this.strength;
 
         if (equipped instanceof Tool) {
-            return ((Tool) equipped).calculateDamageAgainst(target);
+            totalDamage += ((Tool) equipped).calculateDamageAgainst(target) - 1;
         }
 
-        return 1;
+        return totalDamage;
     }
 }

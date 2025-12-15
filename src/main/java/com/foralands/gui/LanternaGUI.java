@@ -82,6 +82,12 @@ public class LanternaGUI implements GUI {
             return ACTION.INVENTORY;
         if (chr == 'p')
             return ACTION.SHOP;
+        if (chr == 'h')
+            return ACTION.HEAL;
+        if (chr == 'j')
+            return ACTION.BUFF;
+        if (chr == 'q')
+            return ACTION.TOGGLE_QUESTS;
 
         return ACTION.NONE;
     }

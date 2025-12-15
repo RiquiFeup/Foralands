@@ -3,9 +3,11 @@ package com.foralands.control.menu;
 import com.foralands.Game;
 import com.foralands.control.Controller;
 import com.foralands.gui.GUI;
+import com.foralands.model.game.items.Item;
 import com.foralands.model.menu.ShopItem;
 import com.foralands.model.menu.ShopMenu;
 import com.foralands.states.State;
+import com.foralands.model.game.quests.events.ItemCollectedEvent;
 
 import java.io.IOException;
 
@@ -28,7 +30,7 @@ public class ShopController extends Controller<ShopMenu> {
                 getModel().nextEntry();
                 break;
             case SELECT:
-                buySelectedItem();
+                buySelectedItem(game);
                 break;
             case QUIT:
                 game.setState(previousState);
@@ -38,11 +40,18 @@ public class ShopController extends Controller<ShopMenu> {
         }
     }
 
-    private void buySelectedItem() {
+    private void buySelectedItem(Game game) {
         ShopItem item = getModel().getSelectedItem();
 
         if (item != null && getModel().canAfford(item)) {
-            getModel().buyItem(item);
+            Item bought = getModel().buyItem(item);
+
+            if (bought != null) {
+                getModel().getQuestManager().notify(new ItemCollectedEvent(
+                        bought.getName(),
+                        1
+                ));
+            }
         }
     }
 }
