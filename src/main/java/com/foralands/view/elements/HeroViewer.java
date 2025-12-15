@@ -8,13 +8,18 @@ public class HeroViewer implements ElementViewer<Hero> {
 
     @Override
     public void drawElement(Hero hero, GUI gui) {
-        drawElement(hero, gui, "#D2B48C");
+        drawElement(hero, gui, "#D2B48C", true);
     }
 
     public void drawElement(Hero hero, GUI gui, String backgroundColor) {
+        drawElement(hero, gui, backgroundColor, true);
+    }
+
+
+    public void drawElement(Hero hero, GUI gui, String backgroundColor, boolean allowWeapon) {
         gui.drawText(hero.getPosition(), getHeroSymbol(hero.getDirection()), "#FFFFFF", backgroundColor);
 
-        if (hero.isAttacking()) {
+        if (hero.isAttacking() && allowWeapon) {
             drawWeapon(hero, gui, backgroundColor);
         }
     }
