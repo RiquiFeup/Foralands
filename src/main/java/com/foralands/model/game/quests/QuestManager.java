@@ -10,19 +10,19 @@ public class QuestManager {
     public QuestManager() {
         quests = new ArrayList<>();
 
-        Quest q1 = new CollectionQuest("Lenhador", "Apanha 15 Madeiras", "Wood", 15);
+        Quest q1 = new CollectionQuest("Lumberjack", "Get 15 wood", "Wood", 15);
         quests.add(q1);
 
 
-        Quest q2 = new CollectionQuest("Comprador", "Compra um Machado", "Wooden Axe", 1);
+        Quest q2 = new CollectionQuest("Buyer", "Buy a wooden axe", "Wooden Axe", 1);
         q2.setPrerequisite(q1);
         quests.add(q2);
 
-        Quest q3 = new EquipQuest("Preparacao", "Equipa o Machado", "Wooden Axe");
+        Quest q3 = new EquipQuest("Preparation", "Equip the Axe", "Wooden Axe");
         q3.setPrerequisite(q2);
         quests.add(q3);
 
-        Quest q4 = new CollectionQuest("Armado", "Compra uma Espada", "Wooden Sword", 1);
+        Quest q4 = new CollectionQuest("Armed", "Buy a wooden sword", "Wooden Sword", 1);
         q4.setPrerequisite(q3);
         quests.add(q4);
 
@@ -34,9 +34,21 @@ public class QuestManager {
         q6.setPrerequisite(q5); 
         quests.add(q6);
 
-        Quest q7 = new EquipQuest("Armado2", "Compra uma Espada", "Wooden Sword");
+        //quest temporária, serve apenas para voltar para a nova ilha
+        Quest q7 = new EquipQuest("Armed2", "Equip a ws", "Wooden Sword");
         q7.setPrerequisite(q6);
         quests.add(q7);
+
+        Quest q8 = new CollectionQuest("The Miner", "Get 15 rocks", "Rock", 20);
+        quests.add(q7);
+
+        Quest q9 = new CollectionQuest("Upgrade", "Buy a stone pickaxe", "Stone Pickaxe", 1);
+        q8.setPrerequisite(q8);
+        quests.add(q9);
+
+        Quest q10 = new CollectionQuest("Heavy armement", "Buy a stone sword", "Stone Sword", 1);
+        q8.setPrerequisite(q10);
+        quests.add(q10);
     }
 
     public void notify(GameEvent event) {
