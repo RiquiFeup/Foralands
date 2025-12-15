@@ -32,9 +32,8 @@ public class DungeonViewer extends Viewer<Dungeon> {
             questViewer.draw(
                     gui,
                     getModel().getHero().getQuestManager(),
-                    getModel().getWidth(),
-                    QuestScope.DUNGEON
-            );
+                    gui.getWidth(),
+                    QuestScope.DUNGEON);
         }
     }
 
@@ -46,15 +45,14 @@ public class DungeonViewer extends Viewer<Dungeon> {
 
         Position offset = new Position(offsetX, offsetY);
 
-        drawVoidBackground(gui, gui.getWidth(), gui.getHeight()-1);
+        drawVoidBackground(gui, gui.getWidth(), gui.getHeight() - 1);
 
         drawGround(dungeon, gui, backgroundColor, offset);
 
         for (com.foralands.model.game.elements.Chest chest : dungeon.getChests()) {
             Position screenPos = new Position(
                     chest.getPosition().getX() + offsetX,
-                    chest.getPosition().getY() + offsetY
-            );
+                    chest.getPosition().getY() + offsetY);
 
             if (chest.isOpened()) {
                 gui.drawText(screenPos, "C", "#FFD700", backgroundColor);
@@ -74,17 +72,25 @@ public class DungeonViewer extends Viewer<Dungeon> {
         Hero hero = dungeon.getHero();
         Position attackPos = hero.getPosition();
         switch (hero.getDirection()) {
-            case UP:    attackPos = attackPos.getUp();    break;
-            case DOWN:  attackPos = attackPos.getDown();  break;
-            case LEFT:  attackPos = attackPos.getLeft();  break;
-            case RIGHT: attackPos = attackPos.getRight(); break;
+            case UP:
+                attackPos = attackPos.getUp();
+                break;
+            case DOWN:
+                attackPos = attackPos.getDown();
+                break;
+            case LEFT:
+                attackPos = attackPos.getLeft();
+                break;
+            case RIGHT:
+                attackPos = attackPos.getRight();
+                break;
         }
 
         boolean canDrawWeapon = dungeon.getFloorTiles(attackPos);
 
         heroViewer.drawElement(hero, gui, backgroundColor, canDrawWeapon, offset);
 
-        hudViewer.draw(dungeon.getHero(), gui);
+        hudViewer.draw(dungeon.getHero(), gui, "#202020", "#FFFFFF");
     }
 
     private void drawVoidBackground(GUI gui, int width, int height) {

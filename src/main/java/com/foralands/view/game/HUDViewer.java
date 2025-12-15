@@ -7,7 +7,7 @@ import com.foralands.model.game.elements.Hero;
 public class HUDViewer {
     private static final int Y_POS = 39;
 
-    public void draw(Hero hero, GUI gui) {
+    public void draw(Hero hero, GUI gui, String timerBackgroundColor, String timerTextColor) {
 
         long elapsedMillis = System.currentTimeMillis() - hero.getGameStartTime();
         long elapsedSeconds = elapsedMillis / 1000;
@@ -15,13 +15,15 @@ public class HUDViewer {
         long seconds = elapsedSeconds % 60;
 
         String timerText = String.format("Time: %02d:%02d", minutes, seconds);
-        gui.drawText(new Position(0, 0), timerText, "#FFFFFF", "#000000");
+        gui.drawText(new Position(0, 0), timerText, timerTextColor, timerBackgroundColor);
 
         gui.drawText(new Position(0, Y_POS - 1),
                 "----------------------------------------------------------------------------------------------------",
                 "#333333");
 
-        gui.drawText(new Position(0, Y_POS - 1), "----------------------------------------------------------------------------------------------------", "#333333");
+        gui.drawText(new Position(0, Y_POS - 1),
+                "----------------------------------------------------------------------------------------------------",
+                "#333333");
 
         gui.drawText(new Position(11, Y_POS), "HP: " + hero.getHealth(), "#FF0000"); // Red
 
@@ -42,7 +44,7 @@ public class HUDViewer {
         String posText = "Pos: " + hero.getPosition().getX() + "," + hero.getPosition().getY();
 
         gui.drawText(new Position(59, Y_POS), posText, "#FFFFFF");
-        
+
         gui.drawText(new Position(72, Y_POS), "[I] Inventory  [P] Shop", "#00FF00");
     }
 }
