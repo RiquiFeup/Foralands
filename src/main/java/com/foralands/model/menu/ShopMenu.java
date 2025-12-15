@@ -47,34 +47,34 @@ public class ShopMenu extends Menu {
     private List<ShopItem> createShopItems() {
         List<ShopItem> items = new ArrayList<>();
 
-        if (questManager.isQuestCompleted("Lenhador")) {
+        if (questManager.isQuestCompleted("Lumberjack")) {
             items.add(ShopFactory.create(
                     "Axe",
                     new Axe("Wooden Axe", 1),
                     new Resource("Wood", 15)
             ));
         }
-
-        if (questManager.isQuestCompleted("Preparacao")) {
+        if (questManager.isQuestCompleted("Preparation")) {
             items.add(ShopFactory.create(
                     "Sword",
                     new Sword("Wooden Sword", 1),
                     new Resource("Wood", 10)
             ));
         }
-
-        items.add(ShopFactory.create(
-                "Pickaxe",
-                new Pickaxe("Stone Pickaxe", 2),
-                new Resource("Rock", 15)
-        ));
-
-        items.add(ShopFactory.create(
-                "Sword",
-                new Sword("Stone Sword", 3),
-                new Resource("Rock", 10)
-        ));
-
+        if (questManager.isQuestCompleted("The Miner")) {
+            items.add(ShopFactory.create(
+                    "Pickaxe",
+                    new Pickaxe("Stone Pickaxe", 2),
+                    new Resource("Rock", 15)
+            ));
+        }
+        if (questManager.isQuestCompleted("Upgrade")) {
+            items.add(ShopFactory.create(
+                    "Sword",
+                    new Sword("Stone Sword", 3),
+                    new Resource("Rock", 10)
+            ));
+        }
 
         return items;
     }
