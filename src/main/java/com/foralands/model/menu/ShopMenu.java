@@ -57,6 +57,19 @@ public class ShopMenu extends Menu {
                 new Resource("Wood", 15)
         ));
 
+        items.add(ShopFactory.create(
+                "Pickaxe",
+                new Pickaxe("Stone Pickaxe", 2),
+                new Resource("Rock", 15)
+        ));
+
+        items.add(ShopFactory.create(
+                "Sword",
+                new Sword("Stone Sword", 3),
+                new Resource("Rock", 10)
+        ));
+
+
         return items;
     }
 
