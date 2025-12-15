@@ -15,10 +15,8 @@ import com.foralands.model.game.quests.QuestManager;
 import com.foralands.model.game.quests.events.DungeonEnteredEvent;
 import com.foralands.model.menu.InventoryMenu;
 import com.foralands.model.menu.ShopMenu;
-import com.foralands.states.DungeonState;
-import com.foralands.states.IslandState;
-import com.foralands.states.InventoryState;
-import com.foralands.states.ShopState;
+import com.foralands.model.menu.WinMenu;
+import com.foralands.states.*;
 import com.foralands.model.game.dungeon.DungeonLoader;
 import com.foralands.model.game.quests.events.ItemCollectedEvent;
 
@@ -56,6 +54,8 @@ public class HeroController extends Controller<Island> {
         }
         if (action == GUI.ACTION.HEAL) consumePotion("Health Potion");
         if (action == GUI.ACTION.BUFF) consumePotion("Strength Potion");
+
+        checkWinTrigger(game);
     }
         
 
@@ -143,6 +143,13 @@ public class HeroController extends Controller<Island> {
         } catch (IOException e) {
             System.err.println("Error loading dungeon: " + e.getMessage());
             e.printStackTrace();
+        }
+    }
+
+    private void checkWinTrigger(Game game) {
+        if (getModel().getHero().getQuestManager().isQuestCompleted("Heavy armement")) {
+            long elapsedMillis = System.currentTimeMillis() - getModel().getHero().getGameStartTime();
+            game.setState(new WinMenuState(new WinMenu(elapsedMillis)));
         }
     }
 
