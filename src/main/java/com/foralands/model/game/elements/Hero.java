@@ -12,6 +12,8 @@ public class Hero extends Destructible {
     private final QuestManager questManager;
     private int strength;
     private final long gameStartTime;
+    private long lastAttackTime = 0;
+
 
     public enum Direction {
         UP, DOWN, LEFT, RIGHT
@@ -29,6 +31,15 @@ public class Hero extends Destructible {
 
     public long getGameStartTime() {
         return gameStartTime;
+    }
+
+
+    public void triggerAttack() {
+        this.lastAttackTime = System.currentTimeMillis();
+    }
+
+    public boolean isAttacking() {
+        return System.currentTimeMillis() - this.lastAttackTime < 180;
     }
 
     public void heal(int amount) {

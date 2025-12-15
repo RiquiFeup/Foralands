@@ -50,7 +50,7 @@ public class DungeonController extends Controller<Dungeon> {
             case LEFT -> moveLeft();
             case RIGHT -> moveRight();
             case ATTACK ->{
-                if (isNextToBoat() && getModel().getHero().getQuestManager().isQuestCompleted("Armado2")) {
+                if (isNextToBoat() && getModel().getHero().getQuestManager().isQuestCompleted("Armed2")) {
                     BackToIsland(game);
                     return;
                 } else {
@@ -146,7 +146,7 @@ public class DungeonController extends Controller<Dungeon> {
     private void BackToIsland(Game game) {
         game.setState(new IslandState(new Island(100, 40, island -> {
             new TreeGenerator(50, 100).generate(island);
-            new RockGenerator(20).generate(island);
+            new RockGenerator(20, 40).generate(island);
         })));
     }
 
