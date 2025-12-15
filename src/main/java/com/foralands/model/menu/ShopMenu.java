@@ -44,7 +44,7 @@ public class ShopMenu extends Menu {
     }
 
 
-    private static List<ShopItem> createShopItems() {
+    private List<ShopItem> createShopItems() {
         List<ShopItem> items = new ArrayList<>();
 
         if (questManager.isQuestCompleted("Lenhador")) {
