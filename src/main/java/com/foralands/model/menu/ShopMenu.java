@@ -65,14 +65,14 @@ public class ShopMenu extends Menu {
             items.add(ShopFactory.create(
                     "Pickaxe",
                     new Pickaxe("Stone Pickaxe", 2),
-                    new Resource("Rock", 15)
+                    new Resource("Stone", 15)
             ));
         }
         if (questManager.isQuestCompleted("Upgrade")) {
             items.add(ShopFactory.create(
                     "Sword",
                     new Sword("Stone Sword", 3),
-                    new Resource("Rock", 10)
+                    new Resource("Stone", 10)
             ));
         }
 
