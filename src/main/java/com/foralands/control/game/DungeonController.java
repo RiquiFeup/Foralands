@@ -25,7 +25,6 @@ import com.foralands.states.*;
 import java.io.IOException;
 import java.util.List;
 
-
 public class DungeonController extends Controller<Dungeon> {
 
     private final MonsterController monsterController;
@@ -49,14 +48,15 @@ public class DungeonController extends Controller<Dungeon> {
             case DOWN -> moveDown();
             case LEFT -> moveLeft();
             case RIGHT -> moveRight();
-            case ATTACK ->{
+            case ATTACK -> {
                 getModel().getHero().triggerAttack();
-                if (isNextToBoat() && getModel().getHero().getQuestManager().isQuestCompleted("Armed2")) {
+                if (isNextToBoat() && canUsePortal()) {
                     BackToIsland(game);
                     return;
                 } else {
                     attack(game);
-                }}
+                }
+            }
             case HEAL -> consumePotion("Health Potion");
             case BUFF -> consumePotion("Strength Potion");
             case INVENTORY -> openInventory(game);
@@ -106,13 +106,11 @@ public class DungeonController extends Controller<Dungeon> {
                     hero.getInventory().add(loot);
                     hero.getQuestManager().notify(new ItemCollectedEvent(
                             loot.getName(),
-                            hero.getInventory().ResourceQuantity(loot.getName())
-                    ));
+                            hero.getInventory().ResourceQuantity(loot.getName())));
                 }
             }
         }
     }
-
 
     private Chest getChestAt(Position pos) {
         for (Chest c : getModel().getChests()) {
@@ -142,6 +140,20 @@ public class DungeonController extends Controller<Dungeon> {
                 || heroPos.getDown().equals(boatPos)
                 || heroPos.getLeft().equals(boatPos)
                 || heroPos.getRight().equals(boatPos);
+    }
+
+    private boolean canUsePortal() {
+        if (!getModel().getMonsters().isEmpty()) {
+            return false;
+        }
+
+        for (Chest chest : getModel().getChests()) {
+            if (!chest.isOpened()) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private void BackToIsland(Game game) {
