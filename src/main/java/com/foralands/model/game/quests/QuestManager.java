@@ -35,7 +35,7 @@ public class QuestManager {
         quests.add(q6);
 
         //quest temporária, serve apenas para voltar para a nova ilha
-        Quest q7 = new EquipQuest("Armed2", "Equip a ws", "Wooden Sword");
+        Quest q7 = new EquipQuest("Armed2", "Equip a Wooden Sword", "Wooden Sword");
         q7.setPrerequisite(q6);
         quests.add(q7);
 
