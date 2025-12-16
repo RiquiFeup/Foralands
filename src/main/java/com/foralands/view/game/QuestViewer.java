@@ -14,12 +14,13 @@ public class QuestViewer {
         List<Quest> quests = questManager.getQuests();
         int y = 1;
 
-        String title = (activeScope == QuestScope.DUNGEON) ? "=== MASMORRA ===" : "=== MISSÕES ===";
+        String title = (activeScope == QuestScope.DUNGEON) ? "=== DUNGEON ===" : "=== QUESTS ===";
         drawRightAligned(gui, title, screenWidth, y++, "#FFFF00");
         y++;
 
         for (Quest quest : quests) {
-            if (quest.isLocked()) continue;
+            if (quest.isLocked())
+                continue;
 
             if (quest.getScope() != activeScope && quest.getScope() != QuestScope.GLOBAL) {
                 continue;
@@ -40,7 +41,8 @@ public class QuestViewer {
     private void drawRightAligned(GUI gui, String text, int screenWidth, int y, String color) {
 
         int x = screenWidth - text.length() - 2;
-        if (x < 0) x = 0;
+        if (x < 0)
+            x = 0;
 
         gui.drawText(new Position(x, y), text, color);
 
