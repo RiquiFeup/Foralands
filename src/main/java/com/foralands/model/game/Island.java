@@ -35,6 +35,17 @@ public class Island implements HeroEnvironment {
         generator.generate(this);
     }
 
+    public Island(int width, int height, WorldGenerator generator, Hero existingHero) {
+        this.width = width;
+        this.height = height;
+        this.boat = new Boat(new Position(width - PADDING_X - 3, PADDING_Y));
+        this.destructibles = new ArrayList<>();
+        this.hero = existingHero;
+        this.hero.setPosition(new Position(width / 2, height / 2));
+
+        generator.generate(this);
+    }
+
     public boolean areQuestsVisible() {
         return questsVisible;
     }
