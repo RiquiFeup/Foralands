@@ -3,7 +3,7 @@ package com.foralands.view.game;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.dungeon.Dungeon;
-import com.foralands.model.game.elements.Boat;
+
 import com.foralands.model.game.quests.QuestScope;
 import com.foralands.view.Viewer;
 import com.foralands.view.elements.BoatViewer;
@@ -66,7 +66,7 @@ public class DungeonViewer extends Viewer<Dungeon> {
         }
 
         if (dungeon.getBoat() != null) {
-            boatViewer.drawElement(dungeon.getBoat(), gui, offset);
+            boatViewer.drawElement(dungeon.getBoat(), gui, offset, backgroundColor);
         }
 
         Hero hero = dungeon.getHero();
