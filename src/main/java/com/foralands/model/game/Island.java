@@ -28,9 +28,6 @@ public class Island implements HeroEnvironment {
         this.boat = new Boat(new Position(width - PADDING_X - 3, PADDING_Y));
         this.destructibles = new ArrayList<>();
         this.hero = new Hero(width / 2, height / 2);
-        this.hero.getInventory().add(new Resource("Wood", 100));
-        this.hero.getInventory().add(new Tool("Sword", 100) {
-        });
 
         generator.generate(this);
     }
