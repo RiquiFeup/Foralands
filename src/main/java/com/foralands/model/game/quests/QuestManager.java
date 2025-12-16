@@ -13,6 +13,7 @@ public class QuestManager {
         Quest q1 = new CollectionQuest("Lumberjack", "Get 15 wood", "Wood", 15);
         quests.add(q1);
 
+
         Quest q2 = new CollectionQuest("Buyer", "Buy a wooden axe", "Wooden Axe", 1);
         q2.setPrerequisite(q1);
         quests.add(q2);
@@ -30,10 +31,11 @@ public class QuestManager {
         quests.add(q5);
 
         Quest q6 = new DungeonClearQuest();
-        q6.setPrerequisite(q5);
+        q6.setPrerequisite(q5); 
         quests.add(q6);
 
-        Quest q7 = new OpenChestsQuest(2);
+        //quest temporária, serve apenas para voltar para a nova ilha
+        Quest q7 = new EquipQuest("Armed2", "Equip a ws", "Wooden Sword");
         q7.setPrerequisite(q6);
         quests.add(q7);
 
@@ -58,9 +60,7 @@ public class QuestManager {
         }
     }
 
-    public List<Quest> getQuests() {
-        return quests;
-    }
+    public List<Quest> getQuests() { return quests; }
 
     public boolean isQuestCompleted(String questName) {
         for (Quest q : quests) {
