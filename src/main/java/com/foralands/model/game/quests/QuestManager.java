@@ -37,7 +37,7 @@ public class QuestManager {
         q7.setPrerequisite(q6);
         quests.add(q7);
 
-        Quest q8 = new CollectionQuest("The Miner", "Get 15 rocks", "Rock", 20);
+        Quest q8 = new CollectionQuest("The Miner", "Get 15 rocks", "Stone", 15);
         q8.setPrerequisite(q7);
         quests.add(q8);
 

@@ -15,6 +15,7 @@ import com.foralands.model.game.generation.TreeGenerator;
 import com.foralands.model.game.generation.WorldGenerator;
 import com.foralands.model.game.items.Item;
 import com.foralands.model.game.items.Potion;
+import com.foralands.model.game.quests.events.ChestOpenedEvent;
 import com.foralands.model.game.quests.events.DungeonClearedEvent;
 import com.foralands.model.game.quests.events.ItemCollectedEvent;
 import com.foralands.model.menu.DeathMenu;
@@ -102,6 +103,7 @@ public class DungeonController extends Controller<Dungeon> {
 
             if (!chest.isOpened()) {
                 Item loot = chest.open();
+                hero.getQuestManager().notify(new ChestOpenedEvent());
                 if (loot != null) {
                     hero.getInventory().add(loot);
                     hero.getQuestManager().notify(new ItemCollectedEvent(
