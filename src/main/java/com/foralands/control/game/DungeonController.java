@@ -160,8 +160,8 @@ public class DungeonController extends Controller<Dungeon> {
         Hero sameHero = getModel().getHero();
 
         game.setState(new IslandState(new Island(100, 40, island -> {
-            new TreeGenerator(100, 140).generate(island);
-            new RockGenerator(70,100).generate(island);
+            new TreeGenerator(50, 100).generate(island);
+            new RockGenerator(20, 40).generate(island);
         }, sameHero)));
     }
 
