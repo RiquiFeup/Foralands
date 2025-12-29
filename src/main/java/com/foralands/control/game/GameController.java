@@ -5,8 +5,11 @@ import com.foralands.control.Controller;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.HeroEnvironment;
+import com.foralands.model.game.Island;
+import com.foralands.model.game.dungeon.Dungeon;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.items.Item;
+import com.foralands.model.game.items.ItemRegistry;
 import com.foralands.model.game.items.Potion;
 import com.foralands.model.menu.DeathMenu;
 import com.foralands.model.menu.InventoryMenu;
@@ -23,6 +26,7 @@ public abstract class GameController<T extends HeroEnvironment> extends Controll
         super(model);
     }
 
+
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         if (action == GUI.ACTION.QUIT) {
@@ -36,15 +40,15 @@ public abstract class GameController<T extends HeroEnvironment> extends Controll
             case LEFT -> moveHero(Hero.Direction.LEFT);
             case RIGHT -> moveHero(Hero.Direction.RIGHT);
 
-            case HEAL -> consumePotion("Health Potion");
-            case BUFF -> consumePotion("Strength Potion");
+            case HEAL -> consumePotion(ItemRegistry.POTION_HEALTH);
+            case BUFF -> consumePotion(ItemRegistry.POTION_STRENGTH);
 
             case INVENTORY -> openInventory(game);
             case SHOP -> openShop(game);
             case TOGGLE_QUESTS -> {
-                if (getModel() instanceof com.foralands.model.game.Island) {
+                if (getModel() instanceof Island) {
                     getModel().toggleQuests();
-                } else if (getModel() instanceof com.foralands.model.game.dungeon.Dungeon) {
+                } else if (getModel() instanceof Dungeon) {
                     getModel().toggleQuests();
                 }
             }

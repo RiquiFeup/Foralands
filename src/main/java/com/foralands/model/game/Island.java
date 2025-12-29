@@ -3,8 +3,6 @@ package com.foralands.model.game;
 import com.foralands.model.game.elements.Boat;
 import com.foralands.model.game.elements.Destructible;
 import com.foralands.model.game.elements.Hero;
-import com.foralands.model.game.elements.Tree;
-import com.foralands.model.game.elements.Rock;
 import com.foralands.model.game.elements.Monster;
 import com.foralands.model.game.generation.WorldGenerator;
 import com.foralands.model.Position;
@@ -29,7 +27,6 @@ public class Island implements HeroEnvironment {
         this.boat = new Boat(new Position(width - PADDING_X - 3, PADDING_Y));
         this.destructibles = new ArrayList<>();
         this.hero = new Hero(width / 2, height / 2);
-
         generator.generate(this);
     }
 
@@ -52,23 +49,13 @@ public class Island implements HeroEnvironment {
         }
 
         for (Destructible d : destructibles) {
-
-            if (d instanceof Tree || d instanceof Rock) {
-                if (d.getPosition().getDown().equals(feetPosition)) return false;
-            } else {
-                if (d.getPosition().equals(feetPosition)) return false;
-            }
+            if (d.isObstacleAt(feetPosition)) return false;
         }
 
-        if (boat.getPosition().getDown().equals(feetPosition)) return false;
-
-
-        if (hero.getPosition().equals(headPosition)) return false;
+        if (boat.isObstacleAt(feetPosition)) return false;
 
         for (Destructible d : destructibles) {
-            if (d instanceof Monster) {
-                if (d.getPosition().equals(headPosition)) return false;
-            }
+            if (d instanceof Monster && d.getPosition().equals(headPosition)) return false;
         }
 
         return true;
@@ -77,21 +64,16 @@ public class Island implements HeroEnvironment {
     @Override
     public boolean isEmpty(Position position) {
         if (position.getX() < PADDING_X || position.getX() >= width - PADDING_X ||
-                position.getY() < PADDING_Y || position.getY() >= height - PADDING_Y) {
-            return false;
-        }
+                position.getY() < PADDING_Y || position.getY() >= height - PADDING_Y) return false;
 
         for (Destructible d : destructibles) {
-            if (d instanceof Tree || d instanceof Rock) {
-                if (d.getPosition().getDown().equals(position)) return false;
-            } else {
-                if (d.getPosition().equals(position)) return false;
-            }
+            if (d.isObstacleAt(position)) return false;
         }
 
+        if (boat.isObstacleAt(position)) return false;
         if (hero.getPosition().equals(position)) return false;
 
-        return !boat.getPosition().getDown().equals(position);
+        return true;
     }
 
     public boolean areQuestsVisible() { return questsVisible; }
@@ -103,7 +85,6 @@ public class Island implements HeroEnvironment {
     public List<Destructible> getDestructibles() { return destructibles; }
     @Override public Hero getHero() { return hero; }
     public Boat getBoat() { return boat; }
-
     public Destructible getDestructible(Position position) {
         for (Destructible d : destructibles) {
             if (d.getPosition().equals(position)) return d;
