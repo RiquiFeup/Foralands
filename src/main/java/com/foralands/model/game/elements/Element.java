@@ -16,4 +16,8 @@ public abstract class Element {
     public void setPosition(Position position) {
         this.position = position;
     }
+
+    public boolean isObstacleAt(Position pos) {
+        return this.position.equals(pos);
+    }
 }

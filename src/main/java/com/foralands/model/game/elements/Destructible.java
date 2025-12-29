@@ -8,25 +8,20 @@ public abstract class Destructible extends Element {
         this.health = health;
     }
 
+    public void decreaseHealth(int damage) {
+        this.health -= damage;
+    }
+
     public int getHealth() {
         return health;
     }
 
-    public void decreaseHealth(int amount) {
-        this.health -= amount;
-        if (this.health < 0) {
-            this.health = 0;
-        }
+    public boolean isDestroyed() {
+        return health <= 0;
     }
 
     public void increaseHealth(int amount) {
         this.health += amount;
-        if (this.health > 100) {
-            this.health = 100;
-        }
-    }
-
-    public boolean isDestroyed() {
-        return health <= 0;
+        if (this.health > 100) this.health = 100;
     }
 }

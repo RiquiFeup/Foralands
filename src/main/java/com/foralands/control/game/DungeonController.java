@@ -1,22 +1,17 @@
 package com.foralands.control.game;
 
 import com.foralands.Application.Game;
-import com.foralands.control.Controller;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
-import com.foralands.model.game.Island;
 import com.foralands.model.game.dungeon.Dungeon;
-import com.foralands.model.game.elements.Hero;
-import com.foralands.model.game.elements.Chest;
-import com.foralands.model.game.elements.Hero;
-import com.foralands.model.game.elements.Monster;
+import com.foralands.model.game.elements.*;
 import com.foralands.model.game.generation.RockGenerator;
 import com.foralands.model.game.generation.TreeGenerator;
-import com.foralands.model.game.items.Item;
+import com.foralands.model.game.Island;
 import com.foralands.model.game.quests.CollectorQuest;
 import com.foralands.model.game.quests.Quest;
 import com.foralands.model.game.quests.events.DungeonClearedEvent;
-import com.foralands.model.game.quests.events.ItemCollectedEvent;
+import com.foralands.model.game.services.CombatService;
 import com.foralands.states.IslandState;
 
 import java.io.IOException;
@@ -24,10 +19,12 @@ import java.io.IOException;
 public class DungeonController extends GameController<Dungeon> {
 
     private final MonsterController monsterController;
+    private final CombatService combatService;
 
     public DungeonController(Dungeon dungeon) {
         super(dungeon);
         this.monsterController = new MonsterController(dungeon);
+        this.combatService = new CombatService();
 
         for (Quest q : dungeon.getHero().getQuestManager().getQuests()) {
             if (q instanceof CollectorQuest) {
@@ -39,50 +36,49 @@ public class DungeonController extends GameController<Dungeon> {
     @Override
     protected void onStep(Game game, GUI.ACTION action, long time) throws IOException {
         monsterController.step(game, action, time);
+
+        if (action == GUI.ACTION.ATTACK && isNextToBoat()) {
+            if (getModel().getMonsters().isEmpty()) {
+                getModel().getHero().getQuestManager().notify(new DungeonClearedEvent());
+                BackToIsland(game);
+            }
+        }
     }
 
     @Override
     protected void handleAttack(Game game) {
-        if (isNextToBoat() && getModel().getMonsters().isEmpty()) {
-            BackToIsland(game);
-        } else {
-            attackMonstersAndChests(game);
-        }
-    }
-
-    private void attackMonstersAndChests(Game game) {
         Hero hero = getModel().getHero();
         Position targetPos = getTargetPosition(hero);
 
-        Monster monster = getModel().getMonsterAt(targetPos);
-        if (monster != null) {
-            int damage = hero.getDamage(monster);
-            monster.decreaseHealth(damage);
+        Interactable target = getInteractableAt(targetPos);
+        if (target == null) target = getInteractableAt(targetPos.getDown());
 
-            if (monster.getHealth() <= 0) {
-                getModel().removeMonster(monster);
-                if (getModel().getMonsters().isEmpty()) {
-                    hero.getQuestManager().notify(new DungeonClearedEvent());
-                }
+        if (target != null) {
+            if (target instanceof Destructible) {
+                boolean destroyed = combatService.executeAttack(hero, (Destructible) target);
+                if (destroyed) removeEntity((Destructible) target);
             }
-            return;
-        }
-
-        Chest chest = getChestAt(targetPos);
-        if (chest != null) {
-            if (!getModel().getMonsters().isEmpty()) return;
-
-            if (!chest.isOpened()) {
-                Item loot = chest.open();
-                if (loot != null) {
-                    hero.getInventory().add(loot);
-                    hero.getQuestManager().notify(new ItemCollectedEvent(
-                            loot.getName(),
-                            hero.getInventory().ResourceQuantity(loot.getName())));
-                    hero.getQuestManager().notify(new com.foralands.model.game.quests.events.ChestOpenedEvent());
+            else {
+                boolean success = target.interact(hero);
+                if (success && target instanceof Chest) {
+                    getModel().removeChest((Chest) target);
                 }
             }
         }
+    }
+
+    private Interactable getInteractableAt(Position pos) {
+        Monster m = getModel().getMonsterAt(pos);
+        if (m != null) return m;
+
+        for (Chest c : getModel().getChests()) {
+            if (c.getPosition().equals(pos)) return c;
+        }
+        return null;
+    }
+
+    private void removeEntity(Destructible d) {
+        if (d instanceof Monster) getModel().removeMonster((Monster) d);
     }
 
     private void BackToIsland(Game game) {
@@ -90,23 +86,25 @@ public class DungeonController extends GameController<Dungeon> {
         existingHero.setPosition(new Position(10, 6));
 
         game.setState(new IslandState(new Island(20, 12, island -> {
-            new TreeGenerator(40, 60).generate(island);
-            new RockGenerator(40, 55).generate(island);
+            new TreeGenerator(20, 30).generate(island);
+            new RockGenerator(20, 35).generate(island);
         }, existingHero)));
     }
 
     private boolean isNextToBoat() {
-        Position heroPos = getModel().getHero().getPosition();
-        Position boatPos = getModel().getBoat().getPosition();
-        return heroPos.getUp().equals(boatPos) || heroPos.getDown().equals(boatPos)
-                || heroPos.getLeft().equals(boatPos) || heroPos.getRight().equals(boatPos);
-    }
+        Position hero = getModel().getHero().getPosition();
+        Boat boat = getModel().getBoat();
+        if (boat == null) return false;
 
-    private Chest getChestAt(Position pos) {
-        for (Chest c : getModel().getChests()) {
-            if (c.getPosition().equals(pos)) return c;
-        }
-        return null;
+        Position boatHead = boat.getPosition();
+
+        int diffX = Math.abs(hero.getX() - boatHead.getX());
+        int diffY = hero.getY() - boatHead.getY();
+
+        boolean xClose = diffX <= 1;
+        boolean yClose = diffY >= -1 && diffY <= 2;
+
+        return xClose && yClose && (Math.abs(diffX) + Math.abs(diffY) <= 3);
     }
 
     private Position getTargetPosition(Hero hero) {

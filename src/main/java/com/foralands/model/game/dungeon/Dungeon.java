@@ -35,18 +35,16 @@ public class Dungeon implements HeroEnvironment {
         Position feetPosition = headPosition.getDown();
 
         if (feetPosition.getX() < 0 || feetPosition.getX() >= width ||
-                feetPosition.getY() < 0 || feetPosition.getY() >= height) {
-            return false;
-        }
+                feetPosition.getY() < 0 || feetPosition.getY() >= height) return false;
 
         if (!floorTiles.contains(feetPosition)) return false;
         if (blockedTiles.contains(feetPosition)) return false;
 
         for (Chest c : chests) {
-            if (c.getPosition().getDown().equals(feetPosition)) return false;
+            if (c.isObstacleAt(feetPosition)) return false;
         }
 
-        if (boat != null && boat.getPosition().getDown().equals(feetPosition)) return false;
+        if (boat != null && boat.isObstacleAt(feetPosition)) return false;
 
         for (Monster m : monsters) {
             if (m.getPosition().equals(headPosition)) return false;
@@ -62,24 +60,21 @@ public class Dungeon implements HeroEnvironment {
         if (!floorTiles.contains(pos)) return false;
         if (blockedTiles.contains(pos)) return false;
 
+        for (Chest c : chests) if (c.isObstacleAt(pos)) return false;
+        for (Monster m : monsters) if (m.getPosition().equals(pos)) return false;
 
-        for (Chest c : chests) {
-            if (c.getPosition().getDown().equals(pos)) return false;
-        }
-
-
-        for (Monster m : monsters) {
-            if (m.getPosition().equals(pos)) return false;
-        }
-
-        if (boat != null && boat.getPosition().getDown().equals(pos)) return false;
+        if (boat != null && boat.isObstacleAt(pos)) return false;
         if (hero.getPosition().equals(pos)) return false;
 
         return true;
     }
 
+    public void removeChest(Chest chest) {
+        chests.remove(chest);
+    }
 
     public List<Monster> getMonsters() { return monsters; }
+
     public boolean isMonsterAt(Position p) {
         for (Monster m : monsters) if (m.getPosition().equals(p)) return true;
         return false;
@@ -110,6 +105,7 @@ public class Dungeon implements HeroEnvironment {
     public boolean getChests(Position position) { return chests.contains(position); }
     public void addFloor(int x, int y) { floorTiles.add(new Position(x, y)); }
     public void addWall(int x, int y) { Position p = new Position(x, y); blockedTiles.add(p); }
+
     public void setHeroSpawn(int x, int y) {
         hero.setPosition(new Position(x, y));
         floorTiles.add(hero.getPosition());
