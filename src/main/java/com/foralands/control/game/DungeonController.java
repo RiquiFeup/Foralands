@@ -37,9 +37,15 @@ public class DungeonController extends GameController<Dungeon> {
     protected void onStep(Game game, GUI.ACTION action, long time) throws IOException {
         monsterController.step(game, action, time);
 
-        if (action == GUI.ACTION.ATTACK && isNextToBoat()) {
-            if (getModel().getMonsters().isEmpty()) {
-                BackToIsland(game);
+        if ((action == GUI.ACTION.SELECT || action == GUI.ACTION.ATTACK) && isNextToBoat()) {
+
+            boolean monstrosMortos = getModel().getHero().getQuestManager().isQuestCompleted("Dungeon Cleared");
+            boolean bausAbertos = getModel().getHero().getQuestManager().isQuestCompleted("Treasure Hunter");
+
+            if (monstrosMortos) {
+                if (bausAbertos) {
+                    BackToIsland(game);
+                }
             }
         }
     }
@@ -58,6 +64,12 @@ public class DungeonController extends GameController<Dungeon> {
                 if (destroyed) removeEntity((Destructible) target);
             }
             else {
+                if (target instanceof Chest) {
+                    if (!getModel().getHero().getQuestManager().isQuestCompleted("Dungeon Cleared")) {
+                        return;
+                    }
+                }
+
                 boolean success = target.interact(hero);
                 if (success && target instanceof Chest) {
                     getModel().removeChest((Chest) target);
