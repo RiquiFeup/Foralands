@@ -18,11 +18,16 @@ public class TreeGenerator implements WorldGenerator {
         int count = (int) (Math.random() * (maxTrees - minTrees + 1)) + minTrees;
 
         for (int i = 0; i < count; i++) {
-            int x = (int) (Math.random() * (island.getWidth() - 2 * Island.PADDING_X)) + Island.PADDING_X;
-            int y = (int) (Math.random() * (island.getHeight() - 2 * Island.PADDING_Y)) + Island.PADDING_Y;
+            int attempts = 0;
+            while (attempts < 20) {
+                int x = (int) (Math.random() * (island.getWidth() - 2 * Island.PADDING_X)) + Island.PADDING_X;
+                int y = (int) (Math.random() * (island.getHeight() - 2 * Island.PADDING_Y)) + Island.PADDING_Y;
 
-            if (island.isEmpty(new Position(x, y))) {
-                island.addDestructible(new Tree(x, y));
+                if (island.isWalkable(new Position(x, y))) {
+                    island.addDestructible(new Tree(x, y));
+                    break;
+                }
+                attempts++;
             }
         }
     }

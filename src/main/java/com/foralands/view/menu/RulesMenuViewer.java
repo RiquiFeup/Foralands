@@ -18,7 +18,7 @@ public class RulesMenuViewer extends Viewer<RulesMenu> {
         int y = 30;
         int LH = 25;
 
-        gui.drawBigText(new Position((gui.getWidth() / 2) - 100, y), "=== RULES & CONTROLS ===", "#00FF00");
+        gui.drawBigText(new Position((gui.getWidth() / 2) - 220, y), "=== RULES & CONTROLS ===", "#00FF00");
         y += 50;
 
         int margin = 40;
@@ -57,8 +57,9 @@ public class RulesMenuViewer extends Viewer<RulesMenu> {
         drawKey(gui, col2, y, "ESC", "Back");
 
 
-        int footerY = gui.getHeight() - 30;
-        gui.drawCenteredText(footerY, "Press [ESC] to return", "#666666");
+        int footerY = gui.getHeight()-120;
+        int footerX = gui.getWidth()-300;
+        gui.drawText(new Position(footerX,footerY), "Press [ESC] to return", "#666666");
     }
 
     private void drawKey(GUI gui, int x, int y, String key, String desc) {

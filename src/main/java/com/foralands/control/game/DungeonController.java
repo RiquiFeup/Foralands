@@ -1,18 +1,16 @@
 package com.foralands.control.game;
 
-import com.foralands.Game;
+import com.foralands.Application.Game;
 import com.foralands.control.Controller;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.Island;
 import com.foralands.model.game.dungeon.Dungeon;
-import com.foralands.model.game.dungeon.DungeonLoader;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Chest;
 import com.foralands.model.game.elements.Monster;
 import com.foralands.model.game.generation.RockGenerator;
 import com.foralands.model.game.generation.TreeGenerator;
-import com.foralands.model.game.generation.WorldGenerator;
 import com.foralands.model.game.items.Item;
 import com.foralands.model.game.items.Potion;
 import com.foralands.model.game.quests.events.ChestOpenedEvent;
@@ -24,7 +22,6 @@ import com.foralands.model.menu.InventoryMenu;
 import com.foralands.states.*;
 
 import java.io.IOException;
-import java.util.List;
 
 public class DungeonController extends Controller<Dungeon> {
 

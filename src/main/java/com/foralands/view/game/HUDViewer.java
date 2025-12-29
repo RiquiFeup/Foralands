@@ -22,13 +22,9 @@ public class HUDViewer {
 
         String weaponName = (hero.getEquipped() != null) ? hero.getEquipped().getName() : "Fists";
         String weaponColor = (hero.getEquipped() != null) ? "#FFFF00" : "#AAAAAA";
-        gui.drawText(new Position(150, Y_POS), "Wpn:" + weaponName, weaponColor, "#000000");
+        gui.drawText(new Position(120, Y_POS), "Weapon:" + weaponName, weaponColor, "#000000");
 
-//        // Position Info (Debug/Nav)
-//        String posText = "Pos:" + hero.getPosition().getX() + "," + hero.getPosition().getY();
-//        gui.drawText(new Position(300, Y_POS), posText, "#FFFFFF", "#000000");
-
-        int helpX = gui.getWidth() - 180;
+        int helpX = gui.getWidth() - 210;
         gui.drawText(new Position(helpX, Y_POS), "[I]Inv [Q]Quest [Esc]Pause", "#00FF00", "#000000");
     }
 }

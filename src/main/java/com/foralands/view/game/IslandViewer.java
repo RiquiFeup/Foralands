@@ -62,8 +62,13 @@ public class IslandViewer extends WorldViewer<Island> {
         for (int x = 0; x < island.getWidth(); x++) {
             for (int y = 0; y < island.getHeight(); y++) {
                 if (x < landStartX || x >= landEndX || y < landStartY || y >= landEndY) {
-                    backgroundSpriteCache[x][y] = "resources/island/water/water4.png";
+                    backgroundSpriteCache[x][y] = "resources/island/water/water_light.png";
+                    continue;
                 }
+                int v = (x + y) % 7;
+                if (v == 0) backgroundSpriteCache[x][y] = "resources/island/grass/grass_flowers.png";
+                else if (v % 5 == 0) backgroundSpriteCache[x][y] = "resources/island/grass/grass_green_3.png";
+                else backgroundSpriteCache[x][y] = "resources/island/grass/grass_green_2.png";
             }
         }
         cacheInitialized = true;

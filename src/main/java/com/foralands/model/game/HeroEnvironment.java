@@ -8,7 +8,7 @@ public interface HeroEnvironment {
     int getHeight();
     Hero getHero();
     boolean isEmpty(Position position);
-
+    boolean isWalkable(Position position);
     void toggleQuests();
     boolean areQuestsVisible();
 }

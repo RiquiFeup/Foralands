@@ -26,6 +26,6 @@ public class BoatViewer implements ElementViewer<Boat> {
         Position screenPos = new Position(
                 offset.getX() + boat.getPosition().getX() * SPRITE_SIZE,
                 offset.getY() + boat.getPosition().getY() * SPRITE_SIZE);
-        gui.drawSprite(screenPos, "resources/resources/portal.png");
+        gui.drawSprite(screenPos, "resources/island/sand/sand.png");
     }
 }

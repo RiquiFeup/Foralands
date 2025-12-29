@@ -1,11 +1,10 @@
 package com.foralands.control.game;
 
-import com.foralands.Game;
+import com.foralands.Application.Game;
 import com.foralands.control.Controller;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.dungeon.Dungeon;
-import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Monster;
 
 import java.io.IOException;
@@ -40,7 +39,9 @@ public class MonsterController extends Controller<Dungeon> {
 
         if (dx != 0) {
             Position nextX = new Position(monsterPos.getX() + (dx > 0 ? -1 : 1), monsterPos.getY());
-            if (canMoveTo(nextX)) {
+
+
+            if (getModel().isWalkable(nextX)) {
                 monster.setPosition(nextX);
                 return;
             }
@@ -48,19 +49,10 @@ public class MonsterController extends Controller<Dungeon> {
 
         if (dy != 0) {
             Position nextY = new Position(monsterPos.getX(), monsterPos.getY() + (dy > 0 ? -1 : 1));
-            if (canMoveTo(nextY)) {
+
+            if (getModel().isWalkable(nextY)) {
                 monster.setPosition(nextY);
             }
         }
-    }
-
-    private boolean canMoveTo(Position p) {
-        if (!getModel().isEmpty(p))
-            return false;
-
-        if (getModel().isMonsterAt(p))
-            return false;
-
-        return true;
     }
 }

@@ -21,7 +21,7 @@ public class WinMenuViewer extends MenuViewer<WinMenu> {
 
     @Override
     protected void drawTitle(GUI gui) {
-        int x = gui.getWidth() / 2 - 50;
+        int x = gui.getWidth() / 2 - 142;
         int y = (gui.getHeight() / 2) - 80;
         gui.drawBigText(new Position(x, y), getModel().getTitle(), "#FFFF00");
     }

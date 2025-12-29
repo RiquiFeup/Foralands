@@ -4,30 +4,23 @@ import com.foralands.model.Position;
 import java.io.IOException;
 
 public interface GUI {
-    ACTION getNextAction() throws IOException;
-
-    void drawText(Position position, String text, String color);
-
-    void drawText(Position position, String text, String color, String backgroundColor);
-
-    void drawBigText(Position position, String text, String color);
-
-    void drawCenteredText(int y, String text, String color);
-
-    void drawRightAligned(int y, String text, String color);
-
-    void clear();
-
-    void refresh() throws IOException;
-
-    void close() throws IOException;
-
-    void drawRectangle(Position position, int width, int height, String color, char character);
-
+    GUIImage createOffScreenImage(int width, int height);
+    GUIImage loadImage(String path);
+    void drawImage(Position position, GUIImage image);
     void drawSprite(Position position, String spritePath);
 
-    int getWidth();
+    void drawText(Position position, String text, String color);
+    void drawText(Position position, String text, String color, String backgroundColor);
+    void drawBigText(Position position, String text, String color);
+    void drawCenteredText(int y, String text, String color);
+    void drawRightAligned(int y, String text, String color);
+    void drawRectangle(Position position, int width, int height, String color, char character);
 
+    ACTION getNextAction() throws IOException;
+    void clear();
+    void refresh() throws IOException;
+    void close() throws IOException;
+    int getWidth();
     int getHeight();
 
     enum ACTION {

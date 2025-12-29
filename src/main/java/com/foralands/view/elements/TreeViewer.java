@@ -16,7 +16,7 @@ public class TreeViewer implements ElementViewer<Tree> {
     public void drawSpriteElement(Tree tree, GUI gui, Position offset) {
         Position screenPos = new Position(
                 offset.getX() + tree.getPosition().getX() * SPRITE_SIZE,
-                offset.getY() + tree.getPosition().getY() * SPRITE_SIZE);
+                offset.getY() + tree.getPosition().getY() * SPRITE_SIZE );
         gui.drawSprite(screenPos, "resources/island/tree/tree_pine_green.png");
     }
 }

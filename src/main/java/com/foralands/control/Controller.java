@@ -1,6 +1,6 @@
 package com.foralands.control;
 
-import com.foralands.Game;
+import com.foralands.Application.Game;
 import com.foralands.gui.GUI;
 
 import java.io.IOException;

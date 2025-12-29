@@ -19,6 +19,8 @@ public abstract class WorldViewer<T extends HeroEnvironment> extends Viewer<T> {
 
     @Override
     public void drawElements(GUI gui) {
+        gui.drawRectangle(new Position(0, 0), gui.getWidth(), gui.getHeight(), "#202020", ' ');
+
         Hero hero = getModel().getHero();
         int screenW = gui.getWidth();
         int screenH = gui.getHeight();
@@ -26,21 +28,17 @@ public abstract class WorldViewer<T extends HeroEnvironment> extends Viewer<T> {
         int hudHeight = 40;
         int viewHeight = screenH - hudHeight;
 
-        int cameraX = (hero.getPosition().getX() * SPRITE_SIZE) - (screenW / 2);
-        int cameraY = (hero.getPosition().getY() * SPRITE_SIZE) - (viewHeight / 2);
+        int mapPixelW = getModel().getWidth() * SPRITE_SIZE;
+        int mapPixelH = getModel().getHeight() * SPRITE_SIZE;
 
-        int mapW = getModel().getWidth() * SPRITE_SIZE;
-        int mapH = getModel().getHeight() * SPRITE_SIZE;
+        int startX = (screenW - mapPixelW) / 2;
+        int startY = (viewHeight - mapPixelH) / 2;
 
-        if (mapW > screenW) cameraX = Math.max(0, Math.min(cameraX, mapW - screenW));
-        else cameraX = -(screenW - mapW) / 2;
 
-        if (mapH > viewHeight) cameraY = Math.max(0, Math.min(cameraY, mapH - viewHeight));
-        else cameraY = -(viewHeight - mapH) / 2;
+        if (mapPixelW > screenW) startX = 0;
+        if (mapPixelH > viewHeight) startY = 0;
 
-        Position offset = new Position(-cameraX, -cameraY);
-
-        gui.drawRectangle(new Position(0, 0), screenW, viewHeight, "#202020", ' ');
+        Position offset = new Position(startX, startY);
 
         drawWorld(gui, offset, screenW, viewHeight);
 
@@ -53,6 +51,5 @@ public abstract class WorldViewer<T extends HeroEnvironment> extends Viewer<T> {
     }
 
     protected abstract void drawWorld(GUI gui, Position offset, int screenW, int screenH);
-
     protected abstract QuestScope getQuestScope();
 }
