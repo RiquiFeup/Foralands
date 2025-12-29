@@ -20,21 +20,29 @@ public abstract class MenuViewer<T extends Menu> extends Viewer<T> {
     }
 
     protected void drawBackground(GUI gui) {
-        gui.drawRectangle(new Position(0,0), 80, 40, "#333333", ' ');
+        gui.drawRectangle(new Position(0, 0), gui.getWidth(), gui.getHeight(), "#333333", ' ');
     }
 
     protected void drawTitle(GUI gui) {
-        gui.drawText(new Position(30, 5), getModel().getTitle(), "#FFFFFF");
+        int x = gui.getWidth() / 2 - (getModel().getTitle().length() * 10);
+        int y = gui.getHeight() / 5;
+        gui.drawBigText(new Position(x, y), getModel().getTitle(), "#FFFFFF");
     }
 
     protected void drawEntries(GUI gui) {
+        int startY = gui.getHeight() / 2;
+        int lineHeight = 25;
+
         for (int i = 0; i < getModel().getNumberEntries(); i++) {
             String text = getModel().getEntry(i).getText();
             String color = getModel().isSelected(i) ? "#FFD700" : "#FFFFFF";
 
-            if (getModel().isSelected(i)) text = "> " + text;
+            if (getModel().isSelected(i))
+                text = "> " + text;
 
-            gui.drawText(new Position(30, 10 + i), text, color, "#333333");
+            int x = gui.getWidth() / 2 - (text.length() * 10);
+
+            gui.drawBigText(new Position(x, startY + (i * lineHeight)), text, color);
         }
     }
 }

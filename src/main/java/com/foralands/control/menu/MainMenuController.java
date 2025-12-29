@@ -1,8 +1,7 @@
 package com.foralands.control.menu;
 
-import com.foralands.Game;
+import com.foralands.Application.Game;
 import com.foralands.model.game.Island;
-import com.foralands.model.game.generation.RockGenerator;
 import com.foralands.model.game.generation.TreeGenerator;
 import com.foralands.model.menu.Entry;
 import com.foralands.model.menu.MainMenu;
@@ -19,7 +18,7 @@ public class MainMenuController extends MenuController<MainMenu> {
     protected void execute(Game game, Entry entry) {
         switch (entry.getType()) {
             case START_GAME:
-                game.setState(new IslandState(new Island(100, 40, new TreeGenerator(100, 140))));
+                game.setState(new IslandState(new Island(20, 12, new TreeGenerator(20, 40))));
                 break;
             case RULES:
                 game.setState(new RulesMenuState(new RulesMenu(), game.getState()));

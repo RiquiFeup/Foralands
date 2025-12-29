@@ -13,50 +13,57 @@ public class RulesMenuViewer extends Viewer<RulesMenu> {
 
     @Override
     public void drawElements(GUI gui) {
-        // --- TÍTULO ---
-        gui.drawText(new Position(5, 2), "=== RULES & CONTROLS ===", "#00FF00", "#000000");
+        gui.drawRectangle(new Position(0, 0), gui.getWidth(), gui.getHeight(), "#000000", ' ');
 
-        gui.drawText(new Position(3, 4), "Objective:", "#FFFF00", "#000000");
+        int y = 30;
+        int LH = 25;
 
-        gui.drawText(new Position(3, 5), "Start on an island, gather wood & complete quests.", "#CCCCCC", "#000000");
+        gui.drawBigText(new Position((gui.getWidth() / 2) - 220, y), "=== RULES & CONTROLS ===", "#00FF00");
+        y += 50;
 
-        gui.drawText(new Position(3, 6), "Buy tools, explore dungeons, and loot treasures.", "#CCCCCC", "#000000");
-
-        gui.drawText(new Position(3, 7), "Return with resources to upgrade your items and progress!", "#CCCCCC", "#000000");
-
-        gui.drawText(new Position(3, 9), "Controls:", "#FFFF00", "#000000");
-
-        drawKey(gui, 8, 11, "W", "Move Up");
-        drawKey(gui, 3, 12, "A", "");
-        drawKey(gui, 8, 12, "S", "");
-        drawKey(gui, 13, 12, "D", "Move Left/Down/Right");
-
-        drawKey(gui, 3, 14, "SPACE", "Attack");
-        drawKey(gui, 3, 16, "ENTER", "Interact / Select");
-
-        drawKey(gui, 3, 18, "I", "Inventory");
-        drawKey(gui, 3, 19, "P", "Open Shop");
-        drawKey(gui, 3, 20, "H", "Consume Health Potion");
-        drawKey(gui, 3, 21, "J", "Consume Strength Potion");
-        drawKey(gui, 3, 22, "Q", "Toggle Quests");
+        int margin = 40;
+        gui.drawText(new Position(margin, y), "OBJECTIVE:", "#FFFF00", "#000000");
+        y += LH;
+        gui.drawText(new Position(margin, y), "- Gather resources, upgrade gear, explore dungeons.", "#CCCCCC",
+                "#000000");
+        y += LH;
+        gui.drawText(new Position(margin, y), "- Complete quests to unlock new areas.", "#CCCCCC", "#000000");
+        y += 50;
 
 
-        gui.drawText(new Position(3, 25), "--- CREDITS ---", "#00FF00", "#000000");
-        gui.drawText(new Position(3, 27), "[Afonso Cabral]", "#FFFFFF", "#000000");
-        gui.drawText(new Position(3, 28), "[Henrique Pereira]", "#FFFFFF", "#000000");
-        gui.drawText(new Position(3, 29), "[Pedro Monteiro]", "#FFFFFF", "#000000");
+        gui.drawText(new Position(margin, y), "CONTROLS:", "#FFFF00", "#000000");
+        y += LH + 10;
 
-        gui.drawText(new Position(5, 31), "Press [ESC] to return", "#666666", "#000000");
+        int col1 = margin + 20;
+        int col2 = margin + 200;
+
+
+        drawKey(gui, col1, y, "WASD", "Move");
+        drawKey(gui, col2, y, "SPACE", "Attack");
+        y += 30;
+
+
+        drawKey(gui, col1, y, "I", "Inventory");
+        drawKey(gui, col2, y, "P", "Shop");
+        y += 30;
+
+
+        drawKey(gui, col1, y, "Q", "Quests");
+        drawKey(gui, col2, y, "H/B", "Potions");
+        y += 30;
+
+
+        drawKey(gui, col1, y, "ENTER", "Interact");
+        drawKey(gui, col2, y, "ESC", "Back");
+
+
+        int footerY = gui.getHeight()-120;
+        int footerX = gui.getWidth()-300;
+        gui.drawText(new Position(footerX,footerY), "Press [ESC] to return", "#666666");
     }
 
-
-    private void drawKey(GUI gui, int x, int y, String key, String description) {
-        String keyShape = "[ " + key + " ]";
-
-        gui.drawText(new Position(x, y), keyShape, "#FFD700", "#000000");
-
-        if (!description.isEmpty()) {
-            gui.drawText(new Position(x + keyShape.length() + 2, y), description, "#AAAAAA", "#000000");
-        }
+    private void drawKey(GUI gui, int x, int y, String key, String desc) {
+        gui.drawText(new Position(x, y), "[" + key + "]", "#FFD700", "#000000");
+        gui.drawText(new Position(x + 70, y), desc, "#FFFFFF", "#000000");
     }
 }

@@ -1,6 +1,6 @@
 package com.foralands.control.menu;
 
-import com.foralands.Game;
+import com.foralands.Application.Game;
 import com.foralands.model.game.Island;
 import com.foralands.model.game.generation.TreeGenerator;
 import com.foralands.model.menu.DeathMenu;
@@ -18,7 +18,7 @@ public class DeathMenuController extends MenuController<DeathMenu> {
     protected void execute(Game game, Entry entry) {
         switch (entry.getType()) {
             case PLAY_AGAIN:
-                game.setState(new IslandState(new Island(100, 40, new TreeGenerator(50, 100))));
+                game.setState(new IslandState(new Island(20, 12, new TreeGenerator(20, 40))));
                 break;
             case MAIN_MENU:
                 game.setState(new MainMenuState(new MainMenu()));

@@ -1,10 +1,12 @@
 package com.foralands.control.game;
 
-import com.foralands.Game;
+import com.foralands.Application.Game;
+import com.foralands.control.Controller;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.Island;
 import com.foralands.model.game.dungeon.Dungeon;
+import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Chest;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Monster;

@@ -3,114 +3,106 @@ package com.foralands.view.game;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.dungeon.Dungeon;
-
 import com.foralands.model.game.quests.QuestScope;
-import com.foralands.view.Viewer;
 import com.foralands.view.elements.BoatViewer;
 import com.foralands.view.elements.HeroViewer;
 import com.foralands.view.elements.MonsterViewer;
 import com.foralands.model.game.elements.Monster;
 import com.foralands.model.game.elements.Hero;
 
-public class DungeonViewer extends Viewer<Dungeon> {
+public class DungeonViewer extends WorldViewer<Dungeon> {
 
     private final BoatViewer boatViewer = new BoatViewer();
     private final HeroViewer heroViewer = new HeroViewer();
     private final MonsterViewer monsterViewer = new MonsterViewer();
-    private final HUDViewer hudViewer = new HUDViewer();
-    private final QuestViewer questViewer = new QuestViewer();
+
+    private String[][] backgroundSpriteCache;
+    private boolean cacheInitialized = false;
 
     public DungeonViewer(Dungeon dungeon) {
         super(dungeon);
     }
 
     @Override
-    public void drawElements(GUI gui) {
-        drawDungeon(getModel(), gui);
-
-        if (getModel().areQuestsVisible()) {
-            questViewer.draw(
-                    gui,
-                    getModel().getHero().getQuestManager(),
-                    gui.getWidth(),
-                    QuestScope.DUNGEON);
-        }
+    protected QuestScope getQuestScope() {
+        return QuestScope.DUNGEON;
     }
 
-    public void drawDungeon(Dungeon dungeon, GUI gui) {
-        String backgroundColor = "#6e6e6e";
+    @Override
+    protected void drawWorld(GUI gui, Position offset, int screenW, int screenH) {
+        if (!cacheInitialized) initializeCache(getModel());
 
-        int offsetX = (gui.getWidth() - dungeon.getWidth()) / 2;
-        int offsetY = (gui.getHeight() - dungeon.getHeight()) / 2;
+        drawVisibleTiles(getModel(), gui, offset, screenW, screenH);
 
-        Position offset = new Position(offsetX, offsetY);
-
-        drawVoidBackground(gui, gui.getWidth(), gui.getHeight() - 1);
-
-        drawGround(dungeon, gui, backgroundColor, offset);
-
-        for (com.foralands.model.game.elements.Chest chest : dungeon.getChests()) {
-            Position screenPos = new Position(
-                    chest.getPosition().getX() + offsetX,
-                    chest.getPosition().getY() + offsetY);
-
-            if (chest.isOpened()) {
-                gui.drawText(screenPos, "C", "#FFD700", backgroundColor);
-            } else {
-                gui.drawText(screenPos, "▣", "#FFD700", backgroundColor);
-            }
+        for (var chest : getModel().getChests()) {
+            drawSpriteIfVisible(gui, offset, chest.getPosition(), screenH,
+                    chest.isOpened() ? null : "resources/dungeon/chest/deco_crate_1.png",
+                    chest.isOpened() ? "#8B4513" : null);
         }
 
-        for (Monster monster : dungeon.getMonsters()) {
-            monsterViewer.drawElement(monster, gui, backgroundColor, offset);
-        }
+        for (Monster m : getModel().getMonsters())
+            monsterViewer.drawSpriteElement(m, gui, offset);
 
-        if (dungeon.getBoat() != null) {
-            boatViewer.drawElement(dungeon.getBoat(), gui, offset, backgroundColor);
-        }
+        if (getModel().getBoat() != null)
+            boatViewer.drawSpriteElement(getModel().getBoat(), gui, offset);
 
-        Hero hero = dungeon.getHero();
+        Hero hero = getModel().getHero();
         Position attackPos = hero.getPosition();
         switch (hero.getDirection()) {
-            case UP:
-                attackPos = attackPos.getUp();
-                break;
-            case DOWN:
-                attackPos = attackPos.getDown();
-                break;
-            case LEFT:
-                attackPos = attackPos.getLeft();
-                break;
-            case RIGHT:
-                attackPos = attackPos.getRight();
-                break;
+            case UP: attackPos = attackPos.getUp(); break;
+            case DOWN: attackPos = attackPos.getDown(); break;
+            case LEFT: attackPos = attackPos.getLeft(); break;
+            case RIGHT: attackPos = attackPos.getRight(); break;
         }
-
-        boolean canDrawWeapon = dungeon.getFloorTiles(attackPos);
-
-        heroViewer.drawElement(hero, gui, backgroundColor, canDrawWeapon, offset);
-
-        hudViewer.draw(dungeon.getHero(), gui, "#202020", "#FFFFFF");
+        boolean canAttack = getModel().getFloorTiles(attackPos);
+        heroViewer.drawSpriteElement(hero, gui, "dungeon", offset, canAttack);
     }
 
-    private void drawVoidBackground(GUI gui, int width, int height) {
-        gui.drawRectangle(new Position(0, 0), width, height, "#202020", ' ');
-    }
-
-    private void drawGround(Dungeon dungeon, GUI gui, String backgroundColor, Position offset) {
-        for (int y = 0; y < dungeon.getHeight(); y++) {
-            for (int x = 0; x < dungeon.getWidth(); x++) {
-
-                Position logicPos = new Position(x, y);
-
-                Position screenPos = new Position(x + offset.getX(), y + offset.getY());
-
-                if (dungeon.getBlockedTiles(logicPos)) {
-                    gui.drawText(screenPos, "#", "#bfbfbf", backgroundColor);
-                } else if (dungeon.getFloorTiles(logicPos)) {
-                    gui.drawText(screenPos, " ", backgroundColor, backgroundColor);
+    private void initializeCache(Dungeon dungeon) {
+        backgroundSpriteCache = new String[dungeon.getWidth()][dungeon.getHeight()];
+        for (int x = 0; x < dungeon.getWidth(); x++) {
+            for (int y = 0; y < dungeon.getHeight(); y++) {
+                Position p = new Position(x, y);
+                if (dungeon.getBlockedTiles(p)) {
+                    int var = (x + y) % 3;
+                    backgroundSpriteCache[x][y] = "resources/dungeon/wall/stone_" + (var + 1) + ".png";
+                } else if (dungeon.getFloorTiles(p)) {
+                    backgroundSpriteCache[x][y] = ((x + y) % 2 == 0)
+                            ? "resources/dungeon/floor/dungeon_dark_floor_1.png"
+                            : "resources/dungeon/floor/dungeon_dark_floor_4.png";
                 }
             }
+        }
+        cacheInitialized = true;
+    }
+
+    private void drawVisibleTiles(Dungeon dungeon, GUI gui, Position offset, int screenW, int screenH) {
+        int startCol = Math.max(0, -offset.getX() / SPRITE_SIZE);
+        int endCol = Math.min(dungeon.getWidth(), (-offset.getX() + screenW) / SPRITE_SIZE + 1);
+        int startRow = Math.max(0, -offset.getY() / SPRITE_SIZE);
+        int endRow = Math.min(dungeon.getHeight(), (-offset.getY() + screenH) / SPRITE_SIZE + 1);
+
+        for (int x = startCol; x < endCol; x++) {
+            for (int y = startRow; y < endRow; y++) {
+                String sprite = backgroundSpriteCache[x][y];
+                if (sprite != null) {
+                    Position p = new Position(offset.getX() + x * SPRITE_SIZE, offset.getY() + y * SPRITE_SIZE);
+                    gui.drawSprite(p, sprite);
+                }
+            }
+        }
+    }
+
+    private void drawSpriteIfVisible(GUI gui, Position offset, Position objPos, int viewHeight, String sprite, String colorFallback) {
+        Position screenPos = new Position(
+                offset.getX() + objPos.getX() * SPRITE_SIZE,
+                offset.getY() + objPos.getY() * SPRITE_SIZE);
+
+        if (screenPos.getX() + SPRITE_SIZE >= 0 && screenPos.getX() < gui.getWidth() &&
+                screenPos.getY() + SPRITE_SIZE >= 0 && screenPos.getY() < viewHeight) {
+
+            if (sprite != null) gui.drawSprite(screenPos, sprite);
+            else if (colorFallback != null) gui.drawRectangle(screenPos, SPRITE_SIZE, SPRITE_SIZE, colorFallback, ' ');
         }
     }
 }

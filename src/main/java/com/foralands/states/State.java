@@ -1,6 +1,6 @@
 package com.foralands.states;
 
-import com.foralands.Game;
+import com.foralands.Application.Game;
 import com.foralands.control.Controller;
 import com.foralands.gui.GUI;
 import com.foralands.view.Viewer;

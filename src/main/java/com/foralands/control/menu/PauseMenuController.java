@@ -1,6 +1,6 @@
 package com.foralands.control.menu;
 
-import com.foralands.Game;
+import com.foralands.Application.Game;
 import com.foralands.model.menu.Entry;
 import com.foralands.model.menu.MainMenu;
 import com.foralands.model.menu.PauseMenu;

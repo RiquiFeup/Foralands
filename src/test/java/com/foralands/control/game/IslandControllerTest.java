@@ -1,6 +1,6 @@
 package com.foralands.control.game;
 
-import com.foralands.Game;
+import com.foralands.Application.Game;
 import com.foralands.gui.GUI;
 import com.foralands.model.game.Island;
 import org.junit.jupiter.api.BeforeEach;

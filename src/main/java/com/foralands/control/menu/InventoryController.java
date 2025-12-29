@@ -1,6 +1,6 @@
 package com.foralands.control.menu;
 
-import com.foralands.Game;
+import com.foralands.Application.Game;
 import com.foralands.gui.GUI;
 import com.foralands.model.game.items.Item;
 import com.foralands.model.menu.Entry;
@@ -36,9 +36,9 @@ public class InventoryController extends MenuController<InventoryMenu> {
         Item selectedItem = getModel().getSelectedItem();
 
         if (selectedItem instanceof Equipment) {
-            
+
             if (previousState.getModel() instanceof HeroEnvironment environment) {
-                
+
                 environment.getHero().setEquipped((Equipment) selectedItem);
 
                 environment.getHero().getQuestManager().notify(

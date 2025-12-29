@@ -12,27 +12,39 @@ public class WinMenuViewer extends MenuViewer<WinMenu> {
 
     @Override
     protected void drawBackground(GUI gui) {
-        gui.drawRectangle(new Position(20, 10), 40, 15, "#2E2E2E", ' ');
+        int w = 300;
+        int h = 200;
+        int x = (gui.getWidth() - w) / 2;
+        int y = (gui.getHeight() - h) / 2;
+        gui.drawRectangle(new Position(x, y), w, h, "#2E2E2E", ' ');
     }
 
     @Override
     protected void drawTitle(GUI gui) {
-        gui.drawText(new Position(31, 12), getModel().getTitle(), "#FFFF00", "#2E2E2E");
+        int x = gui.getWidth() / 2 - 142;
+        int y = (gui.getHeight() / 2) - 80;
+        gui.drawBigText(new Position(x, y), getModel().getTitle(), "#FFFF00");
     }
 
     @Override
     protected void drawEntries(GUI gui) {
-        gui.drawText(new Position(30, 15), "You won... for now!", "#FFFFFF", "#2E2E2E");
+        int centerX = gui.getWidth() / 2;
+        int startY = gui.getHeight() / 2;
+
+        gui.drawText(new Position(centerX - 60, startY - 40), "You won... for now!", "#FFFFFF", "#2E2E2E");
 
         String formattedTime = formatDuration(getModel().getCompletionTimeMillis());
-        gui.drawText(new Position(28, 18), "Completion Time: " + formattedTime, "#FFFFFF", "#2E2E2E");
+        gui.drawText(new Position(centerX - 70, startY - 20), "Completion Time: " + formattedTime, "#FFFFFF",
+                "#2E2E2E");
 
+        int lineHeight = 20;
         for (int i = 0; i < getModel().getNumberEntries(); i++) {
             String text = getModel().getEntry(i).getText();
             String color = getModel().isSelected(i) ? "#FFD700" : "#FFFFFF";
             String indicator = getModel().isSelected(i) ? "> " : "  ";
 
-            gui.drawText(new Position(33, 22 + i), indicator + text, color, "#2E2E2E");
+            gui.drawText(new Position(centerX - 40, startY + 20 + (i * lineHeight)), indicator + text, color,
+                    "#2E2E2E");
         }
     }
 

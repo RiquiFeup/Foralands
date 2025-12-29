@@ -13,6 +13,6 @@ public class MainMenuViewer extends MenuViewer<MainMenu> {
     @Override
     protected void drawTitle(GUI gui) {
 
-        gui.drawText(new Position(35, 8), getModel().getTitle(), "#FFFF00");
+        gui.drawBigText(new Position(170, 50), getModel().getTitle(), "#FFFF00");
     }
 }

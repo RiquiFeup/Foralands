@@ -1,6 +1,6 @@
 package com.foralands.control.game;
 
-import com.foralands.Game;
+import com.foralands.Application.Game;
 import com.foralands.control.Controller;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
@@ -41,7 +41,13 @@ public abstract class GameController<T extends HeroEnvironment> extends Controll
 
             case INVENTORY -> openInventory(game);
             case SHOP -> openShop(game);
-            case TOGGLE_QUESTS -> getModel().toggleQuests();
+            case TOGGLE_QUESTS -> {
+                if (getModel() instanceof com.foralands.model.game.Island) {
+                    getModel().toggleQuests();
+                } else if (getModel() instanceof com.foralands.model.game.dungeon.Dungeon) {
+                    getModel().toggleQuests();
+                }
+            }
 
             case ATTACK -> {
                 getModel().getHero().triggerAttack();
@@ -71,9 +77,10 @@ public abstract class GameController<T extends HeroEnvironment> extends Controll
             case RIGHT -> hero.getPosition().getRight();
         };
 
-        if (getModel().isEmpty(next)) {
+        if (getModel().isWalkable(next)) {
             hero.setPosition(next);
         }
+
         hero.setDirection(direction);
     }
 
