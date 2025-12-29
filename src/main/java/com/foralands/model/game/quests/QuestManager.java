@@ -25,20 +25,25 @@ public class QuestManager {
         q4.setPrerequisite(q3);
         quests.add(q4);
 
+        // Armed2 moved here (Island 1)
+        Quest q7 = new EquipQuest("Armed2", "Equip a ws", "Wooden Sword");
+        q7.setPrerequisite(q4);
+        quests.add(q7);
+
         Quest q5 = new EnterDungeonQuest();
-        q5.setPrerequisite(q4);
+        q5.setPrerequisite(q7);
         quests.add(q5);
+
+        Quest qCollector = new CollectorQuest();
+        qCollector.setPrerequisite(q5);
+        quests.add(qCollector);
 
         Quest q6 = new DungeonClearQuest();
         q6.setPrerequisite(q5);
         quests.add(q6);
 
-        Quest q7 = new OpenChestsQuest(2);
-        q7.setPrerequisite(q6);
-        quests.add(q7);
-
         Quest q8 = new CollectionQuest("The Miner", "Get 15 rocks", "Stone", 15);
-        q8.setPrerequisite(q7);
+        q8.setPrerequisite(q6);
         quests.add(q8);
 
         Quest q9 = new CollectionQuest("Upgrade", "Buy a stone pickaxe", "Stone Pickaxe", 1);
