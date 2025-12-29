@@ -41,7 +41,7 @@ public class HeroController extends GameController<Island> {
     @Override
     protected void handleAttack(Game game) {
         if (isNextToBoat() && getModel().getHero().getQuestManager().isQuestCompleted("Armed2")
-                && !getModel().getHero().getQuestManager().isQuestCompleted("Limpeza Profunda")) {
+                && !getModel().getHero().getQuestManager().isQuestCompleted("Dungeon Cleared")) {
             enterDungeon(game);
         } else {
             attackDestructibles(game);
@@ -82,7 +82,7 @@ public class HeroController extends GameController<Island> {
 
     private boolean isNextToBoat() {
         Position hero = getModel().getHero().getPosition();
-        Position boatHead = getModel().getBoat().getPosition(); // Topo
+        Position boatHead = getModel().getBoat().getPosition();
 
         int diffX = Math.abs(hero.getX() - boatHead.getX());
         int diffY = hero.getY() - boatHead.getY();

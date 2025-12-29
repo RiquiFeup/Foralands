@@ -39,7 +39,6 @@ public class DungeonController extends GameController<Dungeon> {
 
         if (action == GUI.ACTION.ATTACK && isNextToBoat()) {
             if (getModel().getMonsters().isEmpty()) {
-                getModel().getHero().getQuestManager().notify(new DungeonClearedEvent());
                 BackToIsland(game);
             }
         }
@@ -78,7 +77,13 @@ public class DungeonController extends GameController<Dungeon> {
     }
 
     private void removeEntity(Destructible d) {
-        if (d instanceof Monster) getModel().removeMonster((Monster) d);
+        if (d instanceof Monster) {
+            getModel().removeMonster((Monster) d);
+
+            if (getModel().getMonsters().isEmpty()) {
+                getModel().getHero().getQuestManager().notify(new DungeonClearedEvent());
+            }
+        }
     }
 
     private void BackToIsland(Game game) {
