@@ -7,10 +7,6 @@ import java.nio.file.Files;
 import java.util.List;
 import java.util.Random;
 
-import com.foralands.model.Position;
-import com.foralands.model.game.elements.Boat;
-import com.foralands.model.game.elements.Chest;
-import com.foralands.model.game.elements.Monster;
 import com.foralands.model.game.elements.Hero;
 
 public class DungeonLoader {
@@ -19,9 +15,9 @@ public class DungeonLoader {
 
     public Dungeon loadRandomDungeon(Hero hero) throws IOException {
 
-        URL resourceUrl = getClass().getResource("/dungeons/");
+        URL resourceUrl = getClass().getResource("/resources/dungeons/");
         if (resourceUrl == null) {
-            throw new IOException("Pasta /dungeons/ não encontrada!");
+            throw new IOException("Pasta /resources/dungeons/ não encontrada!");
         }
 
         File folder;
@@ -51,41 +47,9 @@ public class DungeonLoader {
 
         for (int y = 0; y < height; y++) {
             String line = lines.get(y);
-
             for (int x = 0; x < line.length(); x++) {
                 char c = line.charAt(x);
-
-                switch (c) {
-                    case '#': // parede
-                        dungeon.addWall(x, y);
-                        break;
-
-                    case '.': // chão
-                        dungeon.addFloor(x, y);
-                        break;
-
-                    case 'H':
-                        dungeon.setHeroSpawn(x, y);
-                        dungeon.addFloor(x, y);
-                        break;
-
-                    case 'C':
-                        dungeon.addChest(new Chest(x, y));
-                        break;
-
-                    case 'M':
-                        dungeon.addMonster(new Monster(x, y, 9));
-                        dungeon.addFloor(x, y);
-                        break;
-
-                    case 'P':
-                        dungeon.addBoat(new Boat(new Position(x,y)));
-                        dungeon.addFloor(x, y);
-                        break;
-
-                    default:
-                        break;
-                }
+                DungeonElementFactory.createElement(c, x, y, dungeon);
             }
         }
 
