@@ -16,29 +16,29 @@ public class ShopViewer extends Viewer<ShopMenu> {
 
     @Override
     public void drawElements(GUI gui) {
+        gui.drawRectangle(new Position(0, 0), gui.getWidth(), gui.getHeight(), "#000000", ' ');
 
-        gui.drawText(new Position(5, 2), "=== CRAFTING SHOP ===", "#00FF00", "#000000");
+        int startX = 20;
+        int currentY = 20;
+        int lineHeight = 18;
+
+        gui.drawBigText(new Position(startX, currentY), "=== CRAFTING SHOP ===", "#00FF00");
+        currentY += 30;
 
         String resourcesText = getPlayerResourcesString();
-        gui.drawText(new Position(5, 4), resourcesText, "#FFD700", "#000000");
+        gui.drawText(new Position(startX, currentY), resourcesText, "#FFD700", "#000000");
+        currentY += 20;
 
+        gui.drawText(new Position(startX, currentY), "Items Available:", "#FFFFFF", "#000000");
+        currentY += 20;
 
-        gui.drawText(new Position(5, 6), "Items:", "#FFFFFF", "#000000");
-
-        int y = 8;
         for (int i = 0; i < getModel().getNumberEntries(); i++) {
-
-
             boolean isSelected = (i == getModel().getCurrentEntryIndex());
             ShopItem item = getModel().getShopItems().get(i);
-
             boolean canAfford = getModel().canAfford(item);
-
             String text = getModel().getEntry(i).getText();
 
-            String color = "#AAAAAA";
-
-            if (canAfford) color = "#FFFFFF";
+            String color = canAfford ? "#FFFFFF" : "#AAAAAA";
 
             if (isSelected) {
                 text = "> " + text;
@@ -47,28 +47,22 @@ public class ShopViewer extends Viewer<ShopMenu> {
                 text = "  " + text;
             }
 
-            gui.drawText(new Position(6, y + i), text, color, "#000000");
+            gui.drawText(new Position(startX + 10, currentY), text, color, "#000000");
+            currentY += lineHeight;
         }
 
-
-        gui.drawText(new Position(5, 20), "[ESC] Back   [ENTER] Craft", "#666666", "#000000");
+        gui.drawText(new Position(startX, gui.getHeight() - 30), "[ESC] Back   [ENTER] Craft", "#666666", "#000000");
     }
 
     private String getPlayerResourcesString() {
         StringBuilder sb = new StringBuilder("Resources: ");
         boolean foundAny = false;
-
         for (Item item : getModel().getPlayerInventory().getAllItems()) {
             if (item instanceof Resource r) {
                 sb.append(r.getName()).append(": ").append(r.getQuantity()).append("  ");
                 foundAny = true;
             }
         }
-
-        if (!foundAny) {
-            return "Resources: None";
-        }
-
-        return sb.toString();
+        return foundAny ? sb.toString() : "Resources: None";
     }
 }
