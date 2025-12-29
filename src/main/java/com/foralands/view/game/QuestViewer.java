@@ -12,7 +12,7 @@ public class QuestViewer {
         List<Quest> quests = questManager.getQuests();
         int y = 20;
         int LH = 18;
-        String title = (activeScope == QuestScope.DUNGEON) ? "=== MASMORRA ===" : "=== MISSOES ===";
+        String title = (activeScope == QuestScope.DUNGEON) ? "=== DUNGEON ===" : "=== QUESTS ===";
         gui.drawRightAligned(y, title, "#FFFF00");
         y += 25;
 

@@ -11,6 +11,7 @@ public class DeathMenuViewer extends MenuViewer<DeathMenu> {
 
     @Override
     protected void drawTitle(GUI gui) {
-        gui.drawText(new Position(35, 8), getModel().getTitle(), "#FF0000");
-    }
+        int x = gui.getWidth() / 2 - 110;
+        int y = (gui.getHeight() / 2) - 80;
+        gui.drawBigText(new Position(x, y), getModel().getTitle(), "#FF0000");    }
 }

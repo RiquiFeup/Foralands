@@ -25,8 +25,7 @@ public class QuestManager {
         q4.setPrerequisite(q3);
         quests.add(q4);
 
-        // Armed2 moved here (Island 1)
-        Quest q7 = new EquipQuest("Armed2", "Equip a ws", "Wooden Sword");
+        Quest q7 = new EquipQuest("Armed2", "Equip a Wooden Sword", "Wooden Sword");
         q7.setPrerequisite(q4);
         quests.add(q7);
 
