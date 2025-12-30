@@ -1,6 +1,6 @@
 package com.foralands.model.game;
 
-import com.foralands.model.game.elements.Boat;
+import com.foralands.model.game.elements.Portal;
 import com.foralands.model.game.elements.Destructible;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Monster;
@@ -18,13 +18,13 @@ public class Island implements HeroEnvironment {
     private final int height;
     private final Hero hero;
     private final List<Destructible> destructibles;
-    private final Boat boat;
+    private final Portal portal;
     private boolean questsVisible = true;
 
     public Island(int width, int height, WorldGenerator generator) {
         this.width = width;
         this.height = height;
-        this.boat = new Boat(new Position(width - PADDING_X - 3, PADDING_Y));
+        this.portal = new Portal(new Position(width - PADDING_X - 3, PADDING_Y));
         this.destructibles = new ArrayList<>();
         this.hero = new Hero(width / 2, height / 2);
         generator.generate(this);
@@ -33,7 +33,7 @@ public class Island implements HeroEnvironment {
     public Island(int width, int height, WorldGenerator generator, Hero existingHero) {
         this.width = width;
         this.height = height;
-        this.boat = new Boat(new Position(width - PADDING_X - 3, PADDING_Y));
+        this.portal = new Portal(new Position(width - PADDING_X - 3, PADDING_Y));
         this.destructibles = new ArrayList<>();
         this.hero = existingHero;
         generator.generate(this);
@@ -52,7 +52,7 @@ public class Island implements HeroEnvironment {
             if (d.isObstacleAt(feetPosition)) return false;
         }
 
-        if (boat.isObstacleAt(feetPosition)) return false;
+        if (portal.isObstacleAt(feetPosition)) return false;
 
         for (Destructible d : destructibles) {
             if (d instanceof Monster && d.getPosition().equals(headPosition)) return false;
@@ -70,7 +70,7 @@ public class Island implements HeroEnvironment {
             if (d.isObstacleAt(position)) return false;
         }
 
-        if (boat.isObstacleAt(position)) return false;
+        if (portal.isObstacleAt(position)) return false;
         if (hero.getPosition().equals(position)) return false;
 
         return true;
@@ -84,7 +84,7 @@ public class Island implements HeroEnvironment {
     public int getHeight() { return height; }
     public List<Destructible> getDestructibles() { return destructibles; }
     @Override public Hero getHero() { return hero; }
-    public Boat getBoat() { return boat; }
+    public Portal getBoat() { return portal; }
     public Destructible getDestructible(Position position) {
         for (Destructible d : destructibles) {
             if (d.getPosition().equals(position)) return d;

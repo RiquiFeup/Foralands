@@ -12,7 +12,7 @@ public class IslandViewer extends WorldViewer<Island> {
     private final HeroViewer heroViewer = new HeroViewer();
     private final TreeViewer treeViewer = new TreeViewer();
     private final RockViewer rockViewer = new RockViewer();
-    private final BoatViewer boatViewer = new BoatViewer();
+    private final PortalViewer portalViewer = new PortalViewer();
 
     private String[][] backgroundSpriteCache;
     private boolean cacheInitialized = false;
@@ -40,7 +40,7 @@ public class IslandViewer extends WorldViewer<Island> {
         }
 
         if (getModel().getBoat() != null)
-            boatViewer.drawSpriteElement(getModel().getBoat(), gui, offset);
+            portalViewer.drawSpriteElement(getModel().getBoat(), gui, offset);
 
         Hero hero = getModel().getHero();
         boolean isInsideLandX = hero.getPosition().getX() >= Island.PADDING_X
@@ -90,8 +90,7 @@ public class IslandViewer extends WorldViewer<Island> {
         }
     }
 
-    private <T extends com.foralands.model.game.elements.Element> void drawIfVisible(GUI gui, Position offset,
-                                                                                     T element, Object viewer, int viewH) {
+    private <T extends com.foralands.model.game.elements.Element> void drawIfVisible(GUI gui, Position offset, T element, Object viewer, int viewH) {
         Position pos = element.getPosition();
         int screenY = offset.getY() + pos.getY() * SPRITE_SIZE;
 
