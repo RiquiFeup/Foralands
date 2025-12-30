@@ -6,7 +6,7 @@ import com.foralands.model.game.quests.events.GameEvent;
 public class EnterDungeonQuest extends Quest {
 
     public EnterDungeonQuest() {
-        super("Explorer", "Travel to the dungeon with the boat.", QuestScope.ISLAND);
+        super("Explorer", "Travel to the dungeon with the portal.", QuestScope.ISLAND);
     }
 
     @Override
