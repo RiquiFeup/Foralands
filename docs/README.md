@@ -73,7 +73,7 @@ The following descriptions illustrate the flow of the game:
 **Island Gameplay**: GIF of the gameplay in the initial island.
 
 <p align="center" justify="center">
-  <img src="docs/images/gameplay/island_gameplay.gif"/>
+  <img src="images/gameplay/island_gameplay.gif"/>
 </p>
 <p align="center">
   <b><i>GIF 1. Island Gameplay</i></b>
@@ -81,7 +81,7 @@ The following descriptions illustrate the flow of the game:
 
 **Dungeon Gameplay**: GIF of the gameplay in the dungeon.
 <p align="center" justify="center">
-  <img src="docs/images/gameplay/dungeon_gameplay.gif"/>
+  <img src="images/gameplay/dungeon_gameplay.gif"/>
 </p>
 <p align="center">
   <b><i>GIF 2. Dungeon Gameplay</i></b>
@@ -90,7 +90,7 @@ The following descriptions illustrate the flow of the game:
 
 1. **Main Menu**: Simple navigation to start the game or exit.
 <p align="center" justify="center">
-  <img src="docs/images/gameplay/MainMenu.png"/>
+  <img src="images/gameplay/MainMenu.png"/>
 </p>
 <p align="center">
   <b><i>Fig 1. Main Menu</i></b>
@@ -98,7 +98,7 @@ The following descriptions illustrate the flow of the game:
 
 2. **Island Exploration**: The player spawns on an island with trees.
 <p align="center" justify="center">
-  <img src="docs/images/gameplay/Island.png"/>
+  <img src="images/gameplay/Island.png"/>
 </p>
 <p align="center">
   <b><i>Fig 2. Island Exploration</i></b>
@@ -109,7 +109,7 @@ The following descriptions illustrate the flow of the game:
 
 3. **Shop Interface**: A menu where resources can be traded for upgrades.
 <p align="center" justify="center">
-  <img src="docs/images/gameplay/Shop3.png"/>
+  <img src="images/gameplay/Shop3.png"/>
 </p>
 <p align="center">
   <b><i>Fig 3. Shop Interface</i></b>
@@ -117,7 +117,7 @@ The following descriptions illustrate the flow of the game:
 
 4. **Inventory Interface**: A menu where resources can be traded for upgrades.
 <p align="center" justify="center">
-  <img src="docs/images/gameplay/Inventory2.png"/>
+  <img src="images/gameplay/Inventory2.png"/>
 </p>
 <p align="center">
   <b><i>Fig 4. Inventory Interface</i></b>
@@ -125,7 +125,7 @@ The following descriptions illustrate the flow of the game:
 
 5. **Dungeon Gameplay**: Darker environment with walls, monsters, and chests.
 <p align="center" justify="center">
-  <img src="docs/images/gameplay/Dungeon1.png"/>
+  <img src="images/gameplay/Dungeon1.png"/>
 </p>
 <p align="center">
   <b><i>Fig 5. Dungeon Combat</i></b>
@@ -133,7 +133,7 @@ The following descriptions illustrate the flow of the game:
 
 6. **New Island**: Same island has before but with rocks.
 <p align="center" justify="center">
-  <img src="docs/images/gameplay/NewIsland.png"/>
+  <img src="images/gameplay/NewIsland.png"/>
 </p>
 <p align="center">
   <b><i>Fig 6. New Island</i></b>
@@ -281,7 +281,7 @@ The View is responsible for drawing the models. It uses a `Viewer` pattern where
 ### Code Coverage
 
 <p align="center" justify="center">
-  <img src="docs/images/testCoverage/JacocoReport.png"/>
+  <img src="images/testCoverage/JacocoReport.png"/>
 </p>
 <p align="center">
   <b><i>Fig 7. Jacoco Report</i></b>
@@ -290,7 +290,7 @@ The View is responsible for drawing the models. It uses a `Viewer` pattern where
 ### Mutation Testing
 
 <p align="center" justify="center">
-  <img src="docs/images/testCoverage/PITTest.png"/>
+  <img src="images/testCoverage/PITTest.png"/>
 </p>
 <p align="center">
   <b><i>Fig 8. PITTest Report</i></b>
