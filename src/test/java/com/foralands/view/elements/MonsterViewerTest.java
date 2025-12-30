@@ -43,4 +43,11 @@ public class MonsterViewerTest {
 
         verify(gui).drawSprite(eq(new Position(29, 37)), eq("resources/dungeon/monster/orc_down.png"));
     }
+
+    @Test
+    public void testDrawElementDefault() {
+        when(monster.getPosition()).thenReturn(new Position(5, 5));
+        viewer.drawElement(monster, gui);
+        verify(gui).drawText(eq(new Position(5, 5)), eq("⚗"), eq("#FF0000"), eq("#000000"));
+    }
 }
