@@ -6,10 +6,11 @@ import com.foralands.model.game.elements.Tree;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.*;
 
 public class TreeGeneratorTest {
 
-    // No-op WorldGenerator for testing - doesn't generate anything
     private final WorldGenerator emptyGenerator = island -> {
     };
 
@@ -21,8 +22,7 @@ public class TreeGeneratorTest {
         generator.generate(island);
 
         int treeCount = island.getDestructibles().size();
-        assertTrue(treeCount >= 5 && treeCount <= 10,
-                "Expected 5-10 trees, got " + treeCount);
+        assertTrue(treeCount >= 5 && treeCount <= 10);
     }
 
     @Test
@@ -32,7 +32,6 @@ public class TreeGeneratorTest {
 
         generator.generate(island);
 
-        // Should generate exactly 5 trees (assuming space is available)
         assertTrue(island.getDestructibles().size() <= 5);
     }
 
@@ -64,8 +63,7 @@ public class TreeGeneratorTest {
             for (int j = i + 1; j < destructibles.size(); j++) {
                 assertNotEquals(
                         destructibles.get(i).getPosition(),
-                        destructibles.get(j).getPosition(),
-                        "Trees should not overlap");
+                        destructibles.get(j).getPosition());
             }
         }
     }
@@ -80,5 +78,21 @@ public class TreeGeneratorTest {
         if (!island.getDestructibles().isEmpty()) {
             assertTrue(island.getDestructibles().get(0) instanceof Tree);
         }
+    }
+
+    @Test
+    public void testGeneratorHandlesFullIsland() {
+        Island island = mock(Island.class);
+        when(island.getWidth()).thenReturn(30);
+        when(island.getHeight()).thenReturn(20);
+
+        when(island.isWalkable(any())).thenReturn(false);
+        when(island.isEmpty(any())).thenReturn(false);
+
+        TreeGenerator generator = new TreeGenerator(5, 5);
+        generator.generate(island);
+
+        verify(island, never())
+                .addDestructible(any());
     }
 }

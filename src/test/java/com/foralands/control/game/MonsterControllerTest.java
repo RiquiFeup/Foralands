@@ -39,19 +39,15 @@ public class MonsterControllerTest {
     public void testMonsterMovesTowardHeroHorizontally() throws IOException {
         Monster monster = Mockito.mock(Monster.class);
 
-        // Monster at (10, 5), Hero at (5, 5) - monster should move left
         when(monster.getPosition()).thenReturn(new Position(10, 5));
         when(hero.getPosition()).thenReturn(new Position(5, 5));
         when(dungeon.getMonsters()).thenReturn(List.of(monster));
         when(dungeon.isWalkable(any())).thenReturn(true);
 
-        // First call at time 0
         controller.step(game, GUI.ACTION.NONE, 0);
 
-        // Second call after 500ms+ to trigger movement
         controller.step(game, GUI.ACTION.NONE, 600);
 
-        // Monster should move toward hero (left)
         verify(monster, atLeastOnce()).setPosition(new Position(9, 5));
     }
 
@@ -59,7 +55,6 @@ public class MonsterControllerTest {
     public void testMonsterMovesTowardHeroVertically() throws IOException {
         Monster monster = Mockito.mock(Monster.class);
 
-        // Monster at (5, 10), Hero at (5, 5) - monster should move up
         when(monster.getPosition()).thenReturn(new Position(5, 10));
         when(hero.getPosition()).thenReturn(new Position(5, 5));
         when(dungeon.getMonsters()).thenReturn(List.of(monster));
@@ -78,11 +73,9 @@ public class MonsterControllerTest {
         when(hero.getPosition()).thenReturn(new Position(5, 5));
         when(dungeon.getMonsters()).thenReturn(List.of(monster));
 
-        // Call at time 0, then at time 400 (less than 500ms)
         controller.step(game, GUI.ACTION.NONE, 0);
         controller.step(game, GUI.ACTION.NONE, 400);
 
-        // Monster should not have moved twice
         verify(monster, atMost(1)).setPosition(any());
     }
 
@@ -153,5 +146,21 @@ public class MonsterControllerTest {
         controller.step(game, GUI.ACTION.NONE, 600);
 
         verify(hero, never()).decreaseHealth(anyInt());
+    }
+
+    @Test
+    public void testMonsterTriesYIfXBlocked() throws IOException {
+        Monster monster = Mockito.mock(Monster.class);
+
+        when(monster.getPosition()).thenReturn(new Position(2, 2));
+        when(hero.getPosition()).thenReturn(new Position(0, 0));
+        when(dungeon.getMonsters()).thenReturn(List.of(monster));
+
+        when(dungeon.isWalkable(new Position(1, 2))).thenReturn(false);
+        when(dungeon.isWalkable(new Position(2, 1))).thenReturn(true);
+
+        controller.step(game, GUI.ACTION.NONE, 600);
+
+        verify(monster, times(1)).setPosition(new Position(2, 1));
     }
 }

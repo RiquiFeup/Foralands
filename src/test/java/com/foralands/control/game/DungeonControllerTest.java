@@ -4,7 +4,7 @@ import com.foralands.Application.Game;
 import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.dungeon.Dungeon;
-import com.foralands.model.game.elements.Boat;
+import com.foralands.model.game.elements.Portal;
 import com.foralands.model.game.elements.Chest;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Monster;
@@ -31,7 +31,7 @@ public class DungeonControllerTest {
     private Game game;
     private Inventory inventory;
     private QuestManager questManager;
-    private Boat boat;
+    private Portal portal;
 
     @BeforeEach
     public void setUp() {
@@ -40,14 +40,14 @@ public class DungeonControllerTest {
         game = Mockito.mock(Game.class);
         inventory = Mockito.mock(Inventory.class);
         questManager = Mockito.mock(QuestManager.class);
-        boat = Mockito.mock(Boat.class);
+        portal = Mockito.mock(Portal.class);
 
         when(dungeon.getHero()).thenReturn(hero);
         when(hero.getInventory()).thenReturn(inventory);
         when(hero.getQuestManager()).thenReturn(questManager);
         when(hero.getHealth()).thenReturn(100);
-        when(dungeon.getBoat()).thenReturn(boat);
-        when(boat.getPosition()).thenReturn(new Position(100, 100)); // Far from hero
+        when(dungeon.getBoat()).thenReturn(portal);
+        when(portal.getPosition()).thenReturn(new Position(100, 100));
         when(dungeon.getMonsters()).thenReturn(new ArrayList<>());
         when(dungeon.getChests()).thenReturn(new ArrayList<>());
         when(questManager.getQuests()).thenReturn(new ArrayList<>());
@@ -134,12 +134,10 @@ public class DungeonControllerTest {
         when(monster.getHealth()).thenReturn(10);
         when(monster.isDestroyed()).thenReturn(false);
 
-        // Mock hero position and direction before the attack
         when(hero.getPosition()).thenReturn(heroPos);
         when(hero.getDirection()).thenReturn(Hero.Direction.UP);
         when(hero.getDamage(any())).thenReturn(5);
 
-        // Mock dungeon methods - use any() for position to be more flexible
         when(dungeon.getMonsterAt(any())).thenReturn(monster);
         when(dungeon.getMonsters()).thenReturn(new ArrayList<>(List.of(monster)));
         when(dungeon.getChests()).thenReturn(new ArrayList<>());
@@ -194,6 +192,8 @@ public class DungeonControllerTest {
         when(dungeon.getMonsters()).thenReturn(new ArrayList<>());
         when(dungeon.getChests()).thenReturn(List.of(chest));
 
+        when(questManager.isQuestCompleted("Dungeon Cleared")).thenReturn(true);
+
         controller.step(game, GUI.ACTION.ATTACK, 0);
 
         verify(chest, times(1)).interact(hero);
@@ -201,7 +201,7 @@ public class DungeonControllerTest {
     }
 
     @Test
-    public void testInteractWithChestWhenMonstersExist() throws IOException {
+    public void testChestInteractionBlockedWhenMonstersExist() throws IOException {
         Position heroPos = new Position(5, 5);
 
         Chest chest = Mockito.mock(Chest.class);
@@ -222,10 +222,11 @@ public class DungeonControllerTest {
         when(dungeon.getChests()).thenReturn(List.of(chest));
         when(dungeon.isWalkable(any())).thenReturn(false);
 
+        when(questManager.isQuestCompleted("Dungeon Cleared")).thenReturn(false);
+
         controller.step(game, GUI.ACTION.ATTACK, 0);
 
-        // Verify chest interaction happens even with monsters alive
-        verify(chest, times(1)).interact(hero);
+        verify(chest, never()).interact(hero);
     }
 
     @Test
@@ -236,19 +237,60 @@ public class DungeonControllerTest {
     }
 
     @Test
-    public void testBackToIslandWhenNextToBoatAndNoMonsters() throws IOException {
+    public void testBackToIslandWhenNextToPortalAndQuestsCompleted() throws IOException {
         Position heroPos = new Position(5, 5);
-        Position boatPos = new Position(5, 4); // boat is directly above hero
+        Position portalPos = new Position(5, 4);
 
         when(hero.getPosition()).thenReturn(heroPos);
         when(hero.getDirection()).thenReturn(Hero.Direction.UP);
-        when(boat.getPosition()).thenReturn(boatPos);
+        when(portal.getPosition()).thenReturn(portalPos);
         when(dungeon.getMonsters()).thenReturn(new ArrayList<>());
         when(dungeon.getMonsterAt(any())).thenReturn(null);
 
+        when(questManager.isQuestCompleted("Dungeon Cleared")).thenReturn(true);
+        when(questManager.isQuestCompleted("Treasure Hunter")).thenReturn(true);
+
         controller.step(game, GUI.ACTION.ATTACK, 0);
 
-        // Should transition to IslandState
         verify(game, times(1)).setState(any());
+    }
+
+    @Test
+    public void testSelectTriggersPortalReturn() throws IOException {
+        Position heroPos = new Position(5, 5);
+        Position portalPos = new Position(5, 4);
+
+        when(hero.getPosition()).thenReturn(heroPos);
+        when(hero.getDirection()).thenReturn(Hero.Direction.UP);
+        when(portal.getPosition()).thenReturn(portalPos);
+        when(dungeon.getMonsters()).thenReturn(new ArrayList<>());
+        when(dungeon.getMonsterAt(any())).thenReturn(null);
+
+        when(questManager.isQuestCompleted("Dungeon Cleared")).thenReturn(true);
+        when(questManager.isQuestCompleted("Treasure Hunter")).thenReturn(true);
+
+        controller.step(game, GUI.ACTION.SELECT, 0);
+
+        verify(game, times(1)).setState(any());
+    }
+
+    @Test
+    public void testAttackTargetBelowWhenFrontEmpty() throws IOException {
+        Position heroPos = new Position(5, 5);
+        Monster monster = Mockito.mock(Monster.class);
+
+        when(hero.getPosition()).thenReturn(heroPos);
+        when(hero.getDirection()).thenReturn(Hero.Direction.UP);
+        when(hero.getDamage(any())).thenReturn(5);
+
+        when(dungeon.getMonsterAt(new Position(5, 4))).thenReturn(null);
+        when(dungeon.getMonsterAt(new Position(5, 5))).thenReturn(monster);
+        when(monster.getPosition()).thenReturn(new Position(5, 5));
+        when(monster.getHealth()).thenReturn(10);
+        when(dungeon.getMonsters()).thenReturn(new ArrayList<>(List.of(monster)));
+
+        controller.step(game, GUI.ACTION.ATTACK, 0);
+
+        verify(monster, times(1)).decreaseHealth(5);
     }
 }

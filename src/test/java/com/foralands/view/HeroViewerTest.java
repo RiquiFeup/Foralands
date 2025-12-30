@@ -27,8 +27,8 @@ class HeroViewerTest {
 
     @Test
     void drawHero() {
-        viewer.drawElement(hero, gui);
+        viewer.drawSpriteElement(hero, gui, "island", new Position(0, 0), true);
 
-        verify(gui, times(1)).drawText(new Position(5, 7), "P", "#FFFFFF");
+        verify(gui, times(1)).drawSprite(new Position(40, 56), "resources/island/hero/player_up.png");
     }
 }

@@ -13,7 +13,7 @@ public class MenuTest {
     private TestMenu menu;
     private List<Entry> entries;
 
-    // Concrete implementation for testing
+    
     private static class TestMenu extends Menu {
         public TestMenu(String title, List<Entry> entries) {
             super(title, entries);
@@ -58,7 +58,7 @@ public class MenuTest {
     public void testNextEntryWrapsAround() {
         menu.nextEntry();
         menu.nextEntry();
-        menu.nextEntry(); // Should wrap to 0
+        menu.nextEntry(); 
 
         assertEquals(0, menu.getCurrentEntryIndex());
     }
@@ -76,7 +76,7 @@ public class MenuTest {
     @Test
     public void testPreviousEntryWrapsAround() {
         assertEquals(0, menu.getCurrentEntryIndex());
-        menu.previousEntry(); // Should wrap to last
+        menu.previousEntry(); 
 
         assertEquals(2, menu.getCurrentEntryIndex());
     }

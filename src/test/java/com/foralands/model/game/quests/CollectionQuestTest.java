@@ -51,7 +51,7 @@ public class CollectionQuestTest {
         quest.onEvent(new ItemCollectedEvent("TestItem", 10));
         assertTrue(quest.isCompleted());
 
-        // Should not throw or change state
+        
         quest.onEvent(new ItemCollectedEvent("TestItem", 5));
         assertTrue(quest.isCompleted());
     }
@@ -63,7 +63,7 @@ public class CollectionQuestTest {
 
         assertTrue(quest.isLocked());
 
-        // Should not process events while locked
+        
         quest.onEvent(new ItemCollectedEvent("TestItem", 10));
         assertFalse(quest.isCompleted());
     }

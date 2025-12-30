@@ -21,7 +21,6 @@ class PickaxeTest {
         Pickaxe pickaxe = new Pickaxe("Wooden Pickaxe", 3);
         Rock rock = new Rock(0, 0);
 
-        // Pickaxe does 3x damage against rocks
         assertEquals(9, pickaxe.calculateDamageAgainst(rock));
     }
 
@@ -30,7 +29,6 @@ class PickaxeTest {
         Pickaxe pickaxe = new Pickaxe("Wooden Pickaxe", 3);
         Tree tree = new Tree(0, 0);
 
-        // Pickaxe does base damage against non-rocks
         assertEquals(3, pickaxe.calculateDamageAgainst(tree));
     }
 
@@ -39,7 +37,6 @@ class PickaxeTest {
         Pickaxe pickaxe = new Pickaxe("Wooden Pickaxe", 3);
         Monster monster = new Monster(0, 0, 20);
 
-        // Pickaxe does base damage against non-rocks
         assertEquals(3, pickaxe.calculateDamageAgainst(monster));
     }
 }

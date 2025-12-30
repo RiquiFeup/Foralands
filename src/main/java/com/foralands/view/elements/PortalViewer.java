@@ -19,7 +19,7 @@ public class PortalViewer implements ElementViewer<Portal> {
                 portal.getPosition().getX() + offset.getX(),
                 portal.getPosition().getY() + offset.getY());
 
-        gui.drawText(screenPos, "⛵", "#FF4500", "#D2B48C");
+        gui.drawText(screenPos, "O", "#FF4500", "#D2B48C");
     }
 
     public void drawSpriteElement(Portal portal, GUI gui, Position offset) {

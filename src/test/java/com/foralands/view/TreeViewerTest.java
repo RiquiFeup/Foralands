@@ -28,8 +28,8 @@ class TreeViewerTest {
     @Test
     void drawTree() {
 
-        viewer.drawElement(tree, gui);
+        viewer.drawSpriteElement(tree, gui, new Position(0, 0));
 
-        verify(gui, times(1)).drawText(new Position(10, 10), "♣", "#00FF00");
+        verify(gui, times(1)).drawSprite(new Position(80, 80), "resources/island/tree/tree_pine_green.png");
     }
 }

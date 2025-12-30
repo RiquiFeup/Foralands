@@ -74,6 +74,16 @@ public class MainMenuControllerTest {
     }
 
     @Test
+    public void testSelectUnhandledEntry() throws IOException {
+        Entry unhandledEntry = new Entry("Unhandled", Entry.Type.PLAY_AGAIN);
+        when(menu.getCurrentEntry()).thenReturn(unhandledEntry);
+
+        controller.step(game, GUI.ACTION.SELECT, 0);
+
+        verify(game, never()).setState(any());
+    }
+
+    @Test
     public void testOtherActionsIgnored() throws IOException {
         controller.step(game, GUI.ACTION.LEFT, 0);
 

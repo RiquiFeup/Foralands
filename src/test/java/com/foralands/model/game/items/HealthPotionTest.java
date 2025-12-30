@@ -17,11 +17,9 @@ class HealthPotionTest {
         HealthPotion potion = new HealthPotion();
         Hero hero = new Hero(0, 0);
 
-        // Reduce hero health first
         hero.decreaseHealth(50);
         assertEquals(50, hero.getHealth());
 
-        // Use potion (heals 20)
         potion.use(hero);
         assertEquals(70, hero.getHealth());
     }

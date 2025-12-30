@@ -65,6 +65,16 @@ public class PauseMenuControllerTest {
     }
 
     @Test
+    public void testSelectPlayAgainIgnored() throws IOException {
+        Entry playAgainEntry = new Entry("Play Again", Entry.Type.PLAY_AGAIN);
+        when(menu.getCurrentEntry()).thenReturn(playAgainEntry);
+
+        controller.step(game, GUI.ACTION.SELECT, 0);
+
+        verify(game, never()).setState(any());
+    }
+
+    @Test
     public void testOtherEntryTypesIgnored() throws IOException {
         Entry otherEntry = new Entry("Unknown", Entry.Type.NONE);
         when(menu.getCurrentEntry()).thenReturn(otherEntry);

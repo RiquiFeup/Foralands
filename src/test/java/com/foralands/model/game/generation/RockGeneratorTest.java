@@ -9,7 +9,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class RockGeneratorTest {
 
-    // No-op WorldGenerator for testing - doesn't generate anything
     private final WorldGenerator emptyGenerator = island -> {
     };
 
@@ -21,9 +20,8 @@ public class RockGeneratorTest {
         generator.generate(island);
 
         int rockCount = island.getDestructibles().size();
-        // Due to collision checking, we might get fewer rocks
-        assertTrue(rockCount >= 0 && rockCount <= 10,
-                "Expected 0-10 rocks, got " + rockCount);
+
+        assertTrue(rockCount >= 0 && rockCount <= 10);
     }
 
     @Test
@@ -33,7 +31,6 @@ public class RockGeneratorTest {
 
         generator.generate(island);
 
-        // Should generate up to 5 rocks (may be fewer due to collisions)
         assertTrue(island.getDestructibles().size() <= 5);
     }
 
@@ -77,7 +74,6 @@ public class RockGeneratorTest {
         rockGen.generate(island);
         int totalCount = island.getDestructibles().size();
 
-        assertTrue(totalCount >= treeCount,
-                "Rock generator should add to existing destructibles");
+        assertTrue(totalCount >= treeCount);
     }
 }
