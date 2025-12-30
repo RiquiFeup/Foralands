@@ -15,7 +15,7 @@ As you progress, you must travel between the Island and the Dungeon, managing yo
   <img src="docs/images/gameplay/foralands_gameplay.gif"/>
 </p>
 <p align="center">
-  <b><i>Fig 1. Foralands Gameplay</i></b>
+  <b><i>GIF 1. Foralands Gameplay</i></b>
 </p>  
 
 <br>
@@ -26,35 +26,35 @@ As you progress, you must travel between the Island and the Dungeon, managing yo
   <img src="docs/images/gameplay/MainMenu.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 2. Main Menu</i></b>
+  <b><i>Fig 1. Main Menu</i></b>
 </p>  
 
 <p align="center" justify="center">
   <img src="docs/images/gameplay/Dungeon1.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 3. Dungeon Combat</i></b>
+  <b><i>Fig 2. Dungeon Combat</i></b>
 </p>  
 
 <p align="center" justify="center">
   <img src="docs/images/gameplay/Inventory2.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 4. Inventory Interface</i></b>
+  <b><i>Fig 3. Inventory Interface</i></b>
 </p>  
 
 <p align="center" justify="center">
   <img src="docs/images/gameplay/Shop3.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 5. Shop Interface</i></b>
+  <b><i>Fig 4. Shop Interface</i></b>
 </p>
 
 <p align="center" justify="center">
   <img src="docs/images/gameplay/NewIsland.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 6. New Island</i></b>
+  <b><i>Fig 5. New Island</i></b>
 </p>  
 
 ## Controls
