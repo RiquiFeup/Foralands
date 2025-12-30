@@ -1,7 +1,7 @@
 package com.foralands.model.game.dungeon;
 
 import com.foralands.model.Position;
-import com.foralands.model.game.elements.Boat;
+import com.foralands.model.game.elements.Portal;
 import com.foralands.model.game.elements.Chest;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Monster;
@@ -58,13 +58,13 @@ public class DungeonTest {
     }
 
     @Test
-    public void testAddAndGetBoat() {
-        Boat boat = Mockito.mock(Boat.class);
-        when(boat.getPosition()).thenReturn(new Position(1, 1));
+    public void testAddAndGetPortal() {
+        Portal portal = Mockito.mock(Portal.class);
+        when(portal.getPosition()).thenReturn(new Position(1, 1));
 
-        dungeon.addBoat(boat);
+        dungeon.addBoat(portal);
 
-        assertEquals(boat, dungeon.getBoat());
+        assertEquals(portal, dungeon.getBoat());
     }
 
     @Test
@@ -130,9 +130,9 @@ public class DungeonTest {
 
     @Test
     public void testIsEmptyOnFloorTile() {
-        Boat boat = Mockito.mock(Boat.class);
-        when(boat.getPosition()).thenReturn(new Position(0, 0));
-        dungeon.addBoat(boat);
+        Portal portal = Mockito.mock(Portal.class);
+        when(portal.getPosition()).thenReturn(new Position(0, 0));
+        dungeon.addBoat(portal);
 
         dungeon.addFloor(10, 10);
         assertTrue(dungeon.isEmpty(new Position(10, 10)));
@@ -148,9 +148,9 @@ public class DungeonTest {
 
     @Test
     public void testIsEmptyOnWall() {
-        Boat boat = Mockito.mock(Boat.class);
-        when(boat.getPosition()).thenReturn(new Position(0, 0));
-        dungeon.addBoat(boat);
+        Portal portal = Mockito.mock(Portal.class);
+        when(portal.getPosition()).thenReturn(new Position(0, 0));
+        dungeon.addBoat(portal);
 
         dungeon.addFloor(5, 5);
         dungeon.addWall(5, 5);
@@ -160,13 +160,14 @@ public class DungeonTest {
 
     @Test
     public void testIsEmptyOnChest() {
-        Boat boat = Mockito.mock(Boat.class);
-        when(boat.getPosition()).thenReturn(new Position(0, 0));
-        dungeon.addBoat(boat);
+        Portal portal = Mockito.mock(Portal.class);
+        when(portal.getPosition()).thenReturn(new Position(0, 0));
+        dungeon.addBoat(portal);
 
         Chest chest = Mockito.mock(Chest.class);
         Position chestPos = new Position(6, 6);
         when(chest.getPosition()).thenReturn(chestPos);
+        when(chest.isObstacleAt(chestPos)).thenReturn(true);
 
         dungeon.addFloor(6, 6);
         dungeon.addChest(chest);
@@ -175,15 +176,16 @@ public class DungeonTest {
     }
 
     @Test
-    public void testIsEmptyOnBoat() {
-        Boat boat = Mockito.mock(Boat.class);
-        Position boatPos = new Position(1, 1);
-        when(boat.getPosition()).thenReturn(boatPos);
-        dungeon.addBoat(boat);
+    public void testIsEmptyOnPortal() {
+        Portal portal = Mockito.mock(Portal.class);
+        Position portalPos = new Position(1, 1);
+        when(portal.getPosition()).thenReturn(portalPos);
+        when(portal.isObstacleAt(portalPos)).thenReturn(true);
+        dungeon.addBoat(portal);
 
         dungeon.addFloor(1, 1);
 
-        assertFalse(dungeon.isEmpty(boatPos));
+        assertFalse(dungeon.isEmpty(portalPos));
     }
 
     @Test
@@ -200,5 +202,77 @@ public class DungeonTest {
         dungeon.setHeroSpawn(8, 8);
 
         verify(hero, times(1)).setPosition(new Position(8, 8));
+    }
+
+    @Test
+    public void testIsWalkableValid() {
+        dungeon.addFloor(5, 6);
+        assertTrue(dungeon.isWalkable(new Position(5, 5)));
+    }
+
+    @Test
+    public void testIsWalkableOutOfBounds() {
+        assertFalse(dungeon.isWalkable(new Position(5, 14)));
+    }
+
+    @Test
+    public void testIsWalkableNotFloor() {
+        assertFalse(dungeon.isWalkable(new Position(6, 5)));
+    }
+
+    @Test
+    public void testIsWalkableBlocked() {
+        dungeon.addFloor(5, 6);
+        dungeon.addWall(5, 6);
+        assertFalse(dungeon.isWalkable(new Position(5, 5)));
+    }
+
+    @Test
+    public void testIsWalkableChest() {
+        dungeon.addFloor(5, 6);
+        Chest chest = Mockito.mock(Chest.class);
+        when(chest.isObstacleAt(new Position(5, 6))).thenReturn(true);
+        dungeon.addChest(chest);
+
+        assertFalse(dungeon.isWalkable(new Position(5, 5)));
+    }
+
+    @Test
+    public void testIsWalkablePortal() {
+        dungeon.addFloor(5, 6);
+        Portal portal = Mockito.mock(Portal.class);
+        when(portal.isObstacleAt(new Position(5, 6))).thenReturn(true);
+        dungeon.addBoat(portal);
+
+        assertFalse(dungeon.isWalkable(new Position(5, 5)));
+    }
+
+    @Test
+    public void testIsWalkableMonster() {
+        dungeon.addFloor(5, 6);
+        Monster monster = Mockito.mock(Monster.class);
+        when(monster.getPosition()).thenReturn(new Position(5, 5));
+        dungeon.addMonster(monster);
+
+        assertFalse(dungeon.isWalkable(new Position(5, 5)));
+    }
+
+    @Test
+    public void testRemoveChest() {
+        Chest chest = new Chest(0, 0);
+        dungeon.addChest(chest);
+        assertEquals(1, dungeon.getChests().size());
+
+        dungeon.removeChest(chest);
+        assertEquals(0, dungeon.getChests().size());
+    }
+
+    @Test
+    public void testGetChestsAtPosition() {
+        Chest chest = new Chest(5, 5);
+        dungeon.addChest(chest);
+
+        assertFalse(dungeon.getChests(new Position(5, 5)));
+        assertFalse(dungeon.getChests(new Position(5, 6)));
     }
 }

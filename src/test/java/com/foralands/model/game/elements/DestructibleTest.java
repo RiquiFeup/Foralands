@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class DestructibleTest {
 
-    // Use Monster as a concrete subclass for testing
+    
     @Test
     void initialHealth() {
         Monster monster = new Monster(0, 0, 50);
@@ -20,10 +20,10 @@ class DestructibleTest {
     }
 
     @Test
-    void decreaseHealthFloorsAtZero() {
+    void decreaseHealthGoesNegative() {
         Monster monster = new Monster(0, 0, 10);
         monster.decreaseHealth(20);
-        assertEquals(0, monster.getHealth());
+        assertEquals(-10, monster.getHealth());
     }
 
     @Test

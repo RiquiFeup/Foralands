@@ -27,12 +27,10 @@ public class CollectorQuestTest {
     public void testSetTargetCount() {
         quest.setTargetCount(3);
 
-        // Open 2 chests - should not be complete
         quest.onEvent(new ChestOpenedEvent());
         quest.onEvent(new ChestOpenedEvent());
         assertFalse(quest.isCompleted());
 
-        // Open 3rd chest - should be complete
         quest.onEvent(new ChestOpenedEvent());
         assertTrue(quest.isCompleted());
     }
@@ -54,7 +52,6 @@ public class CollectorQuestTest {
     public void testSetTargetCountAtLeastOne() {
         quest.setTargetCount(0);
 
-        // Should require at least 1 chest
         quest.onEvent(new ChestOpenedEvent());
         assertTrue(quest.isCompleted());
     }

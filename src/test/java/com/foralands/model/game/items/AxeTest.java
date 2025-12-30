@@ -21,7 +21,6 @@ class AxeTest {
         Axe axe = new Axe("Wooden Axe", 4);
         Tree tree = new Tree(0, 0);
 
-        // Axe does 3x damage against trees
         assertEquals(12, axe.calculateDamageAgainst(tree));
     }
 
@@ -30,7 +29,6 @@ class AxeTest {
         Axe axe = new Axe("Wooden Axe", 4);
         Monster monster = new Monster(0, 0, 20);
 
-        // Axe does base damage against non-trees
         assertEquals(4, axe.calculateDamageAgainst(monster));
     }
 
@@ -39,7 +37,6 @@ class AxeTest {
         Axe axe = new Axe("Wooden Axe", 4);
         Rock rock = new Rock(0, 0);
 
-        // Axe does base damage against non-trees
         assertEquals(4, axe.calculateDamageAgainst(rock));
     }
 }

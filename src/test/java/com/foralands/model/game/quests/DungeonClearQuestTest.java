@@ -18,7 +18,7 @@ public class DungeonClearQuestTest {
 
     @Test
     public void testQuestInitialization() {
-        assertEquals("Limpeza Profunda", quest.getName());
+        assertEquals("Dungeon Cleared", quest.getName());
         assertFalse(quest.isCompleted());
         assertEquals(QuestScope.DUNGEON, quest.getScope());
     }
@@ -40,7 +40,7 @@ public class DungeonClearQuestTest {
         quest.onEvent(new DungeonClearedEvent());
         assertTrue(quest.isCompleted());
 
-        // Should not throw
+        
         quest.onEvent(new DungeonClearedEvent());
         assertTrue(quest.isCompleted());
     }
