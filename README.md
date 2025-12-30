@@ -1,4 +1,4 @@
-# LDTS_TXX_GXX - FORALANDS
+# LDTS_T05_G04 - FORALANDS
 
 ## Game Description
 **Foralands** is a top-down adventure RPG where you guide a Hero through a mysterious island and dangerous dungeons. Your goal is to gather resources, complete quests, and upgrade your equipment to survive against monsters.
@@ -12,10 +12,10 @@ As you progress, you must travel between the Island and the Dungeon, managing yo
 ### Game Preview
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/island_gameplay.png"/>
+  <img src="docs/images/gameplay/foralands_gameplay.gif"/>
 </p>
 <p align="center">
-  <b><i>Fig 1. Island Exploration</i></b>
+  <b><i>Fig 1. Foralands Gameplay</i></b>
 </p>  
 
 <br>
@@ -23,42 +23,57 @@ As you progress, you must travel between the Island and the Dungeon, managing yo
 
 ### Menus & Dungeon
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/main_menu.png"/>
+  <img src="docs/images/gameplay/MainMenu.png"/>
 </p>
 <p align="center">
   <b><i>Fig 2. Main Menu</i></b>
 </p>  
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/dungeon_gameplay.png"/>
+  <img src="docs/images/gameplay/Dungeon1.png"/>
 </p>
 <p align="center">
   <b><i>Fig 3. Dungeon Combat</i></b>
 </p>  
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/shop_menu.png"/>
+  <img src="docs/images/gameplay/Inventory2.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 4. Shop Interface</i></b>
+  <b><i>Fig 4. Inventory Interface</i></b>
+</p>  
+
+<p align="center" justify="center">
+  <img src="docs/images/gameplay/Shop3.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 5. Shop Interface</i></b>
+</p>
+
+<p align="center" justify="center">
+  <img src="docs/images/gameplay/NewIsland.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 6. New Island</i></b>
 </p>  
 
 ## Controls
 
 | Key | Action |
 | :---: | :--- |
-| **W** | Move o jogador para **Cima** |
-| **A** | Move o jogador para a **Esquerda** |
-| **S** | Move o jogador para **Baixo** |
-| **D** | Move o jogador para a **Direita** |
-| **SPACE** | Atacar / Interagir / Abrir Baús |
-| **ENTER** | Selecionar Opção / Entrar na Dungeon |
-| **H** | Consumir Poção de Vida |
-| **B** | Consumir Poção de Força |
-| **Q** / **TAB** | Mostrar/Esconder Quests |
-| **I** | Abrir Inventário |
-| **P** | Abrir Loja |
-| **ESC** | Sair do jogo / Retornar ao menu |
+| **W** | Move the player **UP** |
+| **A** | Move the player **LEFT** |
+| **S** | Move the player **DOWN** |
+| **D** | Move the player **RIGHT** |
+| **SPACE** | Attack / Interact / Open chests |
+| **ENTER** | Select menu options |
+| **H** | Consume Health Potion |
+| **B** | Consume Strength Potion |
+| **Q** / **TAB** | Toggle Quests |
+| **I** | Open Inventory |
+| **P** | Open Shop |
+| **ESC** | Leave Game / Return to Menu |
+
 ### Report
 
 More information regarding the architectural design, design patterns (MVC, State, Observer, etc.), and testing of the game can be found in the [Project Report](docs/README.md).

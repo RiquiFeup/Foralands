@@ -34,11 +34,18 @@ As you progress, you must manage your health, upgrade your weapons from wood to 
 
 | Key | Action |
 | :---: | :--- |
-| **W** | Move o jogador para **Cima** |
-| **A** | Move o jogador para a **Esquerda** |
-| **S** | Move o jogador para **Baixo** |
-| **D** | Move o jogador para a **Direita** |
-| **ESC** | Sair do jogo / Retornar ao menu |
+| **W** | Move the player **UP** |
+| **A** | Move the player **LEFT** |
+| **S** | Move the player **DOWN** |
+| **D** | Move the player **RIGHT** |
+| **SPACE** | Attack / Interact / Open chests |
+| **ENTER** | Select menu options |
+| **H** | Consume Health Potion |
+| **B** | Consume Strength Potion |
+| **Q** / **TAB** | Toggle Quests |
+| **I** | Open Inventory |
+| **P** | Open Shop |
+| **ESC** | Leave Game / Return to Menu |
 
 ---
 ## Implemented Features
@@ -63,12 +70,75 @@ As you progress, you must manage your health, upgrade your weapons from wood to 
 
 The following descriptions illustrate the flow of the game:
 
+**Island Gameplay**: GIF of the gameplay in the initial island.
+
+<p align="center" justify="center">
+  <img src="docs/images/gameplay/island_gameplay.gif"/>
+</p>
+<p align="center">
+  <b><i>GIF 1. Island Gameplay</i></b>
+</p>  
+
+**Dungeon Gameplay**: GIF of the gameplay in the dungeon.
+<p align="center" justify="center">
+  <img src="docs/images/gameplay/dungeon_gameplay.gif"/>
+</p>
+<p align="center">
+  <b><i>GIF 2. Dungeon Gameplay</i></b>
+</p>
+
+
 1. **Main Menu**: Simple navigation to start the game or exit.
+<p align="center" justify="center">
+  <img src="docs/images/gameplay/MainMenu.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 1. Main Menu</i></b>
+</p> 
+
 2. **Island Exploration**: The player spawns on an island with trees.
+<p align="center" justify="center">
+  <img src="docs/images/gameplay/Island.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 2. Island Exploration</i></b>
+</p>  
+
+<br>
+<br />
+
 3. **Shop Interface**: A menu where resources can be traded for upgrades.
+<p align="center" justify="center">
+  <img src="docs/images/gameplay/Shop3.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 3. Shop Interface</i></b>
+</p>
+
 4. **Inventory Interface**: A menu where resources can be traded for upgrades.
+<p align="center" justify="center">
+  <img src="docs/images/gameplay/Inventory2.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 4. Inventory Interface</i></b>
+</p>  
+
 5. **Dungeon Gameplay**: Darker environment with walls, monsters, and chests.
+<p align="center" justify="center">
+  <img src="docs/images/gameplay/Dungeon1.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 5. Dungeon Combat</i></b>
+</p>  
+
 6. **New Island**: Same island has before but with rocks.
+<p align="center" justify="center">
+  <img src="docs/images/gameplay/NewIsland.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 6. New Island</i></b>
+</p>  
+
 7. **Quest Notifications**: Visual feedback when a quest step is completed (e.g., "Dungeon Cleared").
 
 ## Design
@@ -210,12 +280,21 @@ The View is responsible for drawing the models. It uses a `Viewer` pattern where
 
 ### Code Coverage
 
-*(Insert your JaCoCo screenshot here)*
+<p align="center" justify="center">
+  <img src="docs/images/testCoverage/JacocoReport.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 7. Jacoco Report</i></b>
+</p> 
 
 ### Mutation Testing
 
-*(Insert your Pitest screenshot here)*
-
+<p align="center" justify="center">
+  <img src="docs/images/testCoverage/PITTest.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 8. PITTest Report</i></b>
+</p> 
 
 ## Self-evaluation
 
