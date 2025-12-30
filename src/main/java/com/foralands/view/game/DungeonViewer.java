@@ -4,7 +4,7 @@ import com.foralands.gui.GUI;
 import com.foralands.model.Position;
 import com.foralands.model.game.dungeon.Dungeon;
 import com.foralands.model.game.quests.QuestScope;
-import com.foralands.view.elements.BoatViewer;
+import com.foralands.view.elements.PortalViewer;
 import com.foralands.view.elements.HeroViewer;
 import com.foralands.view.elements.MonsterViewer;
 import com.foralands.model.game.elements.Monster;
@@ -12,7 +12,7 @@ import com.foralands.model.game.elements.Hero;
 
 public class DungeonViewer extends WorldViewer<Dungeon> {
 
-    private final BoatViewer boatViewer = new BoatViewer();
+    private final PortalViewer portalViewer = new PortalViewer();
     private final HeroViewer heroViewer = new HeroViewer();
     private final MonsterViewer monsterViewer = new MonsterViewer();
 
@@ -44,7 +44,7 @@ public class DungeonViewer extends WorldViewer<Dungeon> {
             monsterViewer.drawSpriteElement(m, gui, offset);
 
         if (getModel().getBoat() != null)
-            boatViewer.drawSpriteElement(getModel().getBoat(), gui, offset);
+            portalViewer.drawSpriteElement(getModel().getBoat(), gui, offset);
 
         Hero hero = getModel().getHero();
         Position attackPos = hero.getPosition();

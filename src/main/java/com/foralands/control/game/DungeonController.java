@@ -110,10 +110,10 @@ public class DungeonController extends GameController<Dungeon> {
 
     private boolean isNextToBoat() {
         Position hero = getModel().getHero().getPosition();
-        Boat boat = getModel().getBoat();
-        if (boat == null) return false;
+        Portal portal = getModel().getBoat();
+        if (portal == null) return false;
 
-        Position boatHead = boat.getPosition();
+        Position boatHead = portal.getPosition();
 
         int diffX = Math.abs(hero.getX() - boatHead.getX());
         int diffY = hero.getY() - boatHead.getY();

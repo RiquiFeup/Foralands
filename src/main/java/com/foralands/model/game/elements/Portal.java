@@ -2,8 +2,8 @@ package com.foralands.model.game.elements;
 
 import com.foralands.model.Position;
 
-public class Boat extends Element {
-    public Boat(Position position) {
+public class Portal extends Element {
+    public Portal(Position position) {
         super(position.getX(), position.getY());
     }
 

@@ -1,7 +1,7 @@
 package com.foralands.model.game.dungeon;
 
 import com.foralands.model.Position;
-import com.foralands.model.game.elements.Boat;
+import com.foralands.model.game.elements.Portal;
 import com.foralands.model.game.elements.Chest;
 import com.foralands.model.game.elements.Monster;
 
@@ -26,8 +26,8 @@ public class DungeonElementFactory {
                 dungeon.addMonster(new Monster(x, y, 3));
                 dungeon.addFloor(x, y);
                 break;
-            case 'P': // Portal/Boat
-                dungeon.addBoat(new Boat(new Position(x, y)));
+            case 'P': // Portal/Portal
+                dungeon.addBoat(new Portal(new Position(x, y)));
                 dungeon.addFloor(x, y);
                 break;
             default:

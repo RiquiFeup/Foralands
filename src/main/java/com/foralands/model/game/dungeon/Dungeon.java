@@ -2,7 +2,7 @@ package com.foralands.model.game.dungeon;
 
 import com.foralands.model.Position;
 import com.foralands.model.game.HeroEnvironment;
-import com.foralands.model.game.elements.Boat;
+import com.foralands.model.game.elements.Portal;
 import com.foralands.model.game.elements.Chest;
 import com.foralands.model.game.elements.Hero;
 import com.foralands.model.game.elements.Monster;
@@ -16,7 +16,7 @@ public class Dungeon implements HeroEnvironment {
     private final int width;
     private final int height;
 
-    private Boat boat;
+    private Portal portal;
     private final Hero hero;
     private final Set<Position> floorTiles = new HashSet<>();
     private final Set<Position> blockedTiles = new HashSet<>();
@@ -44,7 +44,7 @@ public class Dungeon implements HeroEnvironment {
             if (c.isObstacleAt(feetPosition)) return false;
         }
 
-        if (boat != null && boat.isObstacleAt(feetPosition)) return false;
+        if (portal != null && portal.isObstacleAt(feetPosition)) return false;
 
         for (Monster m : monsters) {
             if (m.getPosition().equals(headPosition)) return false;
@@ -63,7 +63,7 @@ public class Dungeon implements HeroEnvironment {
         for (Chest c : chests) if (c.isObstacleAt(pos)) return false;
         for (Monster m : monsters) if (m.getPosition().equals(pos)) return false;
 
-        if (boat != null && boat.isObstacleAt(pos)) return false;
+        if (portal != null && portal.isObstacleAt(pos)) return false;
         if (hero.getPosition().equals(pos)) return false;
 
         return true;
@@ -92,10 +92,10 @@ public class Dungeon implements HeroEnvironment {
         for (Monster m : monsters) if (m.getPosition().equals(p)) return m;
         return null;
     }
-    public Boat getBoat() { return boat; }
-    public void addBoat(Boat boat) {
-        this.boat = boat;
-        floorTiles.add(boat.getPosition());
+    public Portal getBoat() { return portal; }
+    public void addBoat(Portal portal) {
+        this.portal = portal;
+        floorTiles.add(portal.getPosition());
     }
     public int getHeight() { return height; }
     public int getWidth() { return width; }
