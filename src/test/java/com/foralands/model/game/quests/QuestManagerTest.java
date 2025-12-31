@@ -35,11 +35,10 @@ public class QuestManagerTest {
 
     @Test
     public void testNotifyPropagatesEventToQuests() {
-        // Get the first quest (Lumberjack - needs 15 wood)
+
         Quest lumberjack = questManager.getQuests().get(0);
         assertFalse(lumberjack.isCompleted());
 
-        // Notify with enough items to complete
         questManager.notify(new ItemCollectedEvent("Wood", 15));
 
         assertTrue(lumberjack.isCompleted());
@@ -47,11 +46,9 @@ public class QuestManagerTest {
 
     @Test
     public void testNotifyDoesNotCompleteLockedQuest() {
-        // The second quest (Buyer) has a prerequisite (Lumberjack)
         Quest buyer = questManager.getQuests().get(1);
         assertTrue(buyer.isLocked());
 
-        // Try to complete Buyer without completing Lumberjack
         questManager.notify(new ItemCollectedEvent("Wooden Axe", 1));
 
         assertFalse(buyer.isCompleted());
@@ -62,14 +59,11 @@ public class QuestManagerTest {
         Quest lumberjack = questManager.getQuests().get(0);
         Quest buyer = questManager.getQuests().get(1);
 
-        // Complete Lumberjack first
         questManager.notify(new ItemCollectedEvent("Wood", 15));
         assertTrue(lumberjack.isCompleted());
 
-        // Now Buyer should be unlocked
         assertFalse(buyer.isLocked());
 
-        // Complete Buyer
         questManager.notify(new ItemCollectedEvent("Wooden Axe", 1));
         assertTrue(buyer.isCompleted());
     }
@@ -82,7 +76,7 @@ public class QuestManagerTest {
 
     @Test
     public void testGetQuestsReturnsAllQuests() {
-        // QuestManager initializes with multiple quests
+
         assertTrue(questManager.getQuests().size() > 5);
     }
 }

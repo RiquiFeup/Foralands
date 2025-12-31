@@ -21,7 +21,6 @@ class SwordTest {
         Sword sword = new Sword("Wooden Sword", 5);
         Monster monster = new Monster(0, 0, 20);
 
-        // Sword does 3x damage against monsters
         assertEquals(15, sword.calculateDamageAgainst(monster));
     }
 
@@ -30,7 +29,6 @@ class SwordTest {
         Sword sword = new Sword("Wooden Sword", 5);
         Tree tree = new Tree(0, 0);
 
-        // Sword does base damage against non-monsters
         assertEquals(5, sword.calculateDamageAgainst(tree));
     }
 
@@ -39,7 +37,6 @@ class SwordTest {
         Sword sword = new Sword("Wooden Sword", 5);
         Rock rock = new Rock(0, 0);
 
-        // Sword does base damage against non-monsters
         assertEquals(5, sword.calculateDamageAgainst(rock));
     }
 }

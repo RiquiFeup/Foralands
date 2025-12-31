@@ -18,7 +18,7 @@ public class EnterDungeonQuestTest {
 
     @Test
     public void testQuestInitialization() {
-        assertEquals("Explorador", quest.getName());
+        assertEquals("Explorer", quest.getName());
         assertFalse(quest.isCompleted());
         assertEquals(QuestScope.ISLAND, quest.getScope());
     }
@@ -40,7 +40,7 @@ public class EnterDungeonQuestTest {
         quest.onEvent(new DungeonEnteredEvent());
         assertTrue(quest.isCompleted());
 
-        // Should not throw
+        
         quest.onEvent(new DungeonEnteredEvent());
         assertTrue(quest.isCompleted());
     }

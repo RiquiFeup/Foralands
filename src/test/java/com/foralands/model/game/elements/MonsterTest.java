@@ -28,4 +28,16 @@ class MonsterTest {
         monster.decreaseHealth(5);
         assertTrue(monster.isDestroyed());
     }
+
+    @Test
+    void testMonsterInteraction() {
+        Monster monster = new Monster(0, 0, 10);
+        assertTrue(monster.interact(null));
+    }
+
+    @Test
+    void testMonsterObstacle() {
+        Monster monster = new Monster(0, 0, 10);
+        assertFalse(monster.isObstacleAt(null));
+    }
 }
