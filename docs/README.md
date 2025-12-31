@@ -155,7 +155,12 @@ To organize the complexity of an RPG with multiple screens (Island, Dungeon, Sho
 * **View**: Handles the rendering of the game using the GUI library (Lanterna).
 * **Controller**: Processes user input (e.g. handling movement, attacks) and updates the Model.
 
-
+<p align="center" justify="center">
+  <img src="images/UML/Foralands_MVC.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 7. MVC architecture</i></b>
+</p> 
 
 ### Model Package
 
@@ -193,9 +198,14 @@ The View is responsible for drawing the models. It uses a `Viewer` pattern where
 * **Concrete States**: `IslandState`, `DungeonState`, `ShopState`, `InventoryState`, `WinMenuState`, `DeathMenuState`...
 * **Context**: The `Game` class holds a reference to the current state and delegates the main loop execution (`step()`) to it.
 
-
 * **Consequences:** Promotes the **Single Responsibility Principle** (SRP) by isolating the logic for each game mode. It also adheres to the **Open/Closed Principle** (OCP), as adding a new screen (e.g., a "Customize Character Menu") requires creating a new class without modifying existing states.
 
+<p align="center" justify="center">
+  <img src="images/UML/State_Pattern.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 8. State Pattern</i></b>
+</p> 
 ### 2. Observer Pattern
 
 * **Problem:** The Quest System needs to track unrelated game events (killing a monster, opening a chest, collecting an item) without tightly coupling the game logic to specific quests. For instance, a `Monster` should not need to know that a `DungeonClearQuest` exists. There are also quests that are very similar like buying a wood pickaxe or buying a stone pickaxe, that's why we implemented events.
@@ -207,7 +217,12 @@ The View is responsible for drawing the models. It uses a `Viewer` pattern where
 
 
 * **Consequences:** Decouples the game mechanics from the progression system. The `DungeonController` simply notifies that a dungeon was cleared, and the `QuestManager` propagates this to all quests using a notification system. If a quest cares about that event (e.g., `DungeonClearQuest`), it updates itself; otherwise, it ignores it.
-
+<p align="center" justify="center">
+  <img src="images/UML/Observer_Pattern.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 9. Observer Pattern</i></b>
+</p> 
 ### 3. Flyweight Pattern
 
 * **Problem:** The game renders a large number of entities (trees, rocks, floor tiles) using the Lanterna library. Creating a new sprite, color object, or text character for every single entity on the map would consume excessive memory and degrade performance due to frequent garbage collection.
@@ -218,7 +233,12 @@ The View is responsible for drawing the models. It uses a `Viewer` pattern where
 
 
 * **Consequences:** Drastically reduces memory footprint. Thousands of trees share the exact same `TextCharacter` or image object in memory, differing only in their (x, y) coordinates. One way we also tried to reduce input delay was changing to a font with a bigger size, but to keep the game with the same proportions as before we need to update the terminal's size to almost fullscreen which wouldn't work on many devices. Knowing the process, we discarded that option.
-
+<p align="center" justify="center">
+  <img src="images/UML/Flyweight_Pattern.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 10. Flyweight Pattern</i></b>
+</p> 
 ### 4. Template Method Pattern
 
 * **Problem:** Both `HeroController` and `DungeonController` share the same core game loop logic (processing input, updating physics, handling UI actions) but differ in specific implementations (e.g., how they handle attacks or specific interactions). Duplicating the loop code would be redundant.
@@ -230,7 +250,12 @@ The View is responsible for drawing the models. It uses a `Viewer` pattern where
 
 
 * **Consequences:** Eliminates code duplication in the control layer and ensures a consistent update lifecycle across all gameplay modes.
-
+<p align="center" justify="center">
+  <img src="images/UML/TemplateMethod_Pattern.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 11. Template Method Pattern</i></b>
+</p> 
 ### 5. Strategy Pattern
 
 * **Problem:** The game requires generating different types of environments (Islands, Dungeons) with varying rules for object placement (random spawns vs. structured layouts). Hardcoding these rules would make the map generation rigid.
@@ -242,7 +267,12 @@ The View is responsible for drawing the models. It uses a `Viewer` pattern where
 
 
 * **Consequences:** Allows for dynamic world generation. We can easily tweak the density of forests or rocks by simply passing a different generator instance, or even chain multiple generators (e.g., generate trees first, then rocks).
-
+<p align="center" justify="center">
+  <img src="images/UML/Strategy_Pattern.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 12. Strategy Pattern</i></b>
+</p> 
 ### 6. Factory Method Pattern
 
 * **Problem:** The application depends on a specific GUI library (Lanterna). If we wanted to switch to Swing or JavaFX in the future, or use different font sizes for Menus vs. Game, directly instantiating `LanternaGUI` would be problematic.
@@ -250,7 +280,12 @@ The View is responsible for drawing the models. It uses a `Viewer` pattern where
 * **Implementation:**
 * **Creator**: `GUIFactory` interface.
 * **Concrete Creator**: `LanternaGUIFactory`.
-
+<p align="center" justify="center">
+  <img src="images/UML/FactoryMethod_Pattern.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 13. Factory Method Pattern</i></b>
+</p> 
 
 * **Consequences:** Decouples the game logic from the specific terminal library used, adhering to the Dependency Inversion Principle.
 
@@ -266,9 +301,22 @@ The View is responsible for drawing the models. It uses a `Viewer` pattern where
 
 
 * **Consequences:** Simplifies the View and Controller logic. We can iterate over a single list of `Element`s to draw the entire map or check for collisions, without needing to know the specific class of each object.
+<p align="center" justify="center">
+  <img src="images/UML/Composite_Pattern.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 14. Composite Pattern</i></b>
+</p> 
+
 
 ---
-
+**Comunication Diagram**
+<p align="center" justify="center">
+  <img src="images/UML/Comunication_Diagram.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 15. Comunication Diagram</i></b>
+</p> 
 
 ## Known Code Smells
 
@@ -284,7 +332,7 @@ The View is responsible for drawing the models. It uses a `Viewer` pattern where
   <img src="images/testCoverage/JacocoReport.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 7. Jacoco Report</i></b>
+  <b><i>Fig 16. Jacoco Report</i></b>
 </p> 
 
 ### Mutation Testing
@@ -293,7 +341,7 @@ The View is responsible for drawing the models. It uses a `Viewer` pattern where
   <img src="images/testCoverage/PITTest.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 8. PITTest Report</i></b>
+  <b><i>Fig 17. PITTest Report</i></b>
 </p> 
 
 ## Self-evaluation
